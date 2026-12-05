@@ -79,18 +79,18 @@
                             @endif
                         </div>
 
-                        {{-- Ringkasan Kelengkapan Dokumen --}}
+                        {{-- Ringkasan Dokumen --}}
                         <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                             <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-                                <span class="px-2.5 py-1 rounded-lg {{ $tenant->ktp_path ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900' }}">
-                                    KTP {{ $tenant->ktp_path ? '✓' : 'Belum' }}
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">
+                                    KTP ✓
                                 </span>
                                 @if ($tenant->isMarried())
-                                    <span class="px-2.5 py-1 rounded-lg {{ $tenant->kk_path ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900' }}">
-                                        KK {{ $tenant->kk_path ? '✓' : 'Belum' }}
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">
+                                        KK ✓
                                     </span>
-                                    <span class="px-2.5 py-1 rounded-lg {{ $tenant->marriage_book_path ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900' }}">
-                                        Buku Nikah {{ $tenant->marriage_book_path ? '✓' : 'Belum' }}
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">
+                                        Buku Nikah ✓
                                     </span>
                                 @endif
                             </div>

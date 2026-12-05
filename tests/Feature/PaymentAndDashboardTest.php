@@ -21,7 +21,7 @@ class PaymentAndDashboardTest extends TestCase
     {
         Storage::fake('local');
         $room = Room::create(['room_number' => '01', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
-        $tenant = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp.jpg']);
         $rental = Rental::create([
             'room_id' => $room->id,
             'tenant_id' => $tenant->id,
@@ -50,7 +50,7 @@ class PaymentAndDashboardTest extends TestCase
         Storage::fake('local');
         $admin = User::factory()->create();
         $room = Room::create(['room_number' => '03', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
-        $tenant = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp.jpg']);
         $rental = Rental::create([
             'room_id' => $room->id,
             'tenant_id' => $tenant->id,
@@ -86,7 +86,7 @@ class PaymentAndDashboardTest extends TestCase
     {
         $admin = User::factory()->create();
         $room = Room::create(['room_number' => '04', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
-        $tenant = Tenant::create(['name' => 'Rina', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant = Tenant::create(['name' => 'Rina', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp.jpg']);
         $rental = Rental::create([
             'room_id' => $room->id,
             'tenant_id' => $tenant->id,
@@ -120,7 +120,7 @@ class PaymentAndDashboardTest extends TestCase
         Storage::fake('local');
         $admin = User::factory()->create();
         $room = Room::create(['room_number' => '06', 'monthly_price' => 750000, 'status' => Room::STATUS_OCCUPIED]);
-        $tenant = Tenant::create(['name' => 'Dedi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant = Tenant::create(['name' => 'Dedi', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp.jpg']);
         $rental = Rental::create([
             'room_id' => $room->id,
             'tenant_id' => $tenant->id,
@@ -157,7 +157,7 @@ class PaymentAndDashboardTest extends TestCase
 
             // 1. Penghuni telat bayar (jatuh tempo tgl 5, hari ini tgl 10 -> telat 5 hari)
             $room1 = Room::create(['room_number' => '01', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
-            $tenant1 = Tenant::create(['name' => 'Andi Telat', 'phone' => '081200000001', 'marital_status' => Tenant::MARITAL_SINGLE]);
+            $tenant1 = Tenant::create(['name' => 'Andi Telat', 'phone' => '081200000001', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp1.jpg']);
             Rental::create([
                 'room_id' => $room1->id,
                 'tenant_id' => $tenant1->id,
@@ -169,7 +169,7 @@ class PaymentAndDashboardTest extends TestCase
 
             // 2. Penghuni jatuh tempo dekat (jatuh tempo tgl 12 -> 2 hari lagi)
             $room2 = Room::create(['room_number' => '02', 'monthly_price' => 750000, 'status' => Room::STATUS_OCCUPIED]);
-            $tenant2 = Tenant::create(['name' => 'Rina Dekat', 'phone' => '081200000002', 'marital_status' => Tenant::MARITAL_SINGLE]);
+            $tenant2 = Tenant::create(['name' => 'Rina Dekat', 'phone' => '081200000002', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp2.jpg']);
             Rental::create([
                 'room_id' => $room2->id,
                 'tenant_id' => $tenant2->id,
@@ -181,7 +181,14 @@ class PaymentAndDashboardTest extends TestCase
 
             // 3. Penghuni sudah lunas bulan Des 2026 (pemasukan 900.000)
             $room3 = Room::create(['room_number' => '03', 'monthly_price' => 900000, 'status' => Room::STATUS_OCCUPIED]);
-            $tenant3 = Tenant::create(['name' => 'Siti Lunas', 'marital_status' => Tenant::MARITAL_MARRIED]);
+            $tenant3 = Tenant::create([
+                'name' => 'Siti Lunas',
+                'marital_status' => Tenant::MARITAL_MARRIED,
+                'spouse_name' => 'Hadi',
+                'ktp_path' => 'tenant-documents/ktp3.jpg',
+                'kk_path' => 'tenant-documents/kk3.jpg',
+                'marriage_book_path' => 'tenant-documents/bn3.jpg',
+            ]);
             $rental3 = Rental::create([
                 'room_id' => $room3->id,
                 'tenant_id' => $tenant3->id,
@@ -200,7 +207,7 @@ class PaymentAndDashboardTest extends TestCase
 
             // 4. Mantan penghuni belum mengembalikan kunci
             $room4 = Room::create(['room_number' => '04', 'monthly_price' => 700000, 'status' => Room::STATUS_AVAILABLE]);
-            $tenant4 = Tenant::create(['name' => 'Budi Eks', 'marital_status' => Tenant::MARITAL_SINGLE]);
+            $tenant4 = Tenant::create(['name' => 'Budi Eks', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp4.jpg']);
             Rental::create([
                 'room_id' => $room4->id,
                 'tenant_id' => $tenant4->id,

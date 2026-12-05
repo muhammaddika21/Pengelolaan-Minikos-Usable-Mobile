@@ -21,22 +21,23 @@ rooms (1) ──────< (N) rentals (N) >────── (1) tenants
 
 ## 2. Detail Tabel
 
-### 2.1 `users` (Bawaan Laravel Breeze)
+### 2.1 `users` (Admin Login)
 | Kolom | Tipe | Keterangan |
 |---|---|---|
 | `id` | `bigint unsigned` (PK) | ID user |
 | `name` | `string` | Nama admin (misal: Ibu / Bapak) |
-| `email` | `string` (unique) | Email login |
+| `username` | `string(50)` (unique) | Username login (`ibu`, `bapak`) |
+| `email` | `string` (nullable, unique) | Email opsional |
 | `password` | `string` | Password ter-hash (bcrypt) |
-| `remember_token` | `string` (nullable) | Token Remember Me |
+| `remember_token` | `string` (nullable) | Token Ingat Saya |
 | `created_at`, `updated_at` | `timestamp` | Bawaan Laravel |
 
 ### 2.2 `rooms`
 | Kolom | Tipe | Keterangan |
 |---|---|---|
 | `id` | `bigint unsigned` (PK) | ID kamar |
-| `room_number` | `string` (unique) | Nomor/nama kamar (misal `"01"`, `"02"`) |
-| `monthly_price` | `unsignedInteger` | Harga sewa bulanan (Rupiah) |
+| `room_number` | `string` (unique) | Nomor kamar murni angka `1`–`99` (tanpa 0 di depan, tanpa minus) |
+| `monthly_price` | `unsignedInteger` | Harga sewa bulanan (minimal Rp 300.000) |
 | `status` | `string` (default `'available'`) | `'available'`, `'occupied'`, `'maintenance'` |
 | `notes` | `text` (nullable) | Catatan opsional kondisi kamar |
 | `created_at`, `updated_at` | `timestamp` | Bawaan Laravel |
@@ -48,12 +49,16 @@ rooms (1) ──────< (N) rentals (N) >────── (1) tenants
 | `name` | `string` | Nama lengkap penghuni utama |
 | `phone` | `string` (nullable) | Nomor HP / WhatsApp |
 | `marital_status` | `string` (default `'single'`) | `'single'` atau `'married'` |
-| `spouse_name` | `string` (nullable) | Nama pasangan (opsional jika menikah) |
-| `ktp_path` | `string` (nullable) | Path foto KTP di `storage/app/private` |
-| `kk_path` | `string` (nullable) | Path foto KK di `storage/app/private` |
-| `marriage_book_path` | `string` (nullable) | Path foto Buku Nikah di `storage/app/private` |
+| `spouse_name` | `string` (nullable, wajib jika `married`) | Nama pasangan |
+| `ktp_path` | `string` (`NOT NULL`) | Path foto KTP wajib di `storage/app/private` |
+| `kk_path` | `string` (nullable, wajib jika `married`) | Path foto KK di `storage/app/private` |
+| `marriage_book_path` | `string` (nullable, wajib jika `married`) | Path foto Buku Nikah di `storage/app/private` |
 | `notes` | `text` (nullable) | Catatan tambahan |
 | `created_at`, `updated_at` | `timestamp` | Bawaan Laravel |
+
+**Constraint Penting (`tenants`):**
+- `ktp_path` wajib `NOT NULL`.
+- `CHECK (marital_status <> 'married' OR (spouse_name IS NOT NULL AND kk_path IS NOT NULL AND marriage_book_path IS NOT NULL))` pada MySQL 8+.
 
 ### 2.4 `rentals`
 | Kolom | Tipe | Keterangan |

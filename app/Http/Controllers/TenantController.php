@@ -112,6 +112,12 @@ class TenantController extends Controller
 
         foreach ($fileMap as $inputKey => $column) {
             if (! $isMarried && $column !== 'ktp_path') {
+                $oldPath = $tenant->{$column};
+                if ($oldPath && Storage::disk('local')->exists($oldPath)) {
+                    Storage::disk('local')->delete($oldPath);
+                }
+                $attributes[$column] = null;
+
                 continue;
             }
 
