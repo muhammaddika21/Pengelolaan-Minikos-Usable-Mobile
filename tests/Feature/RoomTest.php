@@ -1,0 +1,130 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Rental;
+use App\Models\Room;
+use App\Models\Tenant;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class RoomTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_guest_cannot_access_rooms_page(): void
+    {
+        $this->get('/kamar')->assertRedirect('/masuk');
+    }
+
+    public function test_admin_can_view_and_filter_rooms(): void
+    {
+        $admin = User::factory()->create();
+
+        Room::create(['room_number' => '01', 'monthly_price' => 750000, 'status' => Room::STATUS_AVAILABLE]);
+        Room::create(['room_number' => '02', 'monthly_price' => 850000, 'status' => Room::STATUS_OCCUPIED]);
+
+        $this->actingAs($admin)
+            ->get('/kamar')
+            ->assertOk()
+            ->assertSee('Kamar 01')
+            ->assertSee('Kamar 02');
+
+        $this->actingAs($admin)
+            ->get('/kamar?status=available')
+            ->assertOk()
+            ->assertSee('Kamar 01')
+            ->assertDontSee('Kamar 02');
+    }
+
+    public function test_admin_can_create_a_new_room(): void
+    {
+        $admin = User::factory()->create();
+
+        $response = $this->actingAs($admin)->post('/kamar', [
+            'room_number' => '15',
+            'monthly_price' => 850000,
+            'notes' => 'Kamar baru lantai 2',
+        ]);
+
+        $response->assertRedirect('/kamar');
+        $this->assertDatabaseHas('rooms', [
+            'room_number' => '15',
+            'monthly_price' => 850000,
+            'status' => Room::STATUS_AVAILABLE,
+        ]);
+    }
+
+    public function test_duplicate_room_number_is_rejected(): void
+    {
+        $admin = User::factory()->create();
+        Room::create(['room_number' => '01', 'monthly_price' => 750000, 'status' => Room::STATUS_AVAILABLE]);
+
+        $response = $this->actingAs($admin)
+            ->from('/kamar/tambah')
+            ->post('/kamar', [
+                'room_number' => '01',
+                'monthly_price' => 800000,
+            ]);
+
+        $response->assertRedirect('/kamar/tambah');
+        $response->assertSessionHasErrors('room_number');
+    }
+
+    public function test_admin_can_update_room_price_and_notes(): void
+    {
+        $admin = User::factory()->create();
+        $room = Room::create(['room_number' => '03', 'monthly_price' => 700000, 'status' => Room::STATUS_AVAILABLE]);
+
+        $response = $this->actingAs($admin)->put("/kamar/{$room->id}", [
+            'room_number' => '03',
+            'monthly_price' => 800000,
+            'status' => Room::STATUS_MAINTENANCE,
+            'notes' => 'Cat ulang tembok',
+        ]);
+
+        $response->assertRedirect("/kamar/{$room->id}");
+        $this->assertDatabaseHas('rooms', [
+            'id' => $room->id,
+            'monthly_price' => 800000,
+            'status' => Room::STATUS_MAINTENANCE,
+            'notes' => 'Cat ulang tembok',
+        ]);
+    }
+
+    public function test_admin_can_delete_room_without_rental_history(): void
+    {
+        $admin = User::factory()->create();
+        $room = Room::create(['room_number' => '99', 'monthly_price' => 700000, 'status' => Room::STATUS_AVAILABLE]);
+
+        $this->actingAs($admin)
+            ->delete("/kamar/{$room->id}")
+            ->assertRedirect('/kamar');
+
+        $this->assertDatabaseMissing('rooms', ['id' => $room->id]);
+    }
+
+    public function test_admin_cannot_delete_room_that_has_rental_history(): void
+    {
+        $admin = User::factory()->create();
+        $room = Room::create(['room_number' => '05', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
+        $tenant = Tenant::create(['name' => 'Budi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+
+        Rental::create([
+            'room_id' => $room->id,
+            'tenant_id' => $tenant->id,
+            'start_date' => '2026-11-01',
+            'due_day' => 1,
+            'monthly_price' => 800000,
+            'status' => Rental::STATUS_ACTIVE,
+        ]);
+
+        $this->actingAs($admin)
+            ->delete("/kamar/{$room->id}")
+            ->assertRedirect("/kamar/{$room->id}")
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseHas('rooms', ['id' => $room->id]);
+    }
+}
