@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Models\Room;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class RoomRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        /** @var Room|null $room */
+        $room = $this->route('room');
+
+        return [
+            'room_number' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('rooms', 'room_number')->ignore($room?->id),
+            ],
+            'monthly_price' => ['required', 'integer', 'min:10000', 'max:100000000'],
+            'status' => [
+                'nullable',
+                Rule::in([
+                    Room::STATUS_AVAILABLE,
+                    Room::STATUS_OCCUPIED,
+                    Room::STATUS_MAINTENANCE,
+                ]),
+            ],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'room_number.required' => 'Nomor kamar wajib diisi.',
+            'room_number.unique' => 'Nomor kamar ini sudah dipakai kamar lain.',
+            'monthly_price.required' => 'Harga sewa bulanan wajib diisi.',
+            'monthly_price.integer' => 'Harga sewa harus berupa angka tanpa titik atau koma.',
+            'monthly_price.min' => 'Harga sewa minimal Rp 10.000.',
+        ];
+    }
+}
