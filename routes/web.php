@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\RentalController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
@@ -39,4 +40,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/penghuni/{tenant}/dokumen/{type}', [TenantController::class, 'document'])
         ->whereIn('type', ['ktp', 'kk', 'marriage_book'])
         ->name('tenants.document');
+
+    Route::get('/penyewaan/masuk', [RentalController::class, 'create'])->name('rentals.create');
+    Route::post('/penyewaan', [RentalController::class, 'store'])->name('rentals.store');
+    Route::get('/penyewaan/{rental}/keluar', [RentalController::class, 'showCheckout'])->name('rentals.checkout.form');
+    Route::post('/penyewaan/{rental}/keluar', [RentalController::class, 'checkout'])->name('rentals.checkout');
+    Route::get('/penyewaan/{rental}/pindah', [RentalController::class, 'showMove'])->name('rentals.move.form');
+    Route::post('/penyewaan/{rental}/pindah', [RentalController::class, 'move'])->name('rentals.move');
+    Route::patch('/penyewaan/{rental}/kunci-kembali', [RentalController::class, 'markKeyReturned'])->name('rentals.key-returned');
 });
