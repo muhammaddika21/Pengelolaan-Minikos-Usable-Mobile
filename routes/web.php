@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,4 +28,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/kamar/{room}/ubah', [RoomController::class, 'edit'])->name('rooms.edit');
     Route::put('/kamar/{room}', [RoomController::class, 'update'])->name('rooms.update');
     Route::delete('/kamar/{room}', [RoomController::class, 'destroy'])->name('rooms.destroy');
+
+    Route::get('/penghuni', [TenantController::class, 'index'])->name('tenants.index');
+    Route::get('/penghuni/tambah', [TenantController::class, 'create'])->name('tenants.create');
+    Route::post('/penghuni', [TenantController::class, 'store'])->name('tenants.store');
+    Route::get('/penghuni/{tenant}', [TenantController::class, 'show'])->name('tenants.show');
+    Route::get('/penghuni/{tenant}/ubah', [TenantController::class, 'edit'])->name('tenants.edit');
+    Route::put('/penghuni/{tenant}', [TenantController::class, 'update'])->name('tenants.update');
+    Route::delete('/penghuni/{tenant}', [TenantController::class, 'destroy'])->name('tenants.destroy');
+    Route::get('/penghuni/{tenant}/dokumen/{type}', [TenantController::class, 'document'])
+        ->whereIn('type', ['ktp', 'kk', 'marriage_book'])
+        ->name('tenants.document');
 });
