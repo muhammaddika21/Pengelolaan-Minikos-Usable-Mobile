@@ -41,18 +41,20 @@
                 @csrf
 
                 <div>
-                    <label for="email" class="block text-base font-semibold text-slate-800 mb-2">
-                        Email
+                    <label for="username" class="block text-base font-semibold text-slate-800 mb-2">
+                        Username
                     </label>
                     <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value="{{ old('email') }}"
+                        id="username"
+                        name="username"
+                        type="text"
+                        value="{{ old('username') }}"
                         required
                         autofocus
+                        autocapitalize="none"
+                        autocorrect="off"
                         autocomplete="username"
-                        placeholder="contoh: ibu@minikos.local"
+                        placeholder="contoh: ibu"
                         class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
                     >
                 </div>

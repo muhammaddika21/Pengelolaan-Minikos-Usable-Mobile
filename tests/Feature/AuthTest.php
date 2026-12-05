@@ -17,16 +17,17 @@ class AuthTest extends TestCase
         $response->assertRedirect('/masuk');
     }
 
-    public function test_admin_can_login_and_view_dashboard(): void
+    public function test_admin_can_login_with_username_case_insensitively_and_view_dashboard(): void
     {
         $user = User::factory()->create([
             'name' => 'Ibu',
-            'email' => 'ibu@minikos.local',
+            'username' => 'ibu',
             'password' => 'rahasia123',
         ]);
 
+        // Simulasi keyboard HP yang otomatis membuat huruf pertama kapital ("Ibu")
         $response = $this->post('/masuk', [
-            'email' => 'ibu@minikos.local',
+            'username' => 'Ibu',
             'password' => 'rahasia123',
             'remember' => '1',
         ]);
@@ -43,41 +44,41 @@ class AuthTest extends TestCase
     public function test_admin_cannot_login_with_wrong_password(): void
     {
         User::factory()->create([
-            'email' => 'ibu@minikos.local',
+            'username' => 'ibu',
             'password' => 'rahasia123',
         ]);
 
         $response = $this->from('/masuk')->post('/masuk', [
-            'email' => 'ibu@minikos.local',
+            'username' => 'ibu',
             'password' => 'salah-banget',
         ]);
 
         $this->assertGuest();
         $response->assertRedirect('/masuk');
-        $response->assertSessionHasErrors('email');
+        $response->assertSessionHasErrors('username');
     }
 
     public function test_login_is_rate_limited_after_five_failed_attempts(): void
     {
         User::factory()->create([
-            'email' => 'ibu@minikos.local',
+            'username' => 'ibu',
             'password' => 'rahasia123',
         ]);
 
         for ($i = 0; $i < 5; $i++) {
             $this->post('/masuk', [
-                'email' => 'ibu@minikos.local',
+                'username' => 'ibu',
                 'password' => 'salah',
             ]);
         }
 
         $response = $this->post('/masuk', [
-            'email' => 'ibu@minikos.local',
+            'username' => 'ibu',
             'password' => 'rahasia123',
         ]);
 
         $this->assertGuest();
-        $response->assertSessionHasErrors('email');
+        $response->assertSessionHasErrors('username');
     }
 
     public function test_authenticated_admin_can_logout(): void

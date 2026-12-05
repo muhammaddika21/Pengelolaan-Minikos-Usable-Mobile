@@ -11,11 +11,13 @@ class AdminUserSeeder extends Seeder
     {
         $admins = [
             [
+                'username' => 'ibu',
                 'name' => 'Ibu',
                 'email' => 'ibu@minikos.local',
                 'password' => 'password',
             ],
             [
+                'username' => 'bapak',
                 'name' => 'Bapak',
                 'email' => 'bapak@minikos.local',
                 'password' => 'password',
@@ -24,9 +26,10 @@ class AdminUserSeeder extends Seeder
 
         foreach ($admins as $admin) {
             User::firstOrCreate(
-                ['email' => $admin['email']],
+                ['username' => $admin['username']],
                 [
                     'name' => $admin['name'],
+                    'email' => $admin['email'],
                     'password' => $admin['password'],
                 ]
             );
