@@ -56,6 +56,24 @@
             @endif
 
             <div class="pt-1 flex flex-col gap-3">
+                @if ($tenant->activeRental)
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="{{ route('rentals.move.form', $tenant->activeRental) }}"
+                           class="py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-900 text-center text-sm font-bold transition">
+                            Pindah Kamar
+                        </a>
+                        <a href="{{ route('rentals.checkout.form', $tenant->activeRental) }}"
+                           class="py-3 px-3 rounded-2xl bg-red-50 hover:bg-red-100 border-2 border-red-300 text-red-800 text-center text-sm font-bold transition">
+                            Keluar Kos
+                        </a>
+                    </div>
+                @else
+                    <a href="{{ route('rentals.create', ['tenant_id' => $tenant->id]) }}"
+                       class="w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-center text-base font-bold transition">
+                        + Masukkan ke Kamar Kosong
+                    </a>
+                @endif
+
                 <a href="{{ route('tenants.edit', $tenant) }}"
                    class="w-full py-3.5 rounded-2xl bg-white hover:bg-emerald-50 border-2 border-emerald-700 text-emerald-800 text-center text-base font-bold transition">
                     Ubah Data / Unggah Dokumen
@@ -129,18 +147,40 @@
                 <h2 class="text-lg font-bold text-slate-900 mb-3">Riwayat Sewa</h2>
                 <div class="space-y-2.5">
                     @foreach ($tenant->rentals as $rental)
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="font-bold text-base text-slate-900">Kamar {{ $rental->room->room_number }}</span>
+                                <a href="{{ route('rooms.show', $rental->room) }}" class="font-bold text-base text-slate-900 hover:underline">
+                                    Kamar {{ $rental->room->room_number }}
+                                </a>
                                 <span class="text-xs font-bold px-2.5 py-1 rounded-lg {{ $rental->status === \App\Models\Rental::STATUS_ACTIVE ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700' }}">
                                     {{ $rental->status === \App\Models\Rental::STATUS_ACTIVE ? 'Aktif' : 'Sudah Keluar' }}
                                 </span>
                             </div>
-                            <div class="text-sm text-slate-600 mt-1">
+                            <div class="text-sm text-slate-600">
                                 {{ $rental->start_date->format('d/m/Y') }}
                                 &ndash;
                                 {{ $rental->end_date ? $rental->end_date->format('d/m/Y') : 'Sekarang' }}
                             </div>
+
+                            @if ($rental->status === \App\Models\Rental::STATUS_ENDED)
+                                @if (! $rental->key_returned)
+                                    <div class="pt-1 flex items-center justify-between gap-2">
+                                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-red-100 text-red-800">
+                                            Kunci belum kembali
+                                        </span>
+                                        <form method="POST" action="{{ route('rentals.key-returned', $rental) }}">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit"
+                                                    class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                                                Tandai Kunci Kembali
+                                            </button>
+                                        </form>
+                                    </div>
+                                @else
+                                    <div class="text-xs font-semibold text-emerald-700">Kunci sudah dikembalikan ✓</div>
+                                @endif
+                            @endif
                         </div>
                     @endforeach
                 </div>
