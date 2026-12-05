@@ -80,7 +80,6 @@ class TenantTest extends TestCase
 
         $response->assertRedirect("/penghuni/{$tenant->id}");
         $this->assertNotNull($tenant->ktp_path);
-        $this->assertTrue($tenant->hasRequiredDocuments());
         $this->assertSame('https://wa.me/6281234567890', $tenant->whatsappUrl());
         Storage::disk('local')->assertExists($tenant->ktp_path);
 
@@ -109,7 +108,6 @@ class TenantTest extends TestCase
 
         $this->assertTrue($tenant->isMarried());
         $this->assertSame('Siti Aminah', $tenant->spouse_name);
-        $this->assertTrue($tenant->hasRequiredDocuments());
         Storage::disk('local')->assertExists($tenant->ktp_path);
         Storage::disk('local')->assertExists($tenant->kk_path);
         Storage::disk('local')->assertExists($tenant->marriage_book_path);
@@ -171,8 +169,19 @@ class TenantTest extends TestCase
     public function test_admin_can_search_tenants_by_name(): void
     {
         $admin = User::factory()->create();
-        Tenant::create(['name' => 'Andi Pratama', 'marital_status' => Tenant::MARITAL_SINGLE]);
-        Tenant::create(['name' => 'Siti Aminah', 'marital_status' => Tenant::MARITAL_MARRIED]);
+        Tenant::create([
+            'name' => 'Andi Pratama',
+            'marital_status' => Tenant::MARITAL_SINGLE,
+            'ktp_path' => 'tenant-documents/ktp-andi.jpg',
+        ]);
+        Tenant::create([
+            'name' => 'Siti Aminah',
+            'marital_status' => Tenant::MARITAL_MARRIED,
+            'spouse_name' => 'Budi',
+            'ktp_path' => 'tenant-documents/ktp-siti.jpg',
+            'kk_path' => 'tenant-documents/kk-siti.jpg',
+            'marriage_book_path' => 'tenant-documents/bn-siti.jpg',
+        ]);
 
         $this->actingAs($admin)
             ->get('/penghuni?cari=Siti')
@@ -185,7 +194,11 @@ class TenantTest extends TestCase
     {
         $admin = User::factory()->create();
         $room = Room::create(['room_number' => '1', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
-        $tenant = Tenant::create(['name' => 'Budi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant = Tenant::create([
+            'name' => 'Budi',
+            'marital_status' => Tenant::MARITAL_SINGLE,
+            'ktp_path' => 'tenant-documents/ktp-budi.jpg',
+        ]);
 
         Rental::create([
             'room_id' => $room->id,
@@ -202,5 +215,16 @@ class TenantTest extends TestCase
             ->assertSessionHas('error');
 
         $this->assertDatabaseHas('tenants', ['id' => $tenant->id]);
+    }
+
+    public function test_database_constraint_rejects_married_tenant_without_required_documents(): void
+    {
+        $this->expectException(\Illuminate\Database\QueryException::class);
+
+        Tenant::create([
+            'name' => 'Bypass Check',
+            'marital_status' => Tenant::MARITAL_MARRIED,
+            'ktp_path' => 'tenant-documents/ktp.jpg',
+        ]);
     }
 }

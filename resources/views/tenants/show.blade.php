@@ -95,22 +95,15 @@
 
         {{-- Kartu Dokumen Identitas Privat --}}
         <section class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-3">
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg font-bold text-slate-900">Dokumen Identitas</h2>
-                @if ($tenant->hasRequiredDocuments())
-                    <span class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold">Lengkap ✓</span>
-                @else
-                    <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">Belum Lengkap</span>
-                @endif
-            </div>
+            <h2 class="text-lg font-bold text-slate-900">Dokumen Identitas</h2>
 
             @php
                 $docs = [
-                    ['type' => 'ktp', 'label' => 'Foto KTP', 'path' => $tenant->ktp_path],
+                    ['type' => 'ktp', 'label' => 'Foto KTP'],
                 ];
                 if ($tenant->isMarried()) {
-                    $docs[] = ['type' => 'kk', 'label' => 'Foto Kartu Keluarga (KK)', 'path' => $tenant->kk_path];
-                    $docs[] = ['type' => 'marriage_book', 'label' => 'Foto Buku Nikah', 'path' => $tenant->marriage_book_path];
+                    $docs[] = ['type' => 'kk', 'label' => 'Foto Kartu Keluarga (KK)'];
+                    $docs[] = ['type' => 'marriage_book', 'label' => 'Foto Buku Nikah'];
                 }
             @endphp
 
@@ -119,23 +112,16 @@
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
                         <div>
                             <div class="font-bold text-base text-slate-900">{{ $doc['label'] }}</div>
-                            <div class="text-sm {{ $doc['path'] ? 'text-emerald-700 font-semibold' : 'text-amber-700' }}">
-                                {{ $doc['path'] ? 'Sudah tersimpan aman' : 'Belum diunggah' }}
+                            <div class="text-sm text-emerald-700 font-semibold">
+                                Sudah tersimpan aman
                             </div>
                         </div>
 
-                        @if ($doc['path'])
-                            <a href="{{ route('tenants.document', ['tenant' => $tenant, 'type' => $doc['type']]) }}"
-                               target="_blank"
-                               class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">
-                                Lihat
-                            </a>
-                        @else
-                            <a href="{{ route('tenants.edit', $tenant) }}"
-                               class="shrink-0 px-4 py-2.5 rounded-xl bg-white border-2 border-slate-300 text-slate-700 text-sm font-bold">
-                                Unggah
-                            </a>
-                        @endif
+                        <a href="{{ route('tenants.document', ['tenant' => $tenant, 'type' => $doc['type']]) }}"
+                           target="_blank"
+                           class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">
+                            Lihat
+                        </a>
                     </div>
                 @endforeach
             </div>

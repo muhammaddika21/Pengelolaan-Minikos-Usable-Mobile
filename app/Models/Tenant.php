@@ -45,17 +45,6 @@ class Tenant extends Model
         return $this->isMarried() ? 'Menikah' : 'Belum Menikah';
     }
 
-    public function hasRequiredDocuments(): bool
-    {
-        if ($this->isMarried()) {
-            return filled($this->ktp_path)
-                && filled($this->kk_path)
-                && filled($this->marriage_book_path);
-        }
-
-        return filled($this->ktp_path);
-    }
-
     public function whatsappUrl(): ?string
     {
         if (blank($this->phone)) {

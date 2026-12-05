@@ -22,7 +22,7 @@ class RentalTest extends TestCase
     {
         $admin = User::factory()->create();
         $room = Room::create(['room_number' => '01', 'monthly_price' => 800000, 'status' => Room::STATUS_AVAILABLE]);
-        $tenant = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp.jpg']);
 
         $response = $this->actingAs($admin)->post('/penyewaan', [
             'room_id' => $room->id,
@@ -51,8 +51,8 @@ class RentalTest extends TestCase
     {
         $admin = User::factory()->create();
         $room = Room::create(['room_number' => '01', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
-        $tenant1 = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE]);
-        $tenant2 = Tenant::create(['name' => 'Budi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant1 = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp1.jpg']);
+        $tenant2 = Tenant::create(['name' => 'Budi', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp2.jpg']);
 
         Rental::create([
             'room_id' => $room->id,
@@ -81,7 +81,7 @@ class RentalTest extends TestCase
         $admin = User::factory()->create();
         $room1 = Room::create(['room_number' => '01', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
         $room2 = Room::create(['room_number' => '02', 'monthly_price' => 850000, 'status' => Room::STATUS_AVAILABLE]);
-        $tenant = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant = Tenant::create(['name' => 'Andi', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp.jpg']);
 
         Rental::create([
             'room_id' => $room1->id,
@@ -108,7 +108,7 @@ class RentalTest extends TestCase
     {
         $admin = User::factory()->create();
         $room = Room::create(['room_number' => '05', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
-        $tenant = Tenant::create(['name' => 'Budi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant = Tenant::create(['name' => 'Budi', 'marital_status' => Tenant::MARITAL_SINGLE, 'ktp_path' => 'tenant-documents/ktp-budi.jpg']);
 
         $rental = Rental::create([
             'room_id' => $room->id,
@@ -154,7 +154,14 @@ class RentalTest extends TestCase
         $admin = User::factory()->create();
         $oldRoom = Room::create(['room_number' => '01', 'monthly_price' => 750000, 'status' => Room::STATUS_OCCUPIED]);
         $newRoom = Room::create(['room_number' => '10', 'monthly_price' => 900000, 'status' => Room::STATUS_AVAILABLE]);
-        $tenant = Tenant::create(['name' => 'Siti', 'marital_status' => Tenant::MARITAL_MARRIED]);
+        $tenant = Tenant::create([
+            'name' => 'Siti',
+            'marital_status' => Tenant::MARITAL_MARRIED,
+            'spouse_name' => 'Budi',
+            'ktp_path' => 'tenant-documents/ktp.jpg',
+            'kk_path' => 'tenant-documents/kk.jpg',
+            'marriage_book_path' => 'tenant-documents/bn.jpg',
+        ]);
 
         $oldRental = Rental::create([
             'room_id' => $oldRoom->id,

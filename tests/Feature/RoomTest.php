@@ -144,7 +144,11 @@ class RoomTest extends TestCase
     {
         $admin = User::factory()->create();
         $room = Room::create(['room_number' => '5', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
-        $tenant = Tenant::create(['name' => 'Budi', 'marital_status' => Tenant::MARITAL_SINGLE]);
+        $tenant = Tenant::create([
+            'name' => 'Budi',
+            'marital_status' => Tenant::MARITAL_SINGLE,
+            'ktp_path' => 'tenant-documents/ktp-budi.jpg',
+        ]);
 
         Rental::create([
             'room_id' => $room->id,
