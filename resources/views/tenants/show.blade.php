@@ -33,20 +33,14 @@
                 @endif
             </div>
 
-            {{-- Tombol Cepat WhatsApp & Telepon --}}
-            @if ($tenant->phone)
-                <div class="grid grid-cols-2 gap-3">
-                    <a href="{{ $tenant->whatsappUrl() }}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center text-base font-bold transition">
-                        Chat WhatsApp
-                    </a>
-                    <a href="tel:{{ preg_replace('/[^0-9+]/', '', $tenant->phone) }}"
-                       class="py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-center text-base font-bold transition">
-                        Telepon
-                    </a>
-                </div>
+            {{-- Tombol Cepat WhatsApp --}}
+            @if ($tenant->whatsappUrl())
+                <a href="{{ $tenant->whatsappUrl() }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="block w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center text-base font-bold transition">
+                    Chat WhatsApp
+                </a>
             @endif
 
             @if ($tenant->notes)
