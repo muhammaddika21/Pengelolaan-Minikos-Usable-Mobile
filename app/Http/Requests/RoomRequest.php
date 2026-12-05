@@ -25,10 +25,10 @@ class RoomRequest extends FormRequest
             'room_number' => [
                 'required',
                 'string',
-                'max:50',
+                'regex:/^[1-9][0-9]?$/',
                 Rule::unique('rooms', 'room_number')->ignore($room?->id),
             ],
-            'monthly_price' => ['required', 'integer', 'min:10000', 'max:100000000'],
+            'monthly_price' => ['required', 'integer', 'min:300000', 'max:100000000'],
             'status' => [
                 'nullable',
                 Rule::in([
@@ -48,10 +48,11 @@ class RoomRequest extends FormRequest
     {
         return [
             'room_number.required' => 'Nomor kamar wajib diisi.',
+            'room_number.regex' => 'Nomor kamar harus angka 1 sampai 99 tanpa angka 0 di depan dan tidak boleh minus (contoh: 1, 2, 14).',
             'room_number.unique' => 'Nomor kamar ini sudah dipakai kamar lain.',
             'monthly_price.required' => 'Harga sewa bulanan wajib diisi.',
             'monthly_price.integer' => 'Harga sewa harus berupa angka tanpa titik atau koma.',
-            'monthly_price.min' => 'Harga sewa minimal Rp 10.000.',
+            'monthly_price.min' => 'Harga sewa minimal Rp 300.000.',
         ];
     }
 }

@@ -65,7 +65,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')
-            ->with('success', 'Anda sudah keluar dari MiniKos.');
+        return redirect()->route('login');
     }
 }

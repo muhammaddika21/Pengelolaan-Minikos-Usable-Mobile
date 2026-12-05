@@ -18,24 +18,25 @@ class RoomTest extends TestCase
         $this->get('/kamar')->assertRedirect('/masuk');
     }
 
-    public function test_admin_can_view_and_filter_rooms(): void
+    public function test_admin_can_view_rooms_ordered_numerically_and_filter(): void
     {
         $admin = User::factory()->create();
 
-        Room::create(['room_number' => '01', 'monthly_price' => 750000, 'status' => Room::STATUS_AVAILABLE]);
-        Room::create(['room_number' => '02', 'monthly_price' => 850000, 'status' => Room::STATUS_OCCUPIED]);
+        Room::create(['room_number' => '10', 'monthly_price' => 850000, 'status' => Room::STATUS_OCCUPIED]);
+        Room::create(['room_number' => '2', 'monthly_price' => 750000, 'status' => Room::STATUS_AVAILABLE]);
+        Room::create(['room_number' => '1', 'monthly_price' => 700000, 'status' => Room::STATUS_AVAILABLE]);
 
         $this->actingAs($admin)
             ->get('/kamar')
             ->assertOk()
-            ->assertSee('Kamar 01')
-            ->assertSee('Kamar 02');
+            ->assertSeeInOrder(['Kamar 1', 'Kamar 2', 'Kamar 10']);
 
         $this->actingAs($admin)
             ->get('/kamar?status=available')
             ->assertOk()
-            ->assertSee('Kamar 01')
-            ->assertDontSee('Kamar 02');
+            ->assertSee('Kamar 1')
+            ->assertSee('Kamar 2')
+            ->assertDontSee('Kamar 10');
     }
 
     public function test_admin_can_create_a_new_room(): void
@@ -56,15 +57,49 @@ class RoomTest extends TestCase
         ]);
     }
 
-    public function test_duplicate_room_number_is_rejected(): void
+    public function test_invalid_room_numbers_like_leading_zero_negative_or_zero_are_rejected(): void
     {
         $admin = User::factory()->create();
-        Room::create(['room_number' => '01', 'monthly_price' => 750000, 'status' => Room::STATUS_AVAILABLE]);
+
+        foreach (['01', '02', '0', '-1', '-2', '100', 'A1'] as $invalidNumber) {
+            $response = $this->actingAs($admin)
+                ->from('/kamar/tambah')
+                ->post('/kamar', [
+                    'room_number' => $invalidNumber,
+                    'monthly_price' => 750000,
+                ]);
+
+            $response->assertRedirect('/kamar/tambah');
+            $response->assertSessionHasErrors('room_number');
+        }
+
+        $this->assertSame(0, Room::count());
+    }
+
+    public function test_room_price_below_300000_is_rejected(): void
+    {
+        $admin = User::factory()->create();
 
         $response = $this->actingAs($admin)
             ->from('/kamar/tambah')
             ->post('/kamar', [
-                'room_number' => '01',
+                'room_number' => '1',
+                'monthly_price' => 250000,
+            ]);
+
+        $response->assertRedirect('/kamar/tambah');
+        $response->assertSessionHasErrors('monthly_price');
+    }
+
+    public function test_duplicate_room_number_is_rejected(): void
+    {
+        $admin = User::factory()->create();
+        Room::create(['room_number' => '1', 'monthly_price' => 750000, 'status' => Room::STATUS_AVAILABLE]);
+
+        $response = $this->actingAs($admin)
+            ->from('/kamar/tambah')
+            ->post('/kamar', [
+                'room_number' => '1',
                 'monthly_price' => 800000,
             ]);
 
@@ -75,10 +110,10 @@ class RoomTest extends TestCase
     public function test_admin_can_update_room_price_and_notes(): void
     {
         $admin = User::factory()->create();
-        $room = Room::create(['room_number' => '03', 'monthly_price' => 700000, 'status' => Room::STATUS_AVAILABLE]);
+        $room = Room::create(['room_number' => '3', 'monthly_price' => 700000, 'status' => Room::STATUS_AVAILABLE]);
 
         $response = $this->actingAs($admin)->put("/kamar/{$room->id}", [
-            'room_number' => '03',
+            'room_number' => '3',
             'monthly_price' => 800000,
             'status' => Room::STATUS_MAINTENANCE,
             'notes' => 'Cat ulang tembok',
@@ -108,7 +143,7 @@ class RoomTest extends TestCase
     public function test_admin_cannot_delete_room_that_has_rental_history(): void
     {
         $admin = User::factory()->create();
-        $room = Room::create(['room_number' => '05', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
+        $room = Room::create(['room_number' => '5', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
         $tenant = Tenant::create(['name' => 'Budi', 'marital_status' => Tenant::MARITAL_SINGLE]);
 
         Rental::create([

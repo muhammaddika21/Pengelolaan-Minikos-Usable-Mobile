@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -37,6 +38,12 @@ class Room extends Model
     public function activeRental(): HasOne
     {
         return $this->hasOne(Rental::class)->where('status', Rental::STATUS_ACTIVE);
+    }
+
+    public function scopeOrderByNumber(Builder $query): Builder
+    {
+        return $query->orderByRaw('CAST(room_number AS UNSIGNED) ASC')
+            ->orderBy('room_number');
     }
 
     public function isAvailable(): bool

@@ -55,6 +55,7 @@ class AuthTest extends TestCase
 
         $this->assertGuest();
         $response->assertRedirect('/masuk');
+        $response->assertSessionMissing('success');
         $response->assertSessionHasErrors('username');
     }
 
@@ -89,5 +90,6 @@ class AuthTest extends TestCase
 
         $this->assertGuest();
         $response->assertRedirect('/masuk');
+        $response->assertSessionMissing('success');
     }
 }

@@ -19,7 +19,7 @@ class RoomController extends Controller
             Room::STATUS_MAINTENANCE,
         ];
 
-        $query = Room::with('activeRental.tenant')->orderBy('room_number');
+        $query = Room::with('activeRental.tenant')->orderByNumber();
 
         if (in_array($statusFilter, $allowedStatuses, true)) {
             $query->where('status', $statusFilter);

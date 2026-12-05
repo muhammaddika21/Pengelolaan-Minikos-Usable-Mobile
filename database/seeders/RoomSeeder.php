@@ -16,7 +16,7 @@ class RoomSeeder extends Seeder
         ];
 
         foreach ($prices as $index => $price) {
-            $roomNumber = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
+            $roomNumber = (string) ($index + 1);
 
             Room::firstOrCreate(
                 ['room_number' => $roomNumber],

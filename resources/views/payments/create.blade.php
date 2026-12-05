@@ -46,7 +46,7 @@
                         name="amount"
                         type="number"
                         inputmode="numeric"
-                        min="10000"
+                        min="300000"
                         step="1000"
                         value="{{ old('amount', $rental->monthly_price) }}"
                         required

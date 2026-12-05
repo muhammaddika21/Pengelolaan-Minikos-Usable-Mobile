@@ -30,6 +30,40 @@ class TenantTest extends TestCase
         $this->get("/penghuni/{$tenant->id}/dokumen/ktp")->assertRedirect('/masuk');
     }
 
+    public function test_single_tenant_requires_ktp_file_on_create(): void
+    {
+        $admin = User::factory()->create();
+
+        $response = $this->actingAs($admin)
+            ->from('/penghuni/tambah')
+            ->post('/penghuni', [
+                'name' => 'Andi Tanpa KTP',
+                'marital_status' => Tenant::MARITAL_SINGLE,
+            ]);
+
+        $response->assertRedirect('/penghuni/tambah');
+        $response->assertSessionHasErrors('ktp_file');
+        $this->assertDatabaseMissing('tenants', ['name' => 'Andi Tanpa KTP']);
+    }
+
+    public function test_married_tenant_requires_spouse_name_ktp_kk_and_marriage_book(): void
+    {
+        Storage::fake('local');
+        $admin = User::factory()->create();
+
+        $response = $this->actingAs($admin)
+            ->from('/penghuni/tambah')
+            ->post('/penghuni', [
+                'name' => 'Budi Belum Lengkap',
+                'marital_status' => Tenant::MARITAL_MARRIED,
+                'ktp_file' => UploadedFile::fake()->image('ktp.jpg'),
+            ]);
+
+        $response->assertRedirect('/penghuni/tambah');
+        $response->assertSessionHasErrors(['spouse_name', 'kk_file', 'marriage_book_file']);
+        $this->assertDatabaseMissing('tenants', ['name' => 'Budi Belum Lengkap']);
+    }
+
     public function test_admin_can_create_single_tenant_with_private_ktp_and_view_it(): void
     {
         Storage::fake('local');
@@ -99,7 +133,7 @@ class TenantTest extends TestCase
         $this->assertDatabaseMissing('tenants', ['name' => 'Hacker']);
     }
 
-    public function test_updating_ktp_replaces_and_deletes_old_private_file(): void
+    public function test_updating_tenant_keeps_existing_ktp_and_replaces_when_new_file_uploaded(): void
     {
         Storage::fake('local');
         $admin = User::factory()->create();
@@ -111,6 +145,17 @@ class TenantTest extends TestCase
             'ktp_path' => $oldPath,
         ]);
 
+        // Edit nama tanpa upload ulang KTP -> harus tetap lolos
+        $this->actingAs($admin)->put("/penghuni/{$tenant->id}", [
+            'name' => 'Rina Saja',
+            'marital_status' => Tenant::MARITAL_SINGLE,
+        ])->assertRedirect("/penghuni/{$tenant->id}");
+
+        $tenant->refresh();
+        $this->assertSame('Rina Saja', $tenant->name);
+        $this->assertSame($oldPath, $tenant->ktp_path);
+
+        // Edit dengan upload KTP baru -> file lama dihapus, file baru tersimpan
         $this->actingAs($admin)->put("/penghuni/{$tenant->id}", [
             'name' => 'Rina Wijaya',
             'marital_status' => Tenant::MARITAL_SINGLE,
@@ -139,7 +184,7 @@ class TenantTest extends TestCase
     public function test_admin_cannot_delete_tenant_with_rental_history(): void
     {
         $admin = User::factory()->create();
-        $room = Room::create(['room_number' => '01', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
+        $room = Room::create(['room_number' => '1', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
         $tenant = Tenant::create(['name' => 'Budi', 'marital_status' => Tenant::MARITAL_SINGLE]);
 
         Rental::create([
