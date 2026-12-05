@@ -1,42 +1,46 @@
 @if ($errors->any())
     <div role="alert" class="mb-5 p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-base font-medium">
-        {{ $errors->first() }}
+        <ul class="list-disc pl-5 space-y-1">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     </div>
 @endif
 
 <div class="space-y-5">
     <div>
         <label for="room_number" class="block text-base font-bold text-slate-800 mb-2">
-            Nomor / Nama Kamar
+            Nomor Kamar <span class="text-red-600">*</span>
         </label>
         <input
             id="room_number"
             name="room_number"
             type="text"
+            inputmode="numeric"
             value="{{ old('room_number', $room->room_number ?? '') }}"
-            required
-            placeholder="contoh: 01, 15, atau A1"
+            placeholder="contoh: 1, 2, atau 15"
             class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
         >
+        <p class="mt-1.5 text-sm text-slate-500">Isi angka 1 sampai 99 saja (tanpa angka 0 di depan dan bukan minus).</p>
     </div>
 
     <div>
         <label for="monthly_price" class="block text-base font-bold text-slate-800 mb-2">
-            Harga Sewa per Bulan (Rupiah)
+            Harga Sewa per Bulan (Rupiah) <span class="text-red-600">*</span>
         </label>
         <input
             id="monthly_price"
             name="monthly_price"
             type="number"
             inputmode="numeric"
-            min="10000"
+            min="300000"
             step="1000"
             value="{{ old('monthly_price', $room->monthly_price ?? '') }}"
-            required
             placeholder="contoh: 800000"
             class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
         >
-        <p class="mt-1.5 text-sm text-slate-500">Tulis angka saja tanpa titik, misalnya 800000 untuk Rp 800.000.</p>
+        <p class="mt-1.5 text-sm text-slate-500">Tulis angka saja tanpa titik, minimal Rp 300.000 (contoh: 800000).</p>
     </div>
 
     @if (isset($room))

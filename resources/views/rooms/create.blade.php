@@ -13,7 +13,7 @@
             <h1 class="text-2xl font-bold text-slate-900 mb-1">Tambah Kamar Baru</h1>
             <p class="text-base text-slate-600 mb-5">Masukkan nomor kamar dan harga sewanya.</p>
 
-            <form method="POST" action="{{ route('rooms.store') }}">
+            <form method="POST" action="{{ route('rooms.store') }}" novalidate>
                 @csrf
                 @include('rooms._form', ['submitLabel' => 'Simpan Kamar'])
             </form>

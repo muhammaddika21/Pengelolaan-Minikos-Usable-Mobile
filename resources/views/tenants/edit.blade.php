@@ -13,7 +13,7 @@
             <h1 class="text-2xl font-bold text-slate-900 mb-1">Ubah Data Penghuni</h1>
             <p class="text-base text-slate-600 mb-5">Perbarui data atau unggah foto dokumen terbaru.</p>
 
-            <form method="POST" action="{{ route('tenants.update', $tenant) }}" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('tenants.update', $tenant) }}" enctype="multipart/form-data" novalidate>
                 @csrf
                 @method('PUT')
                 @include('tenants._form', ['tenant' => $tenant, 'submitLabel' => 'Simpan Perubahan'])

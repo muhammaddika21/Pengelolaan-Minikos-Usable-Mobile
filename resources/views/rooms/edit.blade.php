@@ -13,7 +13,7 @@
             <h1 class="text-2xl font-bold text-slate-900 mb-1">Ubah Kamar {{ $room->room_number }}</h1>
             <p class="text-base text-slate-600 mb-5">Perbarui harga sewa, status, atau catatan kamar.</p>
 
-            <form method="POST" action="{{ route('rooms.update', $room) }}">
+            <form method="POST" action="{{ route('rooms.update', $room) }}" novalidate>
                 @csrf
                 @method('PUT')
                 @include('rooms._form', ['room' => $room, 'submitLabel' => 'Simpan Perubahan'])

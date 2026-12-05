@@ -18,7 +18,7 @@ class RentalController extends Controller
     public function create(Request $request): View
     {
         $availableRooms = Room::where('status', Room::STATUS_AVAILABLE)
-            ->orderBy('room_number')
+            ->orderByNumber()
             ->get();
 
         $availableTenants = Tenant::whereDoesntHave('activeRental')
@@ -42,13 +42,14 @@ class RentalController extends Controller
             'room_id' => ['required', 'integer', 'exists:rooms,id'],
             'tenant_id' => ['required', 'integer', 'exists:tenants,id'],
             'start_date' => ['required', 'date'],
-            'monthly_price' => ['nullable', 'integer', 'min:10000', 'max:100000000'],
+            'monthly_price' => ['nullable', 'integer', 'min:300000', 'max:100000000'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ], [
             'room_id.required' => 'Kamar wajib dipilih.',
             'tenant_id.required' => 'Penghuni wajib dipilih.',
             'start_date.required' => 'Tanggal mulai masuk wajib diisi.',
             'monthly_price.integer' => 'Harga sewa harus berupa angka tanpa titik.',
+            'monthly_price.min' => 'Harga sewa minimal Rp 300.000.',
         ]);
 
         $rental = DB::transaction(function () use ($data) {
@@ -157,7 +158,7 @@ class RentalController extends Controller
 
         $availableRooms = Room::where('status', Room::STATUS_AVAILABLE)
             ->where('id', '!=', $rental->room_id)
-            ->orderBy('room_number')
+            ->orderByNumber()
             ->get();
 
         return view('rentals.move', compact('rental', 'availableRooms'));
@@ -173,7 +174,7 @@ class RentalController extends Controller
         $data = $request->validate([
             'new_room_id' => ['required', 'integer', 'exists:rooms,id', Rule::notIn([$rental->room_id])],
             'move_date' => ['required', 'date', 'after_or_equal:'.$rental->start_date->toDateString()],
-            'monthly_price' => ['nullable', 'integer', 'min:10000', 'max:100000000'],
+            'monthly_price' => ['nullable', 'integer', 'min:300000', 'max:100000000'],
             'keep_due_day' => ['nullable', 'boolean'],
             'old_key_returned' => ['nullable', 'boolean'],
             'notes' => ['nullable', 'string', 'max:1000'],
@@ -181,6 +182,7 @@ class RentalController extends Controller
             'new_room_id.required' => 'Kamar tujuan wajib dipilih.',
             'move_date.required' => 'Tanggal pindah wajib diisi.',
             'move_date.after_or_equal' => 'Tanggal pindah tidak boleh lebih awal dari tanggal masuk sebelumnya.',
+            'monthly_price.min' => 'Harga sewa minimal Rp 300.000.',
         ]);
 
         $keepDueDay = $request->boolean('keep_due_day', true);
