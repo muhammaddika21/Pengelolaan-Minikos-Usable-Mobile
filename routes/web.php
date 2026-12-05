@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\RentalController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TenantController;
@@ -48,4 +49,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/penyewaan/{rental}/pindah', [RentalController::class, 'showMove'])->name('rentals.move.form');
     Route::post('/penyewaan/{rental}/pindah', [RentalController::class, 'move'])->name('rentals.move');
     Route::patch('/penyewaan/{rental}/kunci-kembali', [RentalController::class, 'markKeyReturned'])->name('rentals.key-returned');
+
+    Route::get('/pembayaran', [PaymentController::class, 'index'])->name('payments.index');
+    Route::get('/pembayaran/catat/{rental}', [PaymentController::class, 'create'])->name('payments.create');
+    Route::post('/pembayaran', [PaymentController::class, 'store'])->name('payments.store');
+    Route::get('/pembayaran/{payment}/bukti', [PaymentController::class, 'proof'])->name('payments.proof');
+    Route::delete('/pembayaran/{payment}', [PaymentController::class, 'destroy'])->name('payments.destroy');
 });

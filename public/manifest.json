@@ -1,0 +1,31 @@
+{
+    "name": "MiniKos - Catatan Kos Praktis",
+    "short_name": "MiniKos",
+    "description": "Aplikasi pencatatan kamar, penghuni, dan pembayaran kos untuk pemilik.",
+    "start_url": "/beranda",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#f1f5f9",
+    "theme_color": "#047857",
+    "lang": "id",
+    "icons": [
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}
