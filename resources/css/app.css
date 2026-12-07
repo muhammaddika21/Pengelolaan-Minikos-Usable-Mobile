@@ -6,14 +6,14 @@
 @theme {
     --font-sans: 'Outfit', 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-    /* TailAdmin v2 Official Color Tokens */
-    --color-brand-25: #f2f7ff;
-    --color-brand-50: #ecf3ff;
-    --color-brand-100: #dde9ff;
-    --color-brand-200: #c2d6ff;
-    --color-brand-500: #465fff;
-    --color-brand-600: #3641f5;
-    --color-brand-700: #2a31d8;
+    /* TailAdmin Layout with MiniKos Emerald Brand Tokens */
+    --color-brand-25: #f0fdf9;
+    --color-brand-50: #ecfdf5;
+    --color-brand-100: #d1fae5;
+    --color-brand-200: #a7f3d0;
+    --color-brand-500: #047857;
+    --color-brand-600: #065f46;
+    --color-brand-700: #064e3b;
 
     --color-success-50: #ecfdf3;
     --color-success-100: #d1fadf;
@@ -73,8 +73,8 @@ textarea.ta-input {
 }
 
 .ta-input:focus {
-    border-color: #465fff;
-    box-shadow: 0 0 0 3px rgba(70, 95, 255, 0.12);
+    border-color: #047857;
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
     outline: none;
 }
 
@@ -92,7 +92,7 @@ textarea.ta-input {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 0.5rem;
-    background-color: #465fff;
+    background-color: #047857;
     color: #ffffff;
     font-weight: 600;
     box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
@@ -100,7 +100,7 @@ textarea.ta-input {
 }
 
 .ta-btn-primary:hover {
-    background-color: #3641f5;
+    background-color: #065f46;
 }
 
 .ta-btn-secondary {
