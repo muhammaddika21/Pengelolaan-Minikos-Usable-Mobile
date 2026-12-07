@@ -129,9 +129,15 @@
                     @foreach ($tenant->rentals as $rental)
                         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="flex items-center justify-between">
-                                <a href="{{ route('rooms.show', $rental->room) }}" class="font-bold text-base text-slate-900 hover:underline">
-                                    Kamar {{ $rental->room->room_number }}
-                                </a>
+                                @if ($rental->room->trashed())
+                                    <span class="font-bold text-base text-slate-700">
+                                        Kamar {{ $rental->room->room_number }} <span class="text-xs font-normal text-slate-500">(Sudah dihapus)</span>
+                                    </span>
+                                @else
+                                    <a href="{{ route('rooms.show', $rental->room) }}" class="font-bold text-base text-slate-900 hover:underline">
+                                        Kamar {{ $rental->room->room_number }}
+                                    </a>
+                                @endif
                                 <span class="text-xs font-bold px-2.5 py-1 rounded-lg {{ $rental->status === \App\Models\Rental::STATUS_ACTIVE ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700' }}">
                                     {{ $rental->status === \App\Models\Rental::STATUS_ACTIVE ? 'Aktif' : 'Sudah Keluar' }}
                                 </span>

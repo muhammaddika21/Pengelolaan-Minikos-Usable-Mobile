@@ -26,7 +26,9 @@ class RoomRequest extends FormRequest
                 'required',
                 'string',
                 'regex:/^[1-9][0-9]?$/',
-                Rule::unique('rooms', 'room_number')->ignore($room?->id),
+                Rule::unique('rooms', 'room_number')
+                    ->whereNull('deleted_at')
+                    ->ignore($room?->id),
             ],
             'monthly_price' => ['required', 'integer', 'min:300000', 'max:100000000'],
             'status' => [
