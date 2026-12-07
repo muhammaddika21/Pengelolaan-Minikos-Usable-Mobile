@@ -114,13 +114,22 @@ class RoomController extends Controller
 
     public function destroy(Room $room): RedirectResponse
     {
-        if ($room->rentals()->exists()) {
+        $activeRental = $room->activeRental()->with('tenant')->first();
+        if ($activeRental) {
             return redirect()->route('rooms.show', $room)
-                ->with('error', "Kamar {$room->room_number} tidak bisa dihapus karena sudah memiliki riwayat penyewaan.");
+                ->with('error', "Kamar {$room->room_number} sedang ditempati oleh {$activeRental->tenant->name}. Akhiri sewa (Keluar Kos) terlebih dahulu sebelum menghapus kamar.");
         }
 
         $number = $room->room_number;
-        $room->delete();
+
+        if ($room->rentals()->exists()) {
+            $room->delete();
+
+            return redirect()->route('rooms.index')
+                ->with('success', "Kamar {$number} berhasil dihapus dari daftar aktif. Riwayat penyewaan dan pembayaran sebelumnya tetap tersimpan aman.");
+        }
+
+        $room->forceDelete();
 
         return redirect()->route('rooms.index')
             ->with('success', "Kamar {$number} berhasil dihapus.");

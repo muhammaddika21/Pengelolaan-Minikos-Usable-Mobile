@@ -40,6 +40,7 @@ rooms (1) ──────< (N) rentals (N) >────── (1) tenants
 | `monthly_price` | `unsignedInteger` | Harga sewa bulanan (minimal Rp 300.000) |
 | `status` | `string` (default `'available'`) | `'available'`, `'occupied'`, `'maintenance'` |
 | `notes` | `text` (nullable) | Catatan opsional kondisi kamar |
+| `deleted_at` | `timestamp` (nullable) | Soft delete (arsip kamar agar histori keuangan tetap utuh) |
 | `created_at`, `updated_at` | `timestamp` | Bawaan Laravel |
 
 ### 2.3 `tenants`

@@ -45,9 +45,14 @@
                     Ubah Harga / Catatan
                 </a>
 
-                @if ($room->rentals->isEmpty())
+                @if (! $room->activeRental)
+                    @php
+                        $deleteConfirm = $room->rentals->isNotEmpty()
+                            ? "Yakin mau menghapus Kamar {$room->room_number} dari daftar aktif? Riwayat penyewaan dan pembayaran sebelumnya tetap tersimpan aman."
+                            : "Yakin mau menghapus Kamar {$room->room_number}? Data yang dihapus tidak bisa dikembalikan.";
+                    @endphp
                     <form method="POST" action="{{ route('rooms.destroy', $room) }}"
-                          onsubmit="return confirm('Yakin mau menghapus Kamar {{ $room->room_number }}? Data yang dihapus tidak bisa dikembalikan.');">
+                          onsubmit="return confirm('{{ $deleteConfirm }}');">
                         @csrf
                         @method('DELETE')
                         <button type="submit"

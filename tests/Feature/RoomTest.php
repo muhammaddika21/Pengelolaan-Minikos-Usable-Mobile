@@ -141,7 +141,7 @@ class RoomTest extends TestCase
         $this->assertDatabaseMissing('rooms', ['id' => $room->id]);
     }
 
-    public function test_admin_cannot_delete_room_that_has_rental_history(): void
+    public function test_admin_cannot_delete_room_with_active_rental(): void
     {
         $admin = User::factory()->create();
         $room = Room::create(['room_number' => '5', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
@@ -165,7 +165,73 @@ class RoomTest extends TestCase
             ->assertRedirect("/kamar/{$room->id}")
             ->assertSessionHas('error');
 
-        $this->assertDatabaseHas('rooms', ['id' => $room->id]);
+        $this->assertNotSoftDeleted('rooms', ['id' => $room->id]);
+    }
+
+    public function test_empty_room_with_past_rental_is_soft_deleted_preserving_payment_history(): void
+    {
+        $admin = User::factory()->create();
+        $room = Room::create(['room_number' => '12', 'monthly_price' => 800000, 'status' => Room::STATUS_AVAILABLE]);
+        $tenant = Tenant::create([
+            'name' => 'Rudi',
+            'marital_status' => Tenant::MARITAL_SINGLE,
+            'ktp_path' => 'tenant-documents/ktp-rudi.jpg',
+        ]);
+        $rental = Rental::create([
+            'room_id' => $room->id,
+            'tenant_id' => $tenant->id,
+            'start_date' => '2026-10-01',
+            'end_date' => '2026-11-30',
+            'due_day' => 1,
+            'monthly_price' => 800000,
+            'status' => Rental::STATUS_ENDED,
+            'key_returned' => true,
+        ]);
+        Payment::create([
+            'rental_id' => $rental->id,
+            'billing_year' => 2026,
+            'billing_month' => 11,
+            'amount' => 800000,
+            'paid_at' => '2026-11-01',
+        ]);
+
+        // Hapus kamar kosong yang punya riwayat -> soft delete
+        $this->actingAs($admin)
+            ->delete("/kamar/{$room->id}")
+            ->assertRedirect('/kamar')
+            ->assertSessionHas('success');
+
+        $this->assertSoftDeleted('rooms', ['id' => $room->id]);
+
+        // Hilang dari daftar kamar aktif (total aktif jadi 0)
+        $this->assertSame(0, Room::count());
+        $this->actingAs($admin)
+            ->get('/kamar')
+            ->assertOk()
+            ->assertSee('Semua (0)');
+
+        // Riwayat pembayaran bulan lalu & riwayat penghuni tetap utuh tanpa error
+        $this->actingAs($admin)
+            ->get('/pembayaran?tahun=2026&bulan=11&tab=paid')
+            ->assertOk()
+            ->assertSee('Kamar 12')
+            ->assertSee('Rp 800.000');
+
+        $this->actingAs($admin)
+            ->get("/penghuni/{$tenant->id}")
+            ->assertOk()
+            ->assertSee('Kamar 12')
+            ->assertSee('(Sudah dihapus)');
+
+        // Nomor kamar 12 bisa dibuat ulang lagi di masa depan
+        $this->actingAs($admin)
+            ->post('/kamar', [
+                'room_number' => '12',
+                'monthly_price' => 900000,
+            ])
+            ->assertRedirect('/kamar');
+
+        $this->assertSame(1, Room::where('room_number', '12')->count());
     }
 
     public function test_updating_occupied_room_price_keeps_active_rental_price_unless_checked(): void
