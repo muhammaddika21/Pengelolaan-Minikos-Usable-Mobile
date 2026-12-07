@@ -2,51 +2,51 @@
     $periodLabel = $periodStart->locale('id')->translatedFormat('F Y');
 @endphp
 
-{{-- Header & Navigasi Bulan --}}
-<div class="bg-white rounded-3xl border-2 border-slate-200 p-4 shadow-xs space-y-3">
+{{-- TailAdmin Month Selector & Revenue Card --}}
+<div class="ta-card p-5 space-y-4">
     <div class="flex items-center justify-between gap-2">
         <a href="{{ route('payments.index', ['tahun' => $prevPeriod->year, 'bulan' => $prevPeriod->month, 'tab' => $tab]) }}"
            data-ajax-nav
            aria-label="Bulan sebelumnya"
-           class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-base font-bold">
+           class="ta-btn-secondary px-3.5 py-2 text-sm">
             &larr;
         </a>
         <div class="text-center">
-            <h1 class="text-xl font-bold text-slate-900">{{ $periodLabel }}</h1>
-            <div class="text-sm text-slate-600">Rekap Pembayaran Sewa</div>
+            <h1 class="text-lg sm:text-xl font-bold text-gray-900">{{ $periodLabel }}</h1>
+            <div class="text-xs text-gray-500">Rekap Pembayaran Sewa</div>
         </div>
         <a href="{{ route('payments.index', ['tahun' => $nextPeriod->year, 'bulan' => $nextPeriod->month, 'tab' => $tab]) }}"
            data-ajax-nav
            aria-label="Bulan berikutnya"
-           class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-base font-bold">
+           class="ta-btn-secondary px-3.5 py-2 text-sm">
             &rarr;
         </a>
     </div>
 
-    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between gap-3">
         <div>
-            <div class="text-xs font-bold uppercase tracking-wide text-emerald-800">Pemasukan {{ $periodLabel }}</div>
-            <div class="text-2xl font-extrabold text-emerald-900">
+            <div class="text-xs font-medium text-gray-500">Pemasukan {{ $periodLabel }}</div>
+            <div class="text-2xl font-bold text-gray-900 mt-0.5 tabular-nums">
                 Rp {{ number_format($totalIncome, 0, ',', '.') }}
             </div>
         </div>
-        <div class="text-right text-sm font-bold text-emerald-800">
-            {{ $paidItems->count() }} Lunas<br>
-            <span class="text-amber-800">{{ $unpaidItems->count() }} Belum</span>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-full bg-success-50 text-success-700">{{ $paidItems->count() }} Lunas</span>
+            <span class="px-2.5 py-1 rounded-full bg-warning-50 text-warning-700">{{ $unpaidItems->count() }} Belum</span>
         </div>
     </div>
 </div>
 
-{{-- 2 Tab Besar: Belum Bayar / Sudah Lunas --}}
-<div class="grid grid-cols-2 gap-2.5">
+{{-- TailAdmin Segmented Control Tabs --}}
+<div class="p-1 rounded-xl bg-gray-100 grid grid-cols-2 gap-1">
     <a href="{{ route('payments.index', ['tahun' => $year, 'bulan' => $month, 'tab' => 'unpaid']) }}"
        data-ajax-nav
-       class="py-3.5 px-3 rounded-2xl text-center text-base font-bold border-2 transition {{ $tab === 'unpaid' ? 'bg-amber-600 border-amber-600 text-white' : 'bg-white border-slate-200 text-slate-700' }}">
+       class="py-2.5 px-3 rounded-lg text-center text-sm font-medium transition {{ $tab === 'unpaid' ? 'bg-white text-gray-900 shadow-xs font-semibold' : 'text-gray-500 hover:text-gray-800' }}">
         Belum Bayar ({{ $unpaidItems->count() }})
     </a>
     <a href="{{ route('payments.index', ['tahun' => $year, 'bulan' => $month, 'tab' => 'paid']) }}"
        data-ajax-nav
-       class="py-3.5 px-3 rounded-2xl text-center text-base font-bold border-2 transition {{ $tab === 'paid' ? 'bg-emerald-700 border-emerald-700 text-white' : 'bg-white border-slate-200 text-slate-700' }}">
+       class="py-2.5 px-3 rounded-lg text-center text-sm font-medium transition {{ $tab === 'paid' ? 'bg-white text-gray-900 shadow-xs font-semibold' : 'text-gray-500 hover:text-gray-800' }}">
         Sudah Lunas ({{ $paidItems->count() }})
     </a>
 </div>
@@ -54,9 +54,10 @@
 {{-- Konten Tab: Belum Bayar --}}
 @if ($tab === 'unpaid')
     @if ($unpaidItems->isEmpty())
-        <div class="bg-emerald-50 rounded-3xl border-2 border-emerald-200 p-6 text-center">
-            <div class="text-lg font-bold text-emerald-900">Semua sudah lunas!</div>
-            <p class="text-base text-emerald-800 mt-1">
+        <div class="ta-card p-6 text-center">
+            <div class="w-10 h-10 mx-auto rounded-full bg-success-50 text-success-600 flex items-center justify-center font-bold mb-2">&#10003;</div>
+            <div class="text-base font-semibold text-gray-900">Semua sudah lunas!</div>
+            <p class="text-sm text-gray-500 mt-0.5">
                 Tidak ada tagihan yang belum dibayar untuk {{ $periodLabel }}.
             </p>
         </div>
@@ -68,15 +69,10 @@
                     $status = $item['billing_status'];
                     $dueDate = $item['due_date'];
 
-                    $cardBorder = match ($status) {
-                        'overdue' => 'border-red-300 bg-red-50/40',
-                        'due_soon' => 'border-amber-300 bg-amber-50/50',
-                        default => 'border-slate-200 bg-white',
-                    };
                     $badgeStyle = match ($status) {
-                        'overdue' => 'bg-red-100 text-red-900 border-red-300',
-                        'due_soon' => 'bg-amber-100 text-amber-900 border-amber-300',
-                        default => 'bg-slate-100 text-slate-700 border-slate-200',
+                        'overdue' => 'bg-error-50 text-error-700',
+                        'due_soon' => 'bg-warning-50 text-warning-700',
+                        default => 'bg-gray-100 text-gray-600',
                     };
                     $badgeLabel = match ($status) {
                         'overdue' => 'Telat Bayar',
@@ -87,27 +83,27 @@
                     $waMessage = rawurlencode("Halo {$rental->tenant->name}, izin mengingatkan pembayaran kos Kamar {$rental->room->room_number} untuk bulan {$periodLabel} sebesar Rp " . number_format($rental->monthly_price, 0, ',', '.') . ". Terima kasih.");
                 @endphp
 
-                <div class="rounded-2xl border-2 p-4 shadow-xs space-y-3 {{ $cardBorder }}">
+                <div class="ta-card p-4 sm:p-5 space-y-4">
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <div class="text-xl font-bold text-slate-900">
+                            <div class="text-base font-semibold text-gray-900">
                                 Kamar {{ $rental->room->room_number }} &mdash; {{ $rental->tenant->name }}
                             </div>
-                            <div class="text-base text-slate-700 mt-0.5">
-                                Jatuh tempo: <strong>{{ $dueDate->locale('id')->translatedFormat('d F Y') }}</strong>
+                            <div class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                Jatuh tempo: <strong class="text-gray-700">{{ $dueDate->locale('id')->translatedFormat('d F Y') }}</strong>
                             </div>
-                            <div class="text-lg font-extrabold text-emerald-800 mt-1">
+                            <div class="text-lg font-bold text-gray-900 mt-1.5 tabular-nums">
                                 Rp {{ number_format($rental->monthly_price, 0, ',', '.') }}
                             </div>
                         </div>
-                        <span class="shrink-0 px-3 py-1 rounded-xl border text-xs font-bold {{ $badgeStyle }}">
+                        <span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $badgeStyle }}">
                             {{ $badgeLabel }}
                         </span>
                     </div>
 
                     <div class="flex gap-2.5">
                         <a href="{{ route('payments.create', ['rental' => $rental, 'tahun' => $year, 'bulan' => $month]) }}"
-                           class="flex-1 py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-center text-base font-bold transition">
+                           class="ta-btn-primary flex-1 py-2.5 px-4 text-sm">
                             Catat Sudah Bayar
                         </a>
 
@@ -115,7 +111,7 @@
                             <a href="{{ $rental->tenant->whatsappUrl() }}?text={{ $waMessage }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="shrink-0 py-3 px-4 rounded-xl bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold transition">
+                               class="ta-btn-secondary shrink-0 py-2.5 px-4 text-sm">
                                 Chat WA
                             </a>
                         @endif
@@ -127,8 +123,8 @@
 @else
     {{-- Konten Tab: Sudah Lunas --}}
     @if ($paidItems->isEmpty())
-        <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center">
-            <p class="text-base text-slate-600">Belum ada pembayaran yang tercatat untuk {{ $periodLabel }}.</p>
+        <div class="ta-card p-8 text-center">
+            <p class="text-sm text-gray-500">Belum ada pembayaran yang tercatat untuk {{ $periodLabel }}.</p>
         </div>
     @else
         <div class="space-y-3">
@@ -138,44 +134,43 @@
                     $payment = $item['payment'];
                 @endphp
 
-                <div class="bg-white rounded-2xl border-2 border-emerald-200 p-4 shadow-xs space-y-3">
+                <div class="ta-card p-4 sm:p-5 space-y-3">
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <div class="text-xl font-bold text-slate-900">
+                            <div class="text-base font-semibold text-gray-900">
                                 Kamar {{ $rental->room->room_number }} &mdash; {{ $rental->tenant->name }}
                             </div>
-                            <div class="text-base text-slate-600 mt-0.5">
-                                Dibayar: <strong>{{ $payment->paid_at->locale('id')->translatedFormat('d F Y') }}</strong>
+                            <div class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                                Dibayar: <strong class="text-gray-700">{{ $payment->paid_at->locale('id')->translatedFormat('d F Y') }}</strong>
                             </div>
-                            <div class="text-lg font-extrabold text-emerald-800 mt-1">
+                            <div class="text-lg font-bold text-gray-900 mt-1.5 tabular-nums">
                                 Rp {{ number_format($payment->amount, 0, ',', '.') }}
                             </div>
                             @if ($payment->notes)
-                                <div class="text-sm text-slate-600 mt-1">Catatan: {{ $payment->notes }}</div>
+                                <div class="text-xs text-gray-500 mt-1">Catatan: {{ $payment->notes }}</div>
                             @endif
                         </div>
-                        <span class="shrink-0 px-3 py-1 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">
+                        <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-success-50 text-success-700 text-xs font-semibold">
                             Lunas ✓
                         </span>
                     </div>
 
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-gray-100">
                         @if ($payment->proof_path)
                             <a href="{{ route('payments.proof', $payment) }}"
                                target="_blank"
-                               class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-sm font-bold">
+                               class="ta-btn-secondary px-3.5 py-1.5 text-xs">
                                 Lihat Bukti TF
                             </a>
                         @else
-                            <span class="text-sm text-slate-500">Tanpa foto bukti TF</span>
+                            <span class="text-xs text-gray-400">Tanpa foto bukti TF</span>
                         @endif
 
                         <form method="POST" action="{{ route('payments.destroy', $payment) }}"
                               onsubmit="return confirm('Batalkan status lunas Kamar {{ $rental->room->room_number }} untuk {{ $periodLabel }}?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit"
-                                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-red-50 border border-red-300 text-red-700 text-sm font-bold">
+                            <button type="submit" class="ta-btn-danger px-3 py-1.5 text-xs">
                                 Batalkan
                             </button>
                         </form>

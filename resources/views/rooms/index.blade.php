@@ -3,15 +3,15 @@
 @section('title', 'Daftar Kamar')
 
 @section('content')
-    <div class="space-y-4">
-        {{-- Header & Tombol Tambah --}}
+    <div class="space-y-5">
+        {{-- TailAdmin Page Header --}}
         <div class="flex items-center justify-between gap-3">
             <div>
-                <h1 class="text-2xl font-bold text-slate-900">Daftar Kamar</h1>
-                <p class="text-sm text-slate-600">Ketuk kamar untuk melihat detail atau ubah harga</p>
+                <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Daftar Kamar</h1>
+                <p class="text-sm text-gray-500 mt-0.5">Kelola kamar, status, dan tarif sewa bulanan</p>
             </div>
             <a href="{{ route('rooms.create') }}"
-               class="shrink-0 inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-base font-bold shadow-xs transition">
+               class="ta-btn-primary shrink-0 px-4 py-2.5 text-sm">
                 <span>+ Tambah</span>
             </a>
         </div>

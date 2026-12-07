@@ -5,13 +5,13 @@
 @section('content')
     <div class="space-y-4">
         <a href="{{ route('rooms.index') }}"
-           class="inline-flex items-center gap-1.5 text-base font-bold text-emerald-700 hover:text-emerald-800">
+           class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-brand-500">
             &larr; Kembali ke Daftar Kamar
         </a>
 
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs">
-            <h1 class="text-2xl font-bold text-slate-900 mb-1">Tambah Kamar Baru</h1>
-            <p class="text-base text-slate-600 mb-5">Masukkan nomor kamar dan harga sewanya.</p>
+        <div class="ta-card p-5 sm:p-6">
+            <h1 class="text-xl font-bold text-gray-900">Tambah Kamar Baru</h1>
+            <p class="text-sm text-gray-500 mt-0.5 mb-5">Masukkan nomor kamar dan harga sewanya.</p>
 
             <form method="POST" action="{{ route('rooms.store') }}" novalidate>
                 @csrf

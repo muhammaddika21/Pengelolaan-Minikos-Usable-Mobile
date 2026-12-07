@@ -240,7 +240,7 @@ function initAjaxKeyReturn() {
                 const statusBox = form.closest('[data-key-status-box]');
                 if (statusBox) {
                     const doneBadge = document.createElement('div');
-                    doneBadge.className = 'text-xs font-semibold text-emerald-700';
+                    doneBadge.className = 'text-xs font-semibold text-success-700';
                     doneBadge.textContent = 'Kunci sudah dikembalikan ✓';
                     statusBox.replaceWith(doneBadge);
                 }

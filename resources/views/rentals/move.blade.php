@@ -5,42 +5,37 @@
 @section('content')
     <div class="space-y-4">
         <a href="{{ route('rooms.show', $rental->room) }}"
-           class="inline-flex items-center gap-1.5 text-base font-bold text-emerald-700 hover:text-emerald-800">
+           class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-brand-500">
             &larr; Kembali ke Kamar {{ $rental->room->room_number }}
         </a>
 
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-5">
+        <div class="ta-card p-5 sm:p-6 space-y-5">
             <div>
-                <h1 class="text-2xl font-bold text-slate-900">Pindah Kamar</h1>
-                <p class="text-base text-slate-600 mt-1">
-                    <strong>{{ $rental->tenant->name }}</strong> pindah dari <strong>Kamar {{ $rental->room->room_number }}</strong>
+                <h1 class="text-xl font-bold text-gray-900">Pindah Kamar</h1>
+                <p class="text-sm text-gray-600 mt-1">
+                    <strong class="text-gray-900">{{ $rental->tenant->name }}</strong> pindah dari <strong class="text-gray-900">Kamar {{ $rental->room->room_number }}</strong>
                 </p>
             </div>
 
             @if ($errors->any())
-                <div role="alert" class="p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-base font-medium">
+                <div role="alert" class="p-4 rounded-xl bg-error-50 border border-error-100 text-error-700 text-sm">
                     {{ $errors->first() }}
                 </div>
             @endif
 
             @if ($availableRooms->isEmpty())
-                <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-950 text-base">
+                <div class="p-4 rounded-xl bg-warning-50 border border-warning-100 text-warning-700 text-sm">
                     Tidak ada kamar kosong lain yang tersedia untuk pindah saat ini.
                 </div>
             @else
-                <form method="POST" action="{{ route('rentals.move', $rental) }}" class="space-y-5">
+                <form method="POST" action="{{ route('rentals.move', $rental) }}" class="space-y-4">
                     @csrf
 
                     <div>
-                        <label for="new_room_id" class="block text-base font-bold text-slate-800 mb-2">
-                            Pilih Kamar Tujuan
+                        <label for="new_room_id" class="ta-label">
+                            Pilih Kamar Tujuan <span class="text-error-600">*</span>
                         </label>
-                        <select
-                            id="new_room_id"
-                            name="new_room_id"
-                            required
-                            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
-                        >
+                        <select id="new_room_id" name="new_room_id" required class="ta-input">
                             <option value="">-- Pilih Kamar Baru --</option>
                             @foreach ($availableRooms as $room)
                                 <option
@@ -55,8 +50,8 @@
                     </div>
 
                     <div>
-                        <label for="move_date" class="block text-base font-bold text-slate-800 mb-2">
-                            Tanggal Pindah
+                        <label for="move_date" class="ta-label">
+                            Tanggal Pindah <span class="text-error-600">*</span>
                         </label>
                         <input
                             id="move_date"
@@ -65,12 +60,12 @@
                             value="{{ old('move_date', now()->toDateString()) }}"
                             min="{{ $rental->start_date->toDateString() }}"
                             required
-                            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                            class="ta-input"
                         >
                     </div>
 
                     <div>
-                        <label for="monthly_price" class="block text-base font-bold text-slate-800 mb-2">
+                        <label for="monthly_price" class="ta-label">
                             Harga Sewa Kamar Baru (Rupiah)
                         </label>
                         <input
@@ -82,45 +77,45 @@
                             step="1000"
                             value="{{ old('monthly_price') }}"
                             placeholder="Otomatis mengikuti harga kamar baru"
-                            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                            class="ta-input"
                         >
                     </div>
 
-                    <div class="space-y-3">
-                        <label for="keep_due_day" class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer select-none">
+                    <div class="space-y-2.5">
+                        <label for="keep_due_day" class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-50 border border-gray-200 cursor-pointer select-none">
                             <input
                                 id="keep_due_day"
                                 name="keep_due_day"
                                 type="checkbox"
                                 value="1"
                                 @checked(old('keep_due_day', true))
-                                class="mt-0.5 w-5 h-5 rounded border-slate-400 text-emerald-700"
+                                class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-500"
                             >
-                            <span class="text-base text-slate-800">
-                                Tetap pakai tanggal jatuh tempo lama (<strong>tanggal {{ $rental->due_day }}</strong>)
+                            <span class="text-sm text-gray-700">
+                                Tetap pakai tanggal jatuh tempo lama (<strong class="text-gray-900">tanggal {{ $rental->due_day }}</strong>)
                             </span>
                         </label>
 
-                        <label for="old_key_returned" class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer select-none">
+                        <label for="old_key_returned" class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-50 border border-gray-200 cursor-pointer select-none">
                             <input
                                 id="old_key_returned"
                                 name="old_key_returned"
                                 type="checkbox"
                                 value="1"
                                 @checked(old('old_key_returned', true))
-                                class="mt-0.5 w-5 h-5 rounded border-slate-400 text-emerald-700"
+                                class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-500"
                             >
-                            <span class="text-base text-slate-800">
+                            <span class="text-sm text-gray-700">
                                 Kunci Kamar {{ $rental->room->room_number }} (lama) sudah dikembalikan
                             </span>
                         </label>
                     </div>
 
-                    <button
-                        type="submit"
-                        class="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-sm transition">
-                        Simpan Pindah Kamar
-                    </button>
+                    <div class="pt-2">
+                        <button type="submit" class="ta-btn-primary w-full py-3 text-sm">
+                            Simpan Pindah Kamar
+                        </button>
+                    </div>
                 </form>
             @endif
         </div>
