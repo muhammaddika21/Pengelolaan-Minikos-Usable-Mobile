@@ -33,7 +33,9 @@ class TenantController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('tenants.index', compact('tenants', 'search'));
+        $viewName = $request->ajax() ? 'tenants._list' : 'tenants.index';
+
+        return view($viewName, compact('tenants', 'search'));
     }
 
     public function create(): View

@@ -6,6 +6,7 @@ use App\Models\Rental;
 use App\Models\Room;
 use App\Models\Tenant;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -230,12 +231,21 @@ class RentalController extends Controller
             ->with('success', "{$newRental->tenant->name} berhasil dipindahkan ke Kamar {$newRental->room->room_number}.");
     }
 
-    public function markKeyReturned(Rental $rental): RedirectResponse
+    public function markKeyReturned(Request $request, Rental $rental): RedirectResponse|JsonResponse
     {
         $rental->load(['room', 'tenant']);
 
         $rental->update(['key_returned' => true]);
 
-        return back()->with('success', "Kunci Kamar {$rental->room->room_number} dari {$rental->tenant->name} sudah ditandai kembali.");
+        $message = "Kunci Kamar {$rental->room->room_number} dari {$rental->tenant->name} sudah ditandai kembali.";
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'message' => $message,
+            ]);
+        }
+
+        return back()->with('success', $message);
     }
 }

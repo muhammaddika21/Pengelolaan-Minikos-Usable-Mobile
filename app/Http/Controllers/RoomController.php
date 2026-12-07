@@ -37,7 +37,9 @@ class RoomController extends Controller
             Room::STATUS_MAINTENANCE => Room::where('status', Room::STATUS_MAINTENANCE)->count(),
         ];
 
-        return view('rooms.index', compact('rooms', 'statusFilter', 'counts'));
+        $viewName = $request->ajax() ? 'rooms._list' : 'rooms.index';
+
+        return view($viewName, compact('rooms', 'statusFilter', 'counts'));
     }
 
     public function create(): View
