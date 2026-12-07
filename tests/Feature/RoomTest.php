@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Payment;
 use App\Models\Rental;
 use App\Models\Room;
 use App\Models\Tenant;
@@ -165,5 +166,51 @@ class RoomTest extends TestCase
             ->assertSessionHas('error');
 
         $this->assertDatabaseHas('rooms', ['id' => $room->id]);
+    }
+
+    public function test_updating_occupied_room_price_keeps_active_rental_price_unless_checked(): void
+    {
+        $admin = User::factory()->create();
+        $room = Room::create(['room_number' => '1', 'monthly_price' => 700000, 'status' => Room::STATUS_OCCUPIED]);
+        $tenant = Tenant::create([
+            'name' => 'Andi',
+            'marital_status' => Tenant::MARITAL_SINGLE,
+            'ktp_path' => 'tenant-documents/ktp-andi.jpg',
+        ]);
+        $rental = Rental::create([
+            'room_id' => $room->id,
+            'tenant_id' => $tenant->id,
+            'start_date' => '2026-11-01',
+            'due_day' => 1,
+            'monthly_price' => 700000,
+            'status' => Rental::STATUS_ACTIVE,
+        ]);
+        $pastPayment = Payment::create([
+            'rental_id' => $rental->id,
+            'billing_year' => 2026,
+            'billing_month' => 11,
+            'amount' => 700000,
+            'paid_at' => '2026-11-01',
+        ]);
+
+        // 1. Tanpa centang -> harga kamar naik 800rb, kontrak Andi tetap 700rb
+        $this->actingAs($admin)->put("/kamar/{$room->id}", [
+            'room_number' => '1',
+            'monthly_price' => 800000,
+        ])->assertRedirect("/kamar/{$room->id}");
+
+        $this->assertDatabaseHas('rooms', ['id' => $room->id, 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
+        $this->assertDatabaseHas('rentals', ['id' => $rental->id, 'monthly_price' => 700000]);
+
+        // 2. Dengan centang -> kontrak Andi ikut naik 850rb, pembayaran bulan lalu tetap 700rb
+        $this->actingAs($admin)->put("/kamar/{$room->id}", [
+            'room_number' => '1',
+            'monthly_price' => 850000,
+            'apply_to_active_rental' => '1',
+        ])->assertRedirect("/kamar/{$room->id}");
+
+        $this->assertDatabaseHas('rooms', ['id' => $room->id, 'monthly_price' => 850000]);
+        $this->assertDatabaseHas('rentals', ['id' => $rental->id, 'monthly_price' => 850000]);
+        $this->assertDatabaseHas('payments', ['id' => $pastPayment->id, 'amount' => 700000]);
     }
 }

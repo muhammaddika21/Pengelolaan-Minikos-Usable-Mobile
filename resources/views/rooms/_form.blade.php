@@ -45,6 +45,26 @@
 
     @if (isset($room))
         @if ($room->activeRental)
+            <label for="apply_to_active_rental"
+                   class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 cursor-pointer select-none">
+                <input
+                    id="apply_to_active_rental"
+                    name="apply_to_active_rental"
+                    type="checkbox"
+                    value="1"
+                    @checked(old('apply_to_active_rental'))
+                    class="mt-0.5 w-6 h-6 rounded border-amber-500 text-emerald-700 focus:ring-emerald-600"
+                >
+                <div>
+                    <div class="text-base font-bold text-slate-900">
+                        Terapkan harga baru ini juga untuk penghuni saat ini ({{ $room->activeRental->tenant->name }})
+                    </div>
+                    <div class="text-sm text-slate-600 mt-0.5">
+                        Biarkan kosong jika tarif {{ $room->activeRental->tenant->name }} tetap Rp {{ number_format($room->activeRental->monthly_price, 0, ',', '.') }}/bulan. Riwayat pembayaran bulan lalu tidak berubah.
+                    </div>
+                </div>
+            </label>
+
             <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
                 Status kamar ini sedang <strong>Terisi</strong>. Untuk mengosongkannya, gunakan menu <strong>Keluar Kos</strong> pada data penyewaan.
             </div>
