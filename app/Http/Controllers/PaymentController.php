@@ -88,7 +88,9 @@ class PaymentController extends Controller
         $prevPeriod = $periodStart->copy()->subMonth();
         $nextPeriod = $periodStart->copy()->addMonth();
 
-        return view('payments.index', compact(
+        $viewName = $request->ajax() ? 'payments._content' : 'payments.index';
+
+        return view($viewName, compact(
             'year',
             'month',
             'tab',

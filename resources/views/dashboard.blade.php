@@ -56,17 +56,15 @@
         </a>
 
         {{-- Bagian Perlu Perhatian Hari Ini --}}
-        <section class="space-y-3">
+        <section id="dashboard-alerts-section" class="space-y-3">
             <h2 class="text-lg font-bold text-slate-900">Perlu Perhatian Hari Ini</h2>
 
-            @if (! $hasAlerts)
-                <div class="bg-emerald-50 rounded-3xl border-2 border-emerald-200 p-5">
-                    <div class="text-lg font-bold text-emerald-900">Semua Aman ✓</div>
-                    <p class="text-base text-emerald-800 mt-1">
-                        Tidak ada penghuni yang terlambat bayar, mendekati jatuh tempo, atau belum mengembalikan kunci hari ini.
-                    </p>
-                </div>
-            @endif
+            <div id="dashboard-all-clear" class="bg-emerald-50 rounded-3xl border-2 border-emerald-200 p-5 {{ $hasAlerts ? 'hidden' : '' }}">
+                <div class="text-lg font-bold text-emerald-900">Semua Aman ✓</div>
+                <p class="text-base text-emerald-800 mt-1">
+                    Tidak ada penghuni yang terlambat bayar, mendekati jatuh tempo, atau belum mengembalikan kunci hari ini.
+                </p>
+            </div>
 
             {{-- 1. Telat Bayar (Merah) --}}
             @foreach ($overdueItems as $item)
@@ -74,7 +72,7 @@
                     $rental = $item['rental'];
                     $waMessage = rawurlencode("Halo {$rental->tenant->name}, izin mengingatkan pembayaran kos Kamar {$rental->room->room_number} bulan {$monthLabel} sebesar Rp " . number_format($rental->monthly_price, 0, ',', '.') . " (jatuh tempo tanggal {$rental->due_day}). Terima kasih.");
                 @endphp
-                <div class="bg-red-50 rounded-2xl border-2 border-red-300 p-4 space-y-3">
+                <div data-alert-card class="bg-red-50 rounded-2xl border-2 border-red-300 p-4 space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="inline-block px-2.5 py-0.5 rounded-lg bg-red-600 text-white text-xs font-bold mb-1.5">
@@ -118,7 +116,7 @@
                     };
                     $waMessage = rawurlencode("Halo {$rental->tenant->name}, izin mengingatkan pembayaran kos Kamar {$rental->room->room_number} bulan {$monthLabel} sebesar Rp " . number_format($rental->monthly_price, 0, ',', '.') . " jatuh tempo tanggal {$rental->due_day}. Terima kasih.");
                 @endphp
-                <div class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
+                <div data-alert-card class="bg-amber-50 rounded-2xl border-2 border-amber-300 p-4 space-y-3">
                     <div>
                         <span class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-600 text-white text-xs font-bold mb-1.5">
                             {{ $dueNote }}
@@ -151,7 +149,7 @@
 
             {{-- 3. Pengingat Kunci Belum Kembali (Merah) --}}
             @foreach ($unreturnedKeys as $rental)
-                <div class="bg-red-50 rounded-2xl border-2 border-red-300 p-4 space-y-3">
+                <div data-alert-card class="bg-red-50 rounded-2xl border-2 border-red-300 p-4 space-y-3">
                     <div>
                         <span class="inline-block px-2.5 py-0.5 rounded-lg bg-red-700 text-white text-xs font-bold mb-1.5">
                             Kunci Belum Kembali
@@ -165,7 +163,7 @@
                     </div>
 
                     <div class="flex gap-2.5">
-                        <form method="POST" action="{{ route('rentals.key-returned', $rental) }}" class="flex-1">
+                        <form method="POST" action="{{ route('rentals.key-returned', $rental) }}" data-ajax-key-form="dashboard" class="flex-1">
                             @csrf
                             @method('PATCH')
                             <button type="submit"

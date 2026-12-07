@@ -127,11 +127,11 @@
 
                             @if ($rental->status === \App\Models\Rental::STATUS_ENDED)
                                 @if (! $rental->key_returned)
-                                    <div class="pt-1 flex items-center justify-between gap-2">
+                                    <div data-key-status-box class="pt-1 flex items-center justify-between gap-2">
                                         <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-red-100 text-red-800">
                                             Kunci belum kembali
                                         </span>
-                                        <form method="POST" action="{{ route('rentals.key-returned', $rental) }}">
+                                        <form method="POST" action="{{ route('rentals.key-returned', $rental) }}" data-ajax-key-form="history">
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit"
