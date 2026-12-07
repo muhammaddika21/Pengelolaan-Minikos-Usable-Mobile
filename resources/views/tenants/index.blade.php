@@ -20,9 +20,8 @@
         <form method="GET"
               action="{{ route('tenants.index') }}"
               data-ajax-search-form
-              data-ajax-target="#tenants-list-container"
-              class="flex gap-2">
-            <div class="relative flex-1">
+              data-ajax-target="#tenants-list-container">
+            <div class="relative">
                 <input
                     type="text"
                     name="cari"
@@ -40,10 +39,6 @@
                     &times;
                 </button>
             </div>
-            <button type="submit"
-                    class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-base font-bold">
-                Cari
-            </button>
         </form>
 
         <div id="tenants-list-container" class="space-y-4 transition-opacity duration-150">

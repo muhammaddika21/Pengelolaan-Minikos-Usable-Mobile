@@ -2,7 +2,7 @@
  * MiniKos — Progressive Enhancement AJAX (Vanilla JS Modern)
  *
  * Fitur:
- * 1. Live Search Penghuni (Debounce 300ms + AbortController + tombol Reset)
+ * 1. Live Search Penghuni (Debounce 200ms + AbortController + tombol Reset)
  * 2. Navigasi Partial Tanpa Refresh (Filter Kamar, Pindah Bulan & Tab Pembayaran + History API)
  * 3. Tombol 1-Ketuk "Kunci Sudah Kembali" via Fetch PATCH + CSRF
  * 4. Pengunci Tombol Form (Anti Double-Click saat sinyal HP lambat)
@@ -76,7 +76,7 @@ function initAjaxSearch() {
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => {
             performSearch(input.value);
-        }, 300);
+        }, 200);
     });
 
     form.addEventListener('submit', (event) => {
