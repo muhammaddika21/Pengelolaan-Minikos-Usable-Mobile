@@ -5,29 +5,34 @@
 @section('content')
     <div class="space-y-4">
         <a href="{{ route('tenants.index') }}"
-           class="inline-flex items-center gap-1.5 text-base font-bold text-emerald-700 hover:text-emerald-800">
+           class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800">
             &larr; Kembali ke Daftar Penghuni
         </a>
 
-        {{-- Kartu Identitas & Tombol Hubungi (WA & Telepon) --}}
-        <div class="bg-white rounded-3xl border-2 border-slate-200 p-5 shadow-xs space-y-4">
+        {{-- Kartu Identitas & Tombol WhatsApp --}}
+        <div class="mk-card p-5 space-y-4">
             <div class="flex items-start justify-between gap-3">
-                <div>
-                    <h1 class="text-2xl font-bold text-slate-900">{{ $tenant->name }}</h1>
-                    @if ($tenant->isMarried() && $tenant->spouse_name)
-                        <div class="text-base text-slate-700 mt-0.5">Pasangan: <strong>{{ $tenant->spouse_name }}</strong></div>
-                    @endif
-                    <div class="text-base text-slate-600 mt-1">
-                        {{ $tenant->maritalStatusLabel() }}
-                        @if ($tenant->phone)
-                            &bull; {{ $tenant->phone }}
+                <div class="flex items-start gap-3">
+                    <div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 font-bold text-base flex items-center justify-center shrink-0">
+                        {{ strtoupper(substr($tenant->name, 0, 1)) }}
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold tracking-tight text-slate-900">{{ $tenant->name }}</h1>
+                        @if ($tenant->isMarried() && $tenant->spouse_name)
+                            <div class="text-sm text-slate-600 mt-0.5">Pasangan: <strong class="text-slate-900">{{ $tenant->spouse_name }}</strong></div>
                         @endif
+                        <div class="text-xs sm:text-sm text-slate-500 mt-1">
+                            {{ $tenant->maritalStatusLabel() }}
+                            @if ($tenant->phone)
+                                &bull; {{ $tenant->phone }}
+                            @endif
+                        </div>
                     </div>
                 </div>
 
                 @if ($tenant->activeRental)
                     <a href="{{ route('rooms.show', $tenant->activeRental->room) }}"
-                       class="shrink-0 px-3.5 py-1.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-sm font-bold">
+                       class="shrink-0 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold whitespace-nowrap">
                         Kamar {{ $tenant->activeRental->room->room_number }}
                     </a>
                 @endif
@@ -38,38 +43,38 @@
                 <a href="{{ $tenant->whatsappUrl() }}"
                    target="_blank"
                    rel="noopener noreferrer"
-                   class="block w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-center text-base font-bold transition">
+                   class="mk-btn-primary w-full py-3 text-sm">
                     Chat WhatsApp
                 </a>
             @endif
 
             @if ($tenant->notes)
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-base text-slate-700">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700">
                     <span class="font-bold text-slate-900">Catatan:</span> {{ $tenant->notes }}
                 </div>
             @endif
 
-            <div class="pt-1 flex flex-col gap-3">
+            <div class="pt-1 flex flex-col gap-2.5">
                 @if ($tenant->activeRental)
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-2 gap-2.5">
                         <a href="{{ route('rentals.move.form', $tenant->activeRental) }}"
-                           class="py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-900 text-center text-sm font-bold transition">
+                           class="mk-btn-secondary py-2.5 px-3 text-sm">
                             Pindah Kamar
                         </a>
                         <a href="{{ route('rentals.checkout.form', $tenant->activeRental) }}"
-                           class="py-3 px-3 rounded-2xl bg-red-50 hover:bg-red-100 border-2 border-red-300 text-red-800 text-center text-sm font-bold transition">
+                           class="mk-btn-danger py-2.5 px-3 text-sm">
                             Keluar Kos
                         </a>
                     </div>
                 @else
                     <a href="{{ route('rentals.create', ['tenant_id' => $tenant->id]) }}"
-                       class="w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-center text-base font-bold transition">
+                       class="mk-btn-primary w-full py-3 text-sm">
                         + Masukkan ke Kamar Kosong
                     </a>
                 @endif
 
                 <a href="{{ route('tenants.edit', $tenant) }}"
-                   class="w-full py-3.5 rounded-2xl bg-white hover:bg-emerald-50 border-2 border-emerald-700 text-emerald-800 text-center text-base font-bold transition">
+                   class="mk-btn-secondary w-full py-3 text-sm">
                     Ubah Data / Unggah Dokumen
                 </a>
 
@@ -78,8 +83,7 @@
                           onsubmit="return confirm('Yakin mau menghapus data {{ $tenant->name }}? Semua foto dokumennya juga akan dihapus.');">
                         @csrf
                         @method('DELETE')
-                        <button type="submit"
-                                class="w-full py-3.5 rounded-2xl bg-white hover:bg-red-50 border-2 border-red-300 text-red-700 text-base font-bold transition">
+                        <button type="submit" class="mk-btn-danger w-full py-3 text-sm">
                             Hapus Penghuni
                         </button>
                     </form>
@@ -88,8 +92,8 @@
         </div>
 
         {{-- Kartu Dokumen Identitas Privat --}}
-        <section class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-3">
-            <h2 class="text-lg font-bold text-slate-900">Dokumen Identitas</h2>
+        <section class="mk-card p-5 space-y-3">
+            <h2 class="text-base font-bold text-slate-900">Dokumen Identitas</h2>
 
             @php
                 $docs = [
@@ -101,19 +105,19 @@
                 }
             @endphp
 
-            <div class="space-y-2.5">
+            <div class="divide-y divide-slate-100">
                 @foreach ($docs as $doc)
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                    <div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
                         <div>
-                            <div class="font-bold text-base text-slate-900">{{ $doc['label'] }}</div>
-                            <div class="text-sm text-emerald-700 font-semibold">
+                            <div class="font-bold text-sm text-slate-900">{{ $doc['label'] }}</div>
+                            <div class="text-xs text-emerald-700 font-semibold mt-0.5">
                                 Sudah tersimpan aman
                             </div>
                         </div>
 
                         <a href="{{ route('tenants.document', ['tenant' => $tenant, 'type' => $doc['type']]) }}"
                            target="_blank"
-                           class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">
+                           class="mk-btn-secondary shrink-0 px-3.5 py-2 text-xs">
                             Lihat
                         </a>
                     </div>
@@ -123,26 +127,26 @@
 
         {{-- Riwayat Sewa Penghuni --}}
         @if ($tenant->rentals->isNotEmpty())
-            <section class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs">
-                <h2 class="text-lg font-bold text-slate-900 mb-3">Riwayat Sewa</h2>
-                <div class="space-y-2.5">
+            <section class="mk-card p-5">
+                <h2 class="text-base font-bold text-slate-900 mb-3">Riwayat Sewa</h2>
+                <div class="divide-y divide-slate-100">
                     @foreach ($tenant->rentals as $rental)
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="py-3 first:pt-0 last:pb-0 space-y-2">
                             <div class="flex items-center justify-between">
                                 @if ($rental->room->trashed())
-                                    <span class="font-bold text-base text-slate-700">
+                                    <span class="font-bold text-sm text-slate-700">
                                         Kamar {{ $rental->room->room_number }} <span class="text-xs font-normal text-slate-500">(Sudah dihapus)</span>
                                     </span>
                                 @else
-                                    <a href="{{ route('rooms.show', $rental->room) }}" class="font-bold text-base text-slate-900 hover:underline">
+                                    <a href="{{ route('rooms.show', $rental->room) }}" class="font-bold text-sm text-slate-900 hover:underline">
                                         Kamar {{ $rental->room->room_number }}
                                     </a>
                                 @endif
-                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg {{ $rental->status === \App\Models\Rental::STATUS_ACTIVE ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700' }}">
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full {{ $rental->status === \App\Models\Rental::STATUS_ACTIVE ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200' }}">
                                     {{ $rental->status === \App\Models\Rental::STATUS_ACTIVE ? 'Aktif' : 'Sudah Keluar' }}
                                 </span>
                             </div>
-                            <div class="text-sm text-slate-600">
+                            <div class="text-xs text-slate-500">
                                 {{ $rental->start_date->format('d/m/Y') }}
                                 &ndash;
                                 {{ $rental->end_date ? $rental->end_date->format('d/m/Y') : 'Sekarang' }}
@@ -151,14 +155,14 @@
                             @if ($rental->status === \App\Models\Rental::STATUS_ENDED)
                                 @if (! $rental->key_returned)
                                     <div data-key-status-box class="pt-1 flex items-center justify-between gap-2">
-                                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-red-100 text-red-800">
+                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
                                             Kunci belum kembali
                                         </span>
                                         <form method="POST" action="{{ route('rentals.key-returned', $rental) }}" data-ajax-key-form="history">
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit"
-                                                    class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                                                    class="mk-btn-primary px-3 py-1.5 text-xs">
                                                 Tandai Kunci Kembali
                                             </button>
                                         </form>

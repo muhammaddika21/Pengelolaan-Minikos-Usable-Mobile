@@ -5,46 +5,41 @@
 @section('content')
     <div class="space-y-4">
         <a href="{{ $selectedRoomId ? route('rooms.show', $selectedRoomId) : route('rooms.index') }}"
-           class="inline-flex items-center gap-1.5 text-base font-bold text-emerald-700 hover:text-emerald-800">
+           class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800">
             &larr; Kembali
         </a>
 
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs">
-            <h1 class="text-2xl font-bold text-slate-900 mb-1">Masukkan Penghuni ke Kamar</h1>
-            <p class="text-base text-slate-600 mb-5">Tanggal masuk akan otomatis menjadi tanggal jatuh tempo tiap bulan.</p>
+        <div class="mk-card p-5">
+            <h1 class="text-xl font-extrabold tracking-tight text-slate-900 mb-1">Masukkan Penghuni ke Kamar</h1>
+            <p class="text-sm text-slate-500 mb-5">Tanggal masuk akan otomatis menjadi tanggal jatuh tempo tiap bulan.</p>
 
             @if ($errors->any())
-                <div role="alert" class="mb-5 p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-base font-medium">
+                <div role="alert" class="mb-5 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm font-medium">
                     {{ $errors->first() }}
                 </div>
             @endif
 
             @if ($availableRooms->isEmpty())
-                <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-950 text-base">
+                <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-950 text-sm">
                     Semua kamar saat ini sedang terisi atau dalam perbaikan. Tidak ada kamar kosong yang bisa dipilih.
                 </div>
             @elseif ($availableTenants->isEmpty())
-                <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-950 text-base space-y-3">
+                <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-amber-950 text-sm space-y-3">
                     <p>Belum ada data penghuni yang kosong (belum menempati kamar). Tambah data penghuni baru dulu ya.</p>
                     <a href="{{ route('tenants.create') }}"
-                       class="inline-block px-5 py-3 rounded-2xl bg-emerald-700 text-white text-base font-bold">
+                       class="mk-btn-primary px-4 py-2.5 text-sm">
                         + Tambah Penghuni Baru
                     </a>
                 </div>
             @else
-                <form method="POST" action="{{ route('rentals.store') }}" class="space-y-5">
+                <form method="POST" action="{{ route('rentals.store') }}" class="space-y-4">
                     @csrf
 
                     <div>
-                        <label for="room_id" class="block text-base font-bold text-slate-800 mb-2">
-                            Pilih Kamar Kosong
+                        <label for="room_id" class="mk-label">
+                            Pilih Kamar Kosong <span class="text-rose-600">*</span>
                         </label>
-                        <select
-                            id="room_id"
-                            name="room_id"
-                            required
-                            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
-                        >
+                        <select id="room_id" name="room_id" required class="mk-input">
                             <option value="">-- Pilih Kamar --</option>
                             @foreach ($availableRooms as $room)
                                 <option
@@ -59,20 +54,15 @@
                     </div>
 
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <label for="tenant_id" class="block text-base font-bold text-slate-800">
-                                Pilih Penghuni
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="tenant_id" class="text-sm font-semibold text-slate-800">
+                                Pilih Penghuni <span class="text-rose-600">*</span>
                             </label>
-                            <a href="{{ route('tenants.create') }}" class="text-sm font-bold text-emerald-700">
+                            <a href="{{ route('tenants.create') }}" class="text-xs font-bold text-emerald-700 hover:underline">
                                 + Penghuni Baru
                             </a>
                         </div>
-                        <select
-                            id="tenant_id"
-                            name="tenant_id"
-                            required
-                            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
-                        >
+                        <select id="tenant_id" name="tenant_id" required class="mk-input">
                             <option value="">-- Pilih Penghuni --</option>
                             @foreach ($availableTenants as $tenant)
                                 <option
@@ -86,8 +76,8 @@
                     </div>
 
                     <div>
-                        <label for="start_date" class="block text-base font-bold text-slate-800 mb-2">
-                            Tanggal Mulai Masuk
+                        <label for="start_date" class="mk-label">
+                            Tanggal Mulai Masuk <span class="text-rose-600">*</span>
                         </label>
                         <input
                             id="start_date"
@@ -95,13 +85,13 @@
                             type="date"
                             value="{{ old('start_date', now()->toDateString()) }}"
                             required
-                            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                            class="mk-input"
                         >
-                        <p class="mt-1.5 text-sm text-slate-500">Contoh: masuk tanggal 12 berarti jatuh tempo tiap tanggal 12 setiap bulan.</p>
+                        <p class="mt-1.5 text-xs text-slate-500">Contoh: masuk tanggal 12 berarti jatuh tempo tiap tanggal 12 setiap bulan.</p>
                     </div>
 
                     <div>
-                        <label for="monthly_price" class="block text-base font-bold text-slate-800 mb-2">
+                        <label for="monthly_price" class="mk-label">
                             Harga Sewa per Bulan (Rupiah)
                         </label>
                         <input
@@ -113,29 +103,29 @@
                             step="1000"
                             value="{{ old('monthly_price') }}"
                             placeholder="Otomatis mengikuti harga kamar"
-                            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                            class="mk-input"
                         >
-                        <p class="mt-1.5 text-sm text-slate-500">Terisi otomatis saat memilih kamar. Bisa diubah jika ada harga kesepakatan khusus.</p>
+                        <p class="mt-1.5 text-xs text-slate-500">Terisi otomatis saat memilih kamar. Bisa diubah jika ada harga kesepakatan khusus.</p>
                     </div>
 
                     <div>
-                        <label for="notes" class="block text-base font-bold text-slate-800 mb-2">
-                            Catatan <span class="font-normal text-slate-500">(Opsional)</span>
+                        <label for="notes" class="mk-label">
+                            Catatan <span class="font-normal text-slate-400">(Opsional)</span>
                         </label>
                         <textarea
                             id="notes"
                             name="notes"
                             rows="2"
                             placeholder="contoh: Bawa motor 1"
-                            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                            class="mk-input"
                         >{{ old('notes') }}</textarea>
                     </div>
 
-                    <button
-                        type="submit"
-                        class="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-sm transition">
-                        Simpan &amp; Mulai Sewa
-                    </button>
+                    <div class="pt-1">
+                        <button type="submit" class="mk-btn-primary w-full py-3.5 text-base">
+                            Simpan &amp; Mulai Sewa
+                        </button>
+                    </div>
                 </form>
             @endif
         </div>

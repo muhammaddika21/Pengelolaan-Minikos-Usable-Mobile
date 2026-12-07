@@ -4,6 +4,107 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: #f5f6f7;
+        color: #0f172a;
+    }
+}
+
+.mk-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.mk-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    padding: 0.75rem 0.95rem;
+    font-size: 1rem;
+    color: #0f172a;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.mk-input::placeholder {
+    color: #94a3b8;
+}
+
+.mk-input:focus {
+    border-color: #047857;
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+    outline: none;
+}
+
+.mk-label {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.4rem;
+}
+
+.mk-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    background-color: #047857;
+    color: #ffffff;
+    font-weight: 600;
+    transition: background-color 150ms ease, transform 100ms ease;
+}
+
+.mk-btn-primary:hover {
+    background-color: #065f46;
+}
+
+.mk-btn-primary:active {
+    transform: scale(0.99);
+}
+
+.mk-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.mk-btn-secondary:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.mk-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-weight: 600;
+    transition: background-color 150ms ease;
+}
+
+.mk-btn-danger:hover {
+    background-color: #fef2f2;
 }

@@ -9,37 +9,37 @@
 
     <div class="space-y-4">
         <a href="{{ route('payments.index', ['tahun' => $year, 'bulan' => $month]) }}"
-           class="inline-flex items-center gap-1.5 text-base font-bold text-emerald-700 hover:text-emerald-800">
+           class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800">
             &larr; Kembali ke Pembayaran
         </a>
 
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-5">
+        <div class="mk-card p-5 space-y-5">
             <div>
-                <h1 class="text-2xl font-bold text-slate-900">Catat Pembayaran Lunas</h1>
-                <div class="mt-2 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div class="text-lg font-bold text-slate-900">
+                <h1 class="text-xl font-extrabold tracking-tight text-slate-900">Catat Pembayaran Lunas</h1>
+                <div class="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div class="text-base font-bold text-slate-900">
                         Kamar {{ $rental->room->room_number }} &mdash; {{ $rental->tenant->name }}
                     </div>
-                    <div class="text-base text-slate-700">Tagihan bulan: <strong>{{ $periodLabel }}</strong></div>
-                    <div class="text-sm text-slate-600">Jatuh tempo: {{ $dueDate->locale('id')->translatedFormat('d F Y') }}</div>
+                    <div class="text-sm text-slate-700">Tagihan bulan: <strong class="text-slate-900">{{ $periodLabel }}</strong></div>
+                    <div class="text-xs text-slate-500">Jatuh tempo: {{ $dueDate->locale('id')->translatedFormat('d F Y') }}</div>
                 </div>
             </div>
 
             @if ($errors->any())
-                <div role="alert" class="p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-base font-medium">
+                <div role="alert" class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm font-medium">
                     {{ $errors->first() }}
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('payments.store') }}" enctype="multipart/form-data" class="space-y-5">
+            <form method="POST" action="{{ route('payments.store') }}" enctype="multipart/form-data" class="space-y-4">
                 @csrf
                 <input type="hidden" name="rental_id" value="{{ $rental->id }}">
                 <input type="hidden" name="billing_year" value="{{ $year }}">
                 <input type="hidden" name="billing_month" value="{{ $month }}">
 
                 <div>
-                    <label for="amount" class="block text-base font-bold text-slate-800 mb-2">
-                        Jumlah Transfer (Rupiah)
+                    <label for="amount" class="mk-label">
+                        Jumlah Transfer (Rupiah) <span class="text-rose-600">*</span>
                     </label>
                     <input
                         id="amount"
@@ -50,13 +50,13 @@
                         step="1000"
                         value="{{ old('amount', $rental->monthly_price) }}"
                         required
-                        class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                        class="mk-input"
                     >
                 </div>
 
                 <div>
-                    <label for="paid_at" class="block text-base font-bold text-slate-800 mb-2">
-                        Tanggal Transfer
+                    <label for="paid_at" class="mk-label">
+                        Tanggal Transfer <span class="text-rose-600">*</span>
                     </label>
                     <input
                         id="paid_at"
@@ -64,26 +64,26 @@
                         type="date"
                         value="{{ old('paid_at', now()->toDateString()) }}"
                         required
-                        class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                        class="mk-input"
                     >
                 </div>
 
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <label for="proof_file" class="block text-base font-bold text-slate-800">
-                        Screenshot Bukti Transfer <span class="font-normal text-slate-500">(Opsional)</span>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <label for="proof_file" class="block text-sm font-bold text-slate-800">
+                        Screenshot Bukti Transfer <span class="font-normal text-slate-400">(Opsional)</span>
                     </label>
                     <input
                         id="proof_file"
                         name="proof_file"
                         type="file"
                         accept="image/*,.pdf"
-                        class="block w-full text-sm text-slate-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800"
+                        class="block w-full text-xs sm:text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800"
                     >
                 </div>
 
                 <div>
-                    <label for="notes" class="block text-base font-bold text-slate-800 mb-2">
-                        Catatan <span class="font-normal text-slate-500">(Opsional)</span>
+                    <label for="notes" class="mk-label">
+                        Catatan <span class="font-normal text-slate-400">(Opsional)</span>
                     </label>
                     <input
                         id="notes"
@@ -91,15 +91,15 @@
                         type="text"
                         value="{{ old('notes') }}"
                         placeholder="contoh: TF BCA / BRI"
-                        class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                        class="mk-input"
                     >
                 </div>
 
-                <button
-                    type="submit"
-                    class="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-sm transition">
-                    Simpan &mdash; Tandai Sudah Bayar
-                </button>
+                <div class="pt-1">
+                    <button type="submit" class="mk-btn-primary w-full py-3.5 text-base">
+                        Simpan &mdash; Tandai Sudah Bayar
+                    </button>
+                </div>
             </form>
         </div>
     </div>
