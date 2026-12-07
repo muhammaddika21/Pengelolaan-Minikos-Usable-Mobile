@@ -3,8 +3,8 @@
 @endphp
 
 @if ($errors->any())
-    <div role="alert" class="mb-5 p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-base font-medium">
-        <div class="font-bold mb-1">Data belum lengkap, mohon periksa kembali:</div>
+    <div role="alert" class="mb-5 p-3.5 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm">
+        <div class="font-semibold mb-1">Data belum lengkap, mohon periksa kembali:</div>
         <ul class="list-disc pl-5 space-y-1">
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
@@ -13,9 +13,9 @@
     </div>
 @endif
 
-<div class="space-y-5">
+<div class="space-y-4">
     <div>
-        <label for="name" class="block text-base font-bold text-slate-800 mb-2">
+        <label for="name" class="sc-label">
             Nama Lengkap Penghuni <span class="text-red-600">*</span>
         </label>
         <input
@@ -23,14 +23,14 @@
             name="name"
             type="text"
             value="{{ old('name', $tenant->name ?? '') }}"
-            placeholder="contoh: Budi Santoso"
-            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+            placeholder="Budi Santoso"
+            class="sc-input"
         >
     </div>
 
     <div>
-        <label for="phone" class="block text-base font-bold text-slate-800 mb-2">
-            Nomor HP / WhatsApp <span class="font-normal text-slate-500">(Opsional)</span>
+        <label for="phone" class="sc-label">
+            Nomor HP / WhatsApp <span class="font-normal text-zinc-400">(Opsional)</span>
         </label>
         <input
             id="phone"
@@ -38,17 +38,17 @@
             type="tel"
             inputmode="tel"
             value="{{ old('phone', $tenant->phone ?? '') }}"
-            placeholder="contoh: 081234567890"
-            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+            placeholder="081234567890"
+            class="sc-input"
         >
     </div>
 
-    {{-- Pilihan Status Pernikahan (2 Tombol Radio Besar) --}}
+    {{-- Pilihan Status Pernikahan --}}
     <div>
-        <span class="block text-base font-bold text-slate-800 mb-2">
+        <span class="sc-label">
             Status Pernikahan <span class="text-red-600">*</span>
         </span>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2">
             <label class="cursor-pointer">
                 <input
                     type="radio"
@@ -57,7 +57,7 @@
                     class="peer sr-only marital-radio"
                     @checked($selectedStatus === \App\Models\Tenant::MARITAL_SINGLE)
                 >
-                <div class="py-3.5 px-3 rounded-2xl border-2 border-slate-300 text-center text-base font-bold text-slate-700 peer-checked:border-emerald-700 peer-checked:bg-emerald-50 peer-checked:text-emerald-900 transition">
+                <div class="py-2 px-3 rounded-md border border-zinc-200 text-center text-sm font-medium text-zinc-600 peer-checked:border-zinc-900 peer-checked:bg-zinc-900 peer-checked:text-zinc-50 transition">
                     Belum Menikah
                 </div>
             </label>
@@ -70,22 +70,22 @@
                     class="peer sr-only marital-radio"
                     @checked($selectedStatus === \App\Models\Tenant::MARITAL_MARRIED)
                 >
-                <div class="py-3.5 px-3 rounded-2xl border-2 border-slate-300 text-center text-base font-bold text-slate-700 peer-checked:border-emerald-700 peer-checked:bg-emerald-50 peer-checked:text-emerald-900 transition">
+                <div class="py-2 px-3 rounded-md border border-zinc-200 text-center text-sm font-medium text-zinc-600 peer-checked:border-zinc-900 peer-checked:bg-zinc-900 peer-checked:text-zinc-50 transition">
                     Menikah
                 </div>
             </label>
         </div>
-        <p class="mt-1.5 text-sm text-slate-500">
+        <p class="mt-1.5 text-xs text-zinc-500">
             Belum menikah wajib KTP. Jika menikah, wajib Nama Pasangan, KTP, KK, dan Buku Nikah.
         </p>
     </div>
 
-    {{-- Foto KTP (Selalu Wajib) --}}
-    <div class="p-4 rounded-2xl bg-slate-50 border-2 {{ $errors->has('ktp_file') ? 'border-red-400 bg-red-50/40' : 'border-slate-200' }} space-y-2">
-        <label for="ktp_file" class="block text-base font-bold text-slate-800">
+    {{-- Foto KTP --}}
+    <div class="p-3.5 rounded-lg bg-zinc-50/80 border {{ $errors->has('ktp_file') ? 'border-red-500 bg-red-50/40' : 'border-zinc-200' }} space-y-2">
+        <label for="ktp_file" class="block text-sm font-medium text-zinc-900">
             Foto KTP <span class="text-red-600">*</span>
             @if (isset($tenant) && $tenant->ktp_path)
-                <span class="ml-1 text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Sudah ada</span>
+                <span class="ml-1 text-xs font-medium px-2 py-0.5 rounded bg-zinc-200 text-zinc-800">Sudah ada</span>
             @endif
         </label>
         <input
@@ -93,19 +93,19 @@
             name="ktp_file"
             type="file"
             accept="image/*,.pdf"
-            class="block w-full text-sm text-slate-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800"
+            class="block w-full text-xs sm:text-sm text-zinc-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border file:border-zinc-300 file:text-xs file:font-medium file:bg-white file:text-zinc-900 hover:file:bg-zinc-100"
         >
         @error('ktp_file')
-            <p class="text-sm font-semibold text-red-700">{{ $message }}</p>
+            <p class="text-xs font-medium text-red-600">{{ $message }}</p>
         @else
-            <p class="text-xs text-slate-500">Bisa langsung foto dari kamera HP atau pilih dari galeri (maks 5 MB). Disimpan aman secara privat.</p>
+            <p class="text-xs text-zinc-500">Maks 5 MB (JPG/PNG/WEBP/PDF). Disimpan secara privat.</p>
         @enderror
     </div>
 
-    {{-- Bagian Khusus Jika Menikah (Semua Wajib) --}}
+    {{-- Bagian Khusus Jika Menikah --}}
     <div id="married-fields" class="space-y-4 {{ $selectedStatus === \App\Models\Tenant::MARITAL_MARRIED ? '' : 'hidden' }}">
         <div>
-            <label for="spouse_name" class="block text-base font-bold text-slate-800 mb-2">
+            <label for="spouse_name" class="sc-label">
                 Nama Pasangan <span class="text-red-600">*</span>
             </label>
             <input
@@ -113,19 +113,19 @@
                 name="spouse_name"
                 type="text"
                 value="{{ old('spouse_name', $tenant->spouse_name ?? '') }}"
-                placeholder="contoh: Siti Aminah"
-                class="w-full rounded-2xl border-2 {{ $errors->has('spouse_name') ? 'border-red-400' : 'border-slate-300' }} px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                placeholder="Siti Aminah"
+                class="sc-input {{ $errors->has('spouse_name') ? 'border-red-500' : '' }}"
             >
             @error('spouse_name')
-                <p class="mt-1 text-sm font-semibold text-red-700">{{ $message }}</p>
+                <p class="mt-1 text-xs font-medium text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="p-4 rounded-2xl bg-slate-50 border-2 {{ $errors->has('kk_file') ? 'border-red-400 bg-red-50/40' : 'border-slate-200' }} space-y-2">
-            <label for="kk_file" class="block text-base font-bold text-slate-800">
+        <div class="p-3.5 rounded-lg bg-zinc-50/80 border {{ $errors->has('kk_file') ? 'border-red-500 bg-red-50/40' : 'border-zinc-200' }} space-y-2">
+            <label for="kk_file" class="block text-sm font-medium text-zinc-900">
                 Foto Kartu Keluarga (KK) <span class="text-red-600">*</span>
                 @if (isset($tenant) && $tenant->kk_path)
-                    <span class="ml-1 text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Sudah ada</span>
+                    <span class="ml-1 text-xs font-medium px-2 py-0.5 rounded bg-zinc-200 text-zinc-800">Sudah ada</span>
                 @endif
             </label>
             <input
@@ -133,18 +133,18 @@
                 name="kk_file"
                 type="file"
                 accept="image/*,.pdf"
-                class="block w-full text-sm text-slate-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800"
+                class="block w-full text-xs sm:text-sm text-zinc-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border file:border-zinc-300 file:text-xs file:font-medium file:bg-white file:text-zinc-900 hover:file:bg-zinc-100"
             >
             @error('kk_file')
-                <p class="text-sm font-semibold text-red-700">{{ $message }}</p>
+                <p class="text-xs font-medium text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="p-4 rounded-2xl bg-slate-50 border-2 {{ $errors->has('marriage_book_file') ? 'border-red-400 bg-red-50/40' : 'border-slate-200' }} space-y-2">
-            <label for="marriage_book_file" class="block text-base font-bold text-slate-800">
+        <div class="p-3.5 rounded-lg bg-zinc-50/80 border {{ $errors->has('marriage_book_file') ? 'border-red-500 bg-red-50/40' : 'border-zinc-200' }} space-y-2">
+            <label for="marriage_book_file" class="block text-sm font-medium text-zinc-900">
                 Foto Buku Nikah <span class="text-red-600">*</span>
                 @if (isset($tenant) && $tenant->marriage_book_path)
-                    <span class="ml-1 text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Sudah ada</span>
+                    <span class="ml-1 text-xs font-medium px-2 py-0.5 rounded bg-zinc-200 text-zinc-800">Sudah ada</span>
                 @endif
             </label>
             <input
@@ -152,32 +152,32 @@
                 name="marriage_book_file"
                 type="file"
                 accept="image/*,.pdf"
-                class="block w-full text-sm text-slate-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800"
+                class="block w-full text-xs sm:text-sm text-zinc-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border file:border-zinc-300 file:text-xs file:font-medium file:bg-white file:text-zinc-900 hover:file:bg-zinc-100"
             >
             @error('marriage_book_file')
-                <p class="text-sm font-semibold text-red-700">{{ $message }}</p>
+                <p class="text-xs font-medium text-red-600">{{ $message }}</p>
             @enderror
         </div>
     </div>
 
     <div>
-        <label for="notes" class="block text-base font-bold text-slate-800 mb-2">
-            Catatan Tambahan <span class="font-normal text-slate-500">(Opsional)</span>
+        <label for="notes" class="sc-label">
+            Catatan Tambahan <span class="font-normal text-zinc-400">(Opsional)</span>
         </label>
         <textarea
             id="notes"
             name="notes"
             rows="3"
-            placeholder="contoh: Bekerja di pabrik, kontak keluarga 081xxx"
-            class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+            placeholder="Bekerja di pabrik, kontak keluarga 081xxx"
+            class="sc-input"
         >{{ old('notes', $tenant->notes ?? '') }}</textarea>
     </div>
 
-    <button
-        type="submit"
-        class="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-sm transition">
-        {{ $submitLabel }}
-    </button>
+    <div class="pt-2">
+        <button type="submit" class="sc-btn w-full h-10">
+            {{ $submitLabel }}
+        </button>
+    </div>
 </div>
 
 <script>

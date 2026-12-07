@@ -2,51 +2,57 @@
     $periodLabel = $periodStart->locale('id')->translatedFormat('F Y');
 @endphp
 
-{{-- Header & Navigasi Bulan --}}
-<div class="bg-white rounded-3xl border-2 border-slate-200 p-4 shadow-xs space-y-3">
+{{-- shadcn Month Selector & Summary Card --}}
+<div class="sc-card p-5 space-y-4">
     <div class="flex items-center justify-between gap-2">
         <a href="{{ route('payments.index', ['tahun' => $prevPeriod->year, 'bulan' => $prevPeriod->month, 'tab' => $tab]) }}"
            data-ajax-nav
            aria-label="Bulan sebelumnya"
-           class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-base font-bold">
+           class="sc-btn-outline h-8 w-8 text-sm">
             &larr;
         </a>
         <div class="text-center">
-            <h1 class="text-xl font-bold text-slate-900">{{ $periodLabel }}</h1>
-            <div class="text-sm text-slate-600">Rekap Pembayaran Sewa</div>
+            <h1 class="text-lg font-semibold tracking-tight text-zinc-950">{{ $periodLabel }}</h1>
+            <div class="text-xs text-zinc-500">Rekap Pembayaran Sewa</div>
         </div>
         <a href="{{ route('payments.index', ['tahun' => $nextPeriod->year, 'bulan' => $nextPeriod->month, 'tab' => $tab]) }}"
            data-ajax-nav
            aria-label="Bulan berikutnya"
-           class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-base font-bold">
+           class="sc-btn-outline h-8 w-8 text-sm">
             &rarr;
         </a>
     </div>
 
-    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+    <div class="pt-3 border-t border-zinc-100 flex items-end justify-between gap-3">
         <div>
-            <div class="text-xs font-bold uppercase tracking-wide text-emerald-800">Pemasukan {{ $periodLabel }}</div>
-            <div class="text-2xl font-extrabold text-emerald-900">
+            <div class="text-xs font-medium text-zinc-500">Pemasukan {{ $periodLabel }}</div>
+            <div class="text-2xl font-bold tracking-tight text-zinc-950 mt-0.5 tabular-nums">
                 Rp {{ number_format($totalIncome, 0, ',', '.') }}
             </div>
         </div>
-        <div class="text-right text-sm font-bold text-emerald-800">
-            {{ $paidItems->count() }} Lunas<br>
-            <span class="text-amber-800">{{ $unpaidItems->count() }} Belum</span>
+        <div class="flex items-center gap-1.5">
+            <span class="sc-badge">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                {{ $paidItems->count() }} Lunas
+            </span>
+            <span class="sc-badge">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                {{ $unpaidItems->count() }} Belum
+            </span>
         </div>
     </div>
 </div>
 
-{{-- 2 Tab Besar: Belum Bayar / Sudah Lunas --}}
-<div class="grid grid-cols-2 gap-2.5">
+{{-- shadcn TabsList --}}
+<div class="p-1 rounded-lg bg-zinc-100 grid grid-cols-2 gap-1">
     <a href="{{ route('payments.index', ['tahun' => $year, 'bulan' => $month, 'tab' => 'unpaid']) }}"
        data-ajax-nav
-       class="py-3.5 px-3 rounded-2xl text-center text-base font-bold border-2 transition {{ $tab === 'unpaid' ? 'bg-amber-600 border-amber-600 text-white' : 'bg-white border-slate-200 text-slate-700' }}">
+       class="py-1.5 px-3 rounded-md text-center text-sm transition {{ $tab === 'unpaid' ? 'bg-white text-zinc-950 shadow-2xs font-medium' : 'text-zinc-500 hover:text-zinc-900' }}">
         Belum Bayar ({{ $unpaidItems->count() }})
     </a>
     <a href="{{ route('payments.index', ['tahun' => $year, 'bulan' => $month, 'tab' => 'paid']) }}"
        data-ajax-nav
-       class="py-3.5 px-3 rounded-2xl text-center text-base font-bold border-2 transition {{ $tab === 'paid' ? 'bg-emerald-700 border-emerald-700 text-white' : 'bg-white border-slate-200 text-slate-700' }}">
+       class="py-1.5 px-3 rounded-md text-center text-sm transition {{ $tab === 'paid' ? 'bg-white text-zinc-950 shadow-2xs font-medium' : 'text-zinc-500 hover:text-zinc-900' }}">
         Sudah Lunas ({{ $paidItems->count() }})
     </a>
 </div>
@@ -54,29 +60,24 @@
 {{-- Konten Tab: Belum Bayar --}}
 @if ($tab === 'unpaid')
     @if ($unpaidItems->isEmpty())
-        <div class="bg-emerald-50 rounded-3xl border-2 border-emerald-200 p-6 text-center">
-            <div class="text-lg font-bold text-emerald-900">Semua sudah lunas!</div>
-            <p class="text-base text-emerald-800 mt-1">
+        <div class="sc-card p-6 text-center">
+            <div class="text-sm font-semibold text-zinc-950">Semua sudah lunas!</div>
+            <p class="text-xs sm:text-sm text-zinc-500 mt-1">
                 Tidak ada tagihan yang belum dibayar untuk {{ $periodLabel }}.
             </p>
         </div>
     @else
-        <div class="space-y-3">
+        <div class="space-y-2.5">
             @foreach ($unpaidItems as $item)
                 @php
                     $rental = $item['rental'];
                     $status = $item['billing_status'];
                     $dueDate = $item['due_date'];
 
-                    $cardBorder = match ($status) {
-                        'overdue' => 'border-red-300 bg-red-50/40',
-                        'due_soon' => 'border-amber-300 bg-amber-50/50',
-                        default => 'border-slate-200 bg-white',
-                    };
-                    $badgeStyle = match ($status) {
-                        'overdue' => 'bg-red-100 text-red-900 border-red-300',
-                        'due_soon' => 'bg-amber-100 text-amber-900 border-amber-300',
-                        default => 'bg-slate-100 text-slate-700 border-slate-200',
+                    $dotStyle = match ($status) {
+                        'overdue' => 'bg-red-600',
+                        'due_soon' => 'bg-amber-500',
+                        default => 'bg-zinc-400',
                     };
                     $badgeLabel = match ($status) {
                         'overdue' => 'Telat Bayar',
@@ -87,27 +88,28 @@
                     $waMessage = rawurlencode("Halo {$rental->tenant->name}, izin mengingatkan pembayaran kos Kamar {$rental->room->room_number} untuk bulan {$periodLabel} sebesar Rp " . number_format($rental->monthly_price, 0, ',', '.') . ". Terima kasih.");
                 @endphp
 
-                <div class="rounded-2xl border-2 p-4 shadow-xs space-y-3 {{ $cardBorder }}">
+                <div class="sc-card p-4 space-y-3.5">
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <div class="text-xl font-bold text-slate-900">
+                            <div class="text-base font-semibold tracking-tight text-zinc-950">
                                 Kamar {{ $rental->room->room_number }} &mdash; {{ $rental->tenant->name }}
                             </div>
-                            <div class="text-base text-slate-700 mt-0.5">
-                                Jatuh tempo: <strong>{{ $dueDate->locale('id')->translatedFormat('d F Y') }}</strong>
+                            <div class="text-xs text-zinc-500 mt-0.5">
+                                Jatuh tempo: <strong class="text-zinc-800">{{ $dueDate->locale('id')->translatedFormat('d F Y') }}</strong>
                             </div>
-                            <div class="text-lg font-extrabold text-emerald-800 mt-1">
+                            <div class="text-base font-bold text-zinc-950 mt-1.5 tabular-nums">
                                 Rp {{ number_format($rental->monthly_price, 0, ',', '.') }}
                             </div>
                         </div>
-                        <span class="shrink-0 px-3 py-1 rounded-xl border text-xs font-bold {{ $badgeStyle }}">
+                        <span class="sc-badge shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full {{ $dotStyle }}"></span>
                             {{ $badgeLabel }}
                         </span>
                     </div>
 
-                    <div class="flex gap-2.5">
+                    <div class="flex gap-2">
                         <a href="{{ route('payments.create', ['rental' => $rental, 'tahun' => $year, 'bulan' => $month]) }}"
-                           class="flex-1 py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-center text-base font-bold transition">
+                           class="sc-btn flex-1 h-9 px-4">
                             Catat Sudah Bayar
                         </a>
 
@@ -115,7 +117,7 @@
                             <a href="{{ $rental->tenant->whatsappUrl() }}?text={{ $waMessage }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="shrink-0 py-3 px-4 rounded-xl bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold transition">
+                               class="sc-btn-outline shrink-0 h-9 px-3.5">
                                 Chat WA
                             </a>
                         @endif
@@ -127,55 +129,55 @@
 @else
     {{-- Konten Tab: Sudah Lunas --}}
     @if ($paidItems->isEmpty())
-        <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center">
-            <p class="text-base text-slate-600">Belum ada pembayaran yang tercatat untuk {{ $periodLabel }}.</p>
+        <div class="sc-card p-8 text-center">
+            <p class="text-sm text-zinc-500">Belum ada pembayaran yang tercatat untuk {{ $periodLabel }}.</p>
         </div>
     @else
-        <div class="space-y-3">
+        <div class="space-y-2.5">
             @foreach ($paidItems as $item)
                 @php
                     $rental = $item['rental'];
                     $payment = $item['payment'];
                 @endphp
 
-                <div class="bg-white rounded-2xl border-2 border-emerald-200 p-4 shadow-xs space-y-3">
+                <div class="sc-card p-4 space-y-3">
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <div class="text-xl font-bold text-slate-900">
+                            <div class="text-base font-semibold tracking-tight text-zinc-950">
                                 Kamar {{ $rental->room->room_number }} &mdash; {{ $rental->tenant->name }}
                             </div>
-                            <div class="text-base text-slate-600 mt-0.5">
-                                Dibayar: <strong>{{ $payment->paid_at->locale('id')->translatedFormat('d F Y') }}</strong>
+                            <div class="text-xs text-zinc-500 mt-0.5">
+                                Dibayar: <strong class="text-zinc-800">{{ $payment->paid_at->locale('id')->translatedFormat('d F Y') }}</strong>
                             </div>
-                            <div class="text-lg font-extrabold text-emerald-800 mt-1">
+                            <div class="text-base font-bold text-zinc-950 mt-1.5 tabular-nums">
                                 Rp {{ number_format($payment->amount, 0, ',', '.') }}
                             </div>
                             @if ($payment->notes)
-                                <div class="text-sm text-slate-600 mt-1">Catatan: {{ $payment->notes }}</div>
+                                <div class="text-xs text-zinc-500 mt-1">Catatan: {{ $payment->notes }}</div>
                             @endif
                         </div>
-                        <span class="shrink-0 px-3 py-1 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">
+                        <span class="sc-badge shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             Lunas ✓
                         </span>
                     </div>
 
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-zinc-100">
                         @if ($payment->proof_path)
                             <a href="{{ route('payments.proof', $payment) }}"
                                target="_blank"
-                               class="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-sm font-bold">
+                               class="sc-btn-outline h-8 px-3 text-xs">
                                 Lihat Bukti TF
                             </a>
                         @else
-                            <span class="text-sm text-slate-500">Tanpa foto bukti TF</span>
+                            <span class="text-xs text-zinc-400">Tanpa foto bukti TF</span>
                         @endif
 
                         <form method="POST" action="{{ route('payments.destroy', $payment) }}"
                               onsubmit="return confirm('Batalkan status lunas Kamar {{ $rental->room->room_number }} untuk {{ $periodLabel }}?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit"
-                                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-red-50 border border-red-300 text-red-700 text-sm font-bold">
+                            <button type="submit" class="sc-btn-destructive h-8 px-3 text-xs">
                                 Batalkan
                             </button>
                         </form>

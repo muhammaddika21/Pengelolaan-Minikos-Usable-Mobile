@@ -1,18 +1,18 @@
-{{-- Filter Status (Tombol Pill Mudah Diketuk) --}}
-<div class="grid grid-cols-3 gap-2">
+{{-- shadcn TabsList --}}
+<div class="p-1 rounded-lg bg-zinc-100 grid grid-cols-3 gap-1">
     <a href="{{ route('rooms.index') }}"
        data-ajax-nav
-       class="py-2.5 px-3 rounded-xl text-center text-sm font-bold border-2 transition {{ $statusFilter === null ? 'bg-emerald-700 border-emerald-700 text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-400' }}">
+       class="py-1.5 px-3 rounded-md text-center text-xs sm:text-sm transition {{ $statusFilter === null ? 'bg-white text-zinc-950 shadow-2xs font-medium' : 'text-zinc-500 hover:text-zinc-900' }}">
         Semua ({{ $counts['all'] }})
     </a>
     <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_OCCUPIED]) }}"
        data-ajax-nav
-       class="py-2.5 px-3 rounded-xl text-center text-sm font-bold border-2 transition {{ $statusFilter === \App\Models\Room::STATUS_OCCUPIED ? 'bg-emerald-700 border-emerald-700 text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-400' }}">
+       class="py-1.5 px-3 rounded-md text-center text-xs sm:text-sm transition {{ $statusFilter === \App\Models\Room::STATUS_OCCUPIED ? 'bg-white text-zinc-950 shadow-2xs font-medium' : 'text-zinc-500 hover:text-zinc-900' }}">
         Terisi ({{ $counts[\App\Models\Room::STATUS_OCCUPIED] }})
     </a>
     <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_AVAILABLE]) }}"
        data-ajax-nav
-       class="py-2.5 px-3 rounded-xl text-center text-sm font-bold border-2 transition {{ $statusFilter === \App\Models\Room::STATUS_AVAILABLE ? 'bg-emerald-700 border-emerald-700 text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-400' }}">
+       class="py-1.5 px-3 rounded-md text-center text-xs sm:text-sm transition {{ $statusFilter === \App\Models\Room::STATUS_AVAILABLE ? 'bg-white text-zinc-950 shadow-2xs font-medium' : 'text-zinc-500 hover:text-zinc-900' }}">
         Kosong ({{ $counts[\App\Models\Room::STATUS_AVAILABLE] }})
     </a>
 </div>
@@ -21,7 +21,7 @@
     <div>
         <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_MAINTENANCE]) }}"
            data-ajax-nav
-           class="inline-block py-2 px-4 rounded-xl text-sm font-bold border-2 transition {{ $statusFilter === \App\Models\Room::STATUS_MAINTENANCE ? 'bg-slate-800 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-700' }}">
+           class="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium border transition {{ $statusFilter === \App\Models\Room::STATUS_MAINTENANCE ? 'bg-zinc-900 border-zinc-900 text-zinc-50' : 'bg-white border-zinc-200 text-zinc-600' }}">
             Perbaikan ({{ $counts[\App\Models\Room::STATUS_MAINTENANCE] }})
         </a>
     </div>
@@ -29,61 +29,62 @@
 
 {{-- Daftar Kartu Kamar --}}
 @if ($rooms->isEmpty())
-    <div class="bg-white rounded-3xl border border-slate-200 p-8 text-center">
-        <p class="text-base text-slate-600">Belum ada kamar pada kategori ini.</p>
+    <div class="sc-card p-8 text-center">
+        <p class="text-sm text-zinc-500">Belum ada kamar pada kategori ini.</p>
         <a href="{{ route('rooms.create') }}"
-           class="mt-4 inline-block px-5 py-3 rounded-2xl bg-emerald-700 text-white text-base font-bold">
+           class="sc-btn mt-4 h-9 px-4">
             + Tambah Kamar Baru
         </a>
     </div>
 @else
-    <div class="space-y-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         @foreach ($rooms as $room)
             @php
-                $badgeClasses = match ($room->status) {
-                    \App\Models\Room::STATUS_OCCUPIED => 'bg-emerald-100 text-emerald-900 border-emerald-300',
-                    \App\Models\Room::STATUS_AVAILABLE => 'bg-amber-100 text-amber-900 border-amber-300',
-                    \App\Models\Room::STATUS_MAINTENANCE => 'bg-slate-200 text-slate-800 border-slate-300',
-                    default => 'bg-slate-100 text-slate-700 border-slate-200',
+                $dotColor = match ($room->status) {
+                    \App\Models\Room::STATUS_OCCUPIED => 'bg-emerald-500',
+                    \App\Models\Room::STATUS_AVAILABLE => 'bg-amber-500',
+                    \App\Models\Room::STATUS_MAINTENANCE => 'bg-zinc-400',
+                    default => 'bg-zinc-400',
                 };
             @endphp
 
             <a href="{{ route('rooms.show', $room) }}"
-               class="block bg-white rounded-2xl border-2 border-slate-200 hover:border-emerald-500 active:bg-slate-50 p-4 shadow-xs transition">
+               class="sc-card p-4 hover:border-zinc-400 transition flex flex-col justify-between gap-3">
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <div class="text-xl font-bold text-slate-900">
+                        <div class="text-base font-semibold tracking-tight text-zinc-950">
                             Kamar {{ $room->room_number }}
                         </div>
                         @if ($room->activeRental)
-                            <div class="text-base text-slate-700 font-medium mt-1">
-                                Penghuni: {{ $room->activeRental->tenant->name }}
+                            <div class="text-sm text-zinc-700 font-medium mt-0.5">
+                                {{ $room->activeRental->tenant->name }}
                             </div>
-                            <div class="text-sm text-slate-500 mt-0.5">
-                                Jatuh tempo setiap tanggal {{ $room->activeRental->due_day }}
+                            <div class="text-xs text-zinc-500">
+                                Jatuh tempo tgl {{ $room->activeRental->due_day }}
                             </div>
                         @elseif ($room->status === \App\Models\Room::STATUS_MAINTENANCE)
-                            <div class="text-base text-slate-600 mt-1">
+                            <div class="text-xs text-zinc-500 mt-0.5">
                                 Sedang dalam perbaikan
                             </div>
                         @else
-                            <div class="text-base text-slate-600 mt-1">
+                            <div class="text-xs text-zinc-500 mt-0.5">
                                 Siap ditempati
                             </div>
                         @endif
                     </div>
 
-                    <span class="shrink-0 px-3 py-1.5 rounded-xl border text-sm font-bold {{ $badgeClasses }}">
+                    <span class="sc-badge shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full {{ $dotColor }}"></span>
                         {{ $room->statusLabel() }}
                     </span>
                 </div>
 
-                <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <div class="text-lg font-extrabold text-emerald-800">
+                <div class="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                    <div class="text-sm font-semibold text-zinc-950 tabular-nums">
                         Rp {{ number_format($room->monthly_price, 0, ',', '.') }}
-                        <span class="text-sm font-normal text-slate-500">/ bulan</span>
+                        <span class="text-xs font-normal text-zinc-500">/ bln</span>
                     </div>
-                    <span class="text-sm font-bold text-emerald-700">Detail &rarr;</span>
+                    <span class="text-xs font-medium text-zinc-500">Detail &rarr;</span>
                 </div>
             </a>
         @endforeach
