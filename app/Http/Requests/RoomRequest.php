@@ -38,6 +38,7 @@ class RoomRequest extends FormRequest
                 ]),
             ],
             'notes' => ['nullable', 'string', 'max:1000'],
+            'apply_to_active_rental' => ['nullable', 'boolean'],
         ];
     }
 

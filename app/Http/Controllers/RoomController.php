@@ -6,6 +6,7 @@ use App\Http\Requests\RoomRequest;
 use App\Models\Room;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class RoomController extends Controller
@@ -71,7 +72,7 @@ class RoomController extends Controller
 
     public function edit(Room $room): View
     {
-        $room->load('activeRental');
+        $room->load('activeRental.tenant');
 
         return view('rooms.edit', compact('room'));
     }
@@ -79,23 +80,36 @@ class RoomController extends Controller
     public function update(RoomRequest $request, Room $room): RedirectResponse
     {
         $data = $request->validated();
-
-        $hasActiveRental = $room->activeRental()->exists();
+        $activeRental = $room->activeRental()->with('tenant')->first();
+        $applyToActiveRental = $activeRental !== null && $request->boolean('apply_to_active_rental');
 
         // Jika sedang ada penghuni aktif, status kamar tetap 'occupied'
-        $newStatus = $hasActiveRental
+        $newStatus = $activeRental !== null
             ? Room::STATUS_OCCUPIED
             : ($data['status'] ?? $room->status);
 
-        $room->update([
-            'room_number' => trim($data['room_number']),
-            'monthly_price' => $data['monthly_price'],
-            'status' => $newStatus,
-            'notes' => $data['notes'] ?? null,
-        ]);
+        DB::transaction(function () use ($room, $data, $newStatus, $activeRental, $applyToActiveRental) {
+            $room->update([
+                'room_number' => trim($data['room_number']),
+                'monthly_price' => $data['monthly_price'],
+                'status' => $newStatus,
+                'notes' => $data['notes'] ?? null,
+            ]);
+
+            if ($applyToActiveRental) {
+                $activeRental->update([
+                    'monthly_price' => $data['monthly_price'],
+                ]);
+            }
+        });
+
+        $message = "Data Kamar {$room->room_number} berhasil diperbarui.";
+        if ($applyToActiveRental) {
+            $message .= " Tarif kontrak {$activeRental->tenant->name} juga diperbarui.";
+        }
 
         return redirect()->route('rooms.show', $room)
-            ->with('success', "Data Kamar {$room->room_number} berhasil diperbarui.");
+            ->with('success', $message);
     }
 
     public function destroy(Room $room): RedirectResponse
