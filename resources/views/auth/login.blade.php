@@ -12,27 +12,27 @@
     <title>Masuk - MiniKos</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-100 text-slate-900 antialiased min-h-screen flex items-center justify-center px-4 py-8">
+<body class="minikos-bg text-slate-900 antialiased min-h-screen flex items-center justify-center px-4 py-8">
     <div class="w-full max-w-md">
         {{-- Logo & Judul --}}
         <div class="text-center mb-6">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-700 text-white flex items-center justify-center text-3xl font-bold shadow-md">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-emerald-900/15">
                 M
             </div>
-            <h1 class="mt-3 text-2xl font-bold text-slate-900">MiniKos</h1>
+            <h1 class="mt-3.5 text-2xl font-extrabold text-slate-900 tracking-tight">MiniKos</h1>
             <p class="mt-1 text-base text-slate-600">Catatan Kos Praktis untuk Pemilik</p>
         </div>
 
         {{-- Kartu Form Masuk --}}
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md shadow-slate-900/5 p-6">
             @if (session('success'))
-                <div role="alert" class="mb-4 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-emerald-900 text-base font-medium">
+                <div role="alert" class="mb-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-base font-medium">
                     {{ session('success') }}
                 </div>
             @endif
 
             @if ($errors->any())
-                <div role="alert" class="mb-4 p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-base font-medium">
+                <div role="alert" class="mb-4 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-base font-medium">
                     {{ $errors->first() }}
                 </div>
             @endif
@@ -41,7 +41,7 @@
                 @csrf
 
                 <div>
-                    <label for="username" class="block text-base font-semibold text-slate-800 mb-2">
+                    <label for="username" class="block text-base font-bold text-slate-800 mb-2">
                         Username
                     </label>
                     <input
@@ -55,12 +55,12 @@
                         autocorrect="off"
                         autocomplete="username"
                         placeholder="contoh: ibu"
-                        class="w-full rounded-2xl border-2 border-slate-300 px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                        class="w-full rounded-2xl border border-slate-300 bg-slate-50/50 px-4 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                     >
                 </div>
 
                 <div>
-                    <label for="password" class="block text-base font-semibold text-slate-800 mb-2">
+                    <label for="password" class="block text-base font-bold text-slate-800 mb-2">
                         Kata Sandi
                     </label>
                     <div class="relative">
@@ -71,7 +71,7 @@
                             required
                             autocomplete="current-password"
                             placeholder="Masukkan kata sandi"
-                            class="w-full rounded-2xl border-2 border-slate-300 pl-4 pr-14 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 focus:outline-none"
+                            class="w-full rounded-2xl border border-slate-300 bg-slate-50/50 pl-4 pr-14 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                         >
                         <button
                             type="button"
@@ -105,7 +105,7 @@
 
                 <button
                     type="submit"
-                    class="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-sm transition">
+                    class="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-md shadow-emerald-900/15 transition">
                     Masuk
                 </button>
             </form>

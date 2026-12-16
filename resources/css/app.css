@@ -4,6 +4,155 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.minikos-bg {
+    background-color: #f6f8f7;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.06) 0px, transparent 45%);
+}
+
+.pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Optimasi Sentuhan Mobile (Anti Double-Tap Zoom Delay & Highlight Abu-Abu) */
+a,
+button,
+label,
+select,
+input {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mk-tap {
+    transition:
+        transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 150ms ease,
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.mk-tap:active {
+    transform: scale(0.97);
+}
+
+@keyframes mkFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mkFadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mkSwapIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mkRingFill {
+    from {
+        stroke-dashoffset: var(--ring-circumference, 188.5);
+    }
+    to {
+        stroke-dashoffset: var(--ring-offset, 188.5);
+    }
+}
+
+@keyframes mkBarGrow {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.mk-page-enter {
+    animation: mkFadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mk-alert-enter {
+    animation: mkFadeDown 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mk-swap-in {
+    animation: mkSwapIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mk-ring-fill {
+    animation: mkRingFill 650ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.mk-bar-grow {
+    transform-origin: left center;
+    animation: mkBarGrow 500ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+#confirm-sheet {
+    transition: opacity 200ms ease;
+}
+
+#confirm-sheet-panel {
+    transition:
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease;
+}
+
+#doc-lightbox {
+    transition: opacity 200ms ease;
+}
+
+#doc-lightbox-img,
+#doc-lightbox-fallback {
+    transition:
+        transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mk-page-enter,
+    .mk-alert-enter,
+    .mk-swap-in,
+    .mk-ring-fill,
+    .mk-bar-grow {
+        animation: none !important;
+    }
+
+    .mk-tap,
+    #confirm-sheet,
+    #confirm-sheet-panel,
+    #doc-lightbox,
+    #doc-lightbox-img,
+    #doc-lightbox-fallback {
+        transition: none !important;
+    }
+
+    .mk-tap:active {
+        transform: none;
+    }
 }
