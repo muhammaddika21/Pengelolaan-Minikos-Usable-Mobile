@@ -69,7 +69,7 @@
                 $isDashboard = request()->routeIs('dashboard');
                 $isRooms = request()->routeIs('rooms.*', 'rentals.*');
                 $isTenants = request()->routeIs('tenants.*');
-                $isPayments = request()->routeIs('payments.*');
+                $isPayments = request()->routeIs('payments.*', 'reminders.*');
             @endphp
 
             <a href="{{ route('dashboard') }}"

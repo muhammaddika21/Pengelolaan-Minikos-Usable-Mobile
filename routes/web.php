@@ -6,6 +6,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\RentalController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TenantController;
+use App\Http\Controllers\WhatsAppReminderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -55,4 +56,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/pembayaran', [PaymentController::class, 'store'])->name('payments.store');
     Route::get('/pembayaran/{payment}/bukti', [PaymentController::class, 'proof'])->name('payments.proof');
     Route::delete('/pembayaran/{payment}', [PaymentController::class, 'destroy'])->name('payments.destroy');
+
+    Route::get('/pengingat-wa', [WhatsAppReminderController::class, 'index'])->name('reminders.index');
+    Route::put('/pengingat-wa', [WhatsAppReminderController::class, 'update'])->name('reminders.update');
+    Route::post('/pengingat-wa/jalankan', [WhatsAppReminderController::class, 'runNow'])->name('reminders.run');
 });

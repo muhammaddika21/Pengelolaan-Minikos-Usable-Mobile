@@ -45,7 +45,7 @@ class Tenant extends Model
         return $this->isMarried() ? 'Menikah' : 'Belum Menikah';
     }
 
-    public function whatsappUrl(): ?string
+    public function normalizedPhone(): ?string
     {
         if (blank($this->phone)) {
             return null;
@@ -53,10 +53,21 @@ class Tenant extends Model
 
         $digits = preg_replace('/\D+/', '', $this->phone);
 
+        if ($digits === '') {
+            return null;
+        }
+
         if (str_starts_with($digits, '0')) {
             $digits = '62' . substr($digits, 1);
         }
 
-        return 'https://wa.me/' . $digits;
+        return $digits;
+    }
+
+    public function whatsappUrl(): ?string
+    {
+        $digits = $this->normalizedPhone();
+
+        return $digits ? 'https://wa.me/' . $digits : null;
     }
 }
