@@ -67,25 +67,25 @@
                         'route' => route('rentals.create'),
                         'label' => 'Isi Kamar',
                         'boxClass' => 'bg-emerald-100 text-emerald-700',
-                        'iconPath' => 'M12 4.5v15m7.5-7.5h-15',
+                        'icon' => 'ph-door-open',
                     ],
                     [
                         'route' => route('payments.index'),
                         'label' => 'Catat Bayar',
                         'boxClass' => 'bg-amber-100 text-amber-700',
-                        'iconPath' => 'M2.25 8.25h19.5M4.5 5.25h15A2.25 2.25 0 0121.75 7.5v9A2.25 2.25 0 0119.5 18.75h-15A2.25 2.25 0 012.25 16.5v-9A2.25 2.25 0 014.5 5.25zm2.25 9h4.5',
+                        'icon' => 'ph-wallet',
                     ],
                     [
                         'route' => route('tenants.create'),
                         'label' => '+ Penghuni',
                         'boxClass' => 'bg-sky-100 text-sky-700',
-                        'iconPath' => 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 20a7 7 0 0116 0',
+                        'icon' => 'ph-user-plus',
                     ],
                     [
                         'route' => route('rooms.create'),
                         'label' => '+ Kamar',
                         'boxClass' => 'bg-slate-100 text-slate-700',
-                        'iconPath' => 'M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16M9 7h2m4 0h2M9 11h2m4 0h2',
+                        'icon' => 'ph-bed',
                     ],
                 ];
             @endphp
@@ -94,9 +94,7 @@
                     <a href="{{ $action['route'] }}"
                        class="mk-tap bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-400 py-3 px-1.5 flex flex-col items-center justify-center text-center gap-2">
                         <span class="w-10 h-10 rounded-lg {{ $action['boxClass'] }} flex items-center justify-center" aria-hidden="true">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="{{ $action['iconPath'] }}" />
-                            </svg>
+                            <i class="ph-bold {{ $action['icon'] }} text-xl leading-none"></i>
                         </span>
                         <span class="text-xs font-bold text-slate-800 leading-tight">{{ $action['label'] }}</span>
                     </a>
@@ -109,9 +107,7 @@
             <a href="{{ route('rooms.index') }}"
                class="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-400 active:scale-[0.98] p-3.5 flex flex-col items-center text-center transition">
                 <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center mb-2" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16M9 7h2m4 0h2M9 11h2m4 0h2" />
-                    </svg>
+                    <i class="ph-bold ph-buildings text-lg leading-none"></i>
                 </span>
                 <div class="text-2xl font-extrabold text-slate-900 leading-none">{{ $totalRooms }}</div>
                 <div class="text-xs font-bold text-slate-600 mt-1.5">Total Kamar</div>
@@ -120,9 +116,7 @@
             <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_OCCUPIED]) }}"
                class="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-400 active:scale-[0.98] p-3.5 flex flex-col items-center text-center transition">
                 <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 20a7 7 0 0116 0" />
-                    </svg>
+                    <i class="ph-bold ph-users text-lg leading-none"></i>
                 </span>
                 <div class="text-2xl font-extrabold text-emerald-800 leading-none">{{ $occupiedRooms }}</div>
                 <div class="text-xs font-bold text-emerald-800 mt-1.5">Terisi</div>
@@ -131,9 +125,7 @@
             <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_AVAILABLE]) }}"
                class="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-amber-400 active:scale-[0.98] p-3.5 flex flex-col items-center text-center transition">
                 <span class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center mb-2" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                    </svg>
+                    <i class="ph-bold ph-key text-lg leading-none"></i>
                 </span>
                 <div class="text-2xl font-extrabold text-amber-800 leading-none">{{ $availableRooms }}</div>
                 <div class="text-xs font-bold text-amber-800 mt-1.5">Kosong</div>
@@ -194,9 +186,7 @@
                                target="_blank"
                                rel="noopener noreferrer"
                                class="mk-tap shrink-0 inline-flex items-center gap-1.5 py-3 px-4 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m-7 6l-3 1 1-3a9 9 0 113.998 2.998L6 20z" />
-                                </svg>
+                                <i class="ph-bold ph-whatsapp-logo text-lg leading-none" aria-hidden="true"></i>
                                 <span>Chat WA</span>
                             </a>
                         @endif
@@ -239,9 +229,7 @@
                                target="_blank"
                                rel="noopener noreferrer"
                                class="mk-tap shrink-0 inline-flex items-center gap-1.5 py-3 px-4 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m-7 6l-3 1 1-3a9 9 0 113.998 2.998L6 20z" />
-                                </svg>
+                                <i class="ph-bold ph-whatsapp-logo text-lg leading-none" aria-hidden="true"></i>
                                 <span>Chat WA</span>
                             </a>
                         @endif
@@ -278,9 +266,7 @@
                                target="_blank"
                                rel="noopener noreferrer"
                                class="mk-tap shrink-0 inline-flex items-center gap-1.5 py-3 px-4 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m-7 6l-3 1 1-3a9 9 0 113.998 2.998L6 20z" />
-                                </svg>
+                                <i class="ph-bold ph-whatsapp-logo text-lg leading-none" aria-hidden="true"></i>
                                 <span>Chat WA</span>
                             </a>
                         @endif

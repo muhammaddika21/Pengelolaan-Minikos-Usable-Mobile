@@ -129,9 +129,7 @@
                                target="_blank"
                                rel="noopener noreferrer"
                                class="mk-tap shrink-0 inline-flex items-center gap-1.5 py-3 px-4 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8m-8 4h5m-7 6l-3 1 1-3a9 9 0 113.998 2.998L6 20z" />
-                                </svg>
+                                <i class="ph-bold ph-whatsapp-logo text-lg leading-none" aria-hidden="true"></i>
                                 <span>Chat WA</span>
                             </a>
                         @endif
@@ -186,9 +184,7 @@
                                data-doc-ext="{{ $proofExt }}"
                                target="_blank"
                                class="mk-tap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-sm font-bold">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
-                                </svg>
+                                <i class="ph-bold ph-receipt text-base leading-none" aria-hidden="true"></i>
                                 <span>Lihat Bukti TF</span>
                             </a>
                         @else

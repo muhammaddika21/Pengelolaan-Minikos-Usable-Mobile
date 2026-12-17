@@ -22,10 +22,8 @@
               data-ajax-search-form
               data-ajax-target="#tenants-list-container">
             <div class="relative">
-                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
+                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 inline-flex items-center" aria-hidden="true">
+                    <i class="ph-bold ph-magnifying-glass text-lg leading-none"></i>
                 </span>
                 <input
                     type="text"

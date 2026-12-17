@@ -100,9 +100,7 @@
             >
             <label for="ktp_file"
                    class="mk-tap inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-sm font-bold cursor-pointer shadow-xs">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                </svg>
+                <i class="ph-bold ph-upload-simple text-base leading-none shrink-0" aria-hidden="true"></i>
                 <span>Unggah File</span>
             </label>
             <span id="ktp-file-label" class="text-sm text-slate-500 truncate max-w-[200px]">Belum ada file dipilih</span>
@@ -153,9 +151,7 @@
                 >
                 <label for="kk_file"
                        class="mk-tap inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-sm font-bold cursor-pointer shadow-xs">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                    </svg>
+                    <i class="ph-bold ph-upload-simple text-base leading-none shrink-0" aria-hidden="true"></i>
                     <span>Unggah File</span>
                 </label>
                 <span id="kk-file-label" class="text-sm text-slate-500 truncate max-w-[200px]">Belum ada file dipilih</span>
@@ -185,9 +181,7 @@
                 >
                 <label for="marriage_book_file"
                        class="mk-tap inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-sm font-bold cursor-pointer shadow-xs">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                    </svg>
+                    <i class="ph-bold ph-upload-simple text-base leading-none shrink-0" aria-hidden="true"></i>
                     <span>Unggah File</span>
                 </label>
                 <span id="marriage-book-file-label" class="text-sm text-slate-500 truncate max-w-[200px]">Belum ada file dipilih</span>

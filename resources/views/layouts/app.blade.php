@@ -26,15 +26,13 @@
 
             <form method="POST"
                   action="{{ route('logout') }}"
-                  data-confirm-title="Keluar dari MiniKos?"
-                  data-confirm-message="Anda perlu memasukkan username dan kata sandi lagi nanti."
-                  data-confirm-label="Ya, Keluar">
+                  data-confirm-title="Keluar?"
+                  data-confirm-message="Apakah Anda yakin ingin keluar?"
+                  data-confirm-label="Oke">
                 @csrf
                 <button type="submit"
                         class="mk-tap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-700 active:bg-red-100 text-sm font-bold text-slate-700">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
-                    </svg>
+                    <i class="ph-bold ph-sign-out text-base leading-none" aria-hidden="true"></i>
                     <span>Keluar</span>
                 </button>
             </form>
@@ -76,10 +74,8 @@
 
             <a href="{{ route('dashboard') }}"
                class="mk-tap flex flex-col items-center justify-center gap-1 text-xs font-bold {{ $isDashboard ? 'text-emerald-700' : 'text-slate-500 hover:text-emerald-700' }}">
-                <span class="px-4 py-1 rounded-full transition {{ $isDashboard ? 'bg-emerald-100 text-emerald-700' : '' }}">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z" />
-                    </svg>
+                <span class="px-4 py-1 rounded-full transition inline-flex items-center justify-center {{ $isDashboard ? 'bg-emerald-100 text-emerald-700' : '' }}">
+                    <i class="ph-bold ph-house text-[22px] leading-none" aria-hidden="true"></i>
                 </span>
                 <span>Beranda</span>
             </a>
@@ -87,10 +83,8 @@
             <a href="{{ Route::has('rooms.index') ? route('rooms.index') : '#' }}"
                class="mk-tap flex flex-col items-center justify-center gap-1 text-xs font-bold {{ $isRooms ? 'text-emerald-700' : (Route::has('rooms.index') ? 'text-slate-500 hover:text-emerald-700' : 'text-slate-400 cursor-not-allowed') }}"
                @unless(Route::has('rooms.index')) aria-disabled="true" onclick="return false;" @endunless>
-                <span class="px-4 py-1 rounded-full transition {{ $isRooms ? 'bg-emerald-100 text-emerald-700' : '' }}">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16M9 7h2m4 0h2M9 11h2m4 0h2M9 15h6" />
-                    </svg>
+                <span class="px-4 py-1 rounded-full transition inline-flex items-center justify-center {{ $isRooms ? 'bg-emerald-100 text-emerald-700' : '' }}">
+                    <i class="ph-bold ph-door-open text-[22px] leading-none" aria-hidden="true"></i>
                 </span>
                 <span>Kamar</span>
             </a>
@@ -98,10 +92,8 @@
             <a href="{{ Route::has('tenants.index') ? route('tenants.index') : '#' }}"
                class="mk-tap flex flex-col items-center justify-center gap-1 text-xs font-bold {{ $isTenants ? 'text-emerald-700' : (Route::has('tenants.index') ? 'text-slate-500 hover:text-emerald-700' : 'text-slate-400 cursor-not-allowed') }}"
                @unless(Route::has('tenants.index')) aria-disabled="true" onclick="return false;" @endunless>
-                <span class="px-4 py-1 rounded-full transition {{ $isTenants ? 'bg-emerald-100 text-emerald-700' : '' }}">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM4 20a7 7 0 0116 0" />
-                    </svg>
+                <span class="px-4 py-1 rounded-full transition inline-flex items-center justify-center {{ $isTenants ? 'bg-emerald-100 text-emerald-700' : '' }}">
+                    <i class="ph-bold ph-users text-[22px] leading-none" aria-hidden="true"></i>
                 </span>
                 <span>Penghuni</span>
             </a>
@@ -109,10 +101,8 @@
             <a href="{{ Route::has('payments.index') ? route('payments.index') : '#' }}"
                class="mk-tap flex flex-col items-center justify-center gap-1 text-xs font-bold {{ $isPayments ? 'text-emerald-700' : (Route::has('payments.index') ? 'text-slate-500 hover:text-emerald-700' : 'text-slate-400 cursor-not-allowed') }}"
                @unless(Route::has('payments.index')) aria-disabled="true" onclick="return false;" @endunless>
-                <span class="px-4 py-1 rounded-full transition {{ $isPayments ? 'bg-emerald-100 text-emerald-700' : '' }}">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M4.5 5.25h15A2.25 2.25 0 0121.75 7.5v9A2.25 2.25 0 0119.5 18.75h-15A2.25 2.25 0 012.25 16.5v-9A2.25 2.25 0 014.5 5.25zm2.25 9h4.5" />
-                    </svg>
+                <span class="px-4 py-1 rounded-full transition inline-flex items-center justify-center {{ $isPayments ? 'bg-emerald-100 text-emerald-700' : '' }}">
+                    <i class="ph-bold ph-wallet text-[22px] leading-none" aria-hidden="true"></i>
                 </span>
                 <span>Bayar</span>
             </a>
@@ -126,28 +116,27 @@
         </div>
     </div>
 
-    {{-- Bottom Sheet Konfirmasi Ramah Jempol (Pengganti confirm() Bawaan Browser) --}}
+    {{-- Modal Konfirmasi (Desain Bersih & Rapi Tema Emerald) --}}
     <div id="confirm-sheet"
          role="dialog"
          aria-modal="true"
          aria-labelledby="confirm-sheet-title"
          aria-describedby="confirm-sheet-message"
-         class="hidden opacity-0 transition-opacity duration-200 fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+         class="hidden opacity-0 transition-opacity duration-200 fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-5">
         <div id="confirm-sheet-panel"
-             class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-2xl p-6 pb-safe shadow-2xl space-y-5 translate-y-full sm:translate-y-4 sm:scale-95 opacity-0 transition-all duration-200 ease-out">
-            <div class="w-12 h-1.5 rounded-full bg-slate-300 mx-auto sm:hidden" aria-hidden="true"></div>
-            <div class="space-y-1.5">
-                <h3 id="confirm-sheet-title" class="text-xl font-extrabold text-slate-900">Konfirmasi</h3>
+             class="w-full max-w-sm bg-white rounded-2xl px-6 py-7 shadow-2xl space-y-6 scale-95 opacity-0 transition-all duration-200 ease-out">
+            <div class="space-y-3">
+                <h3 id="confirm-sheet-title" class="text-xl font-extrabold text-emerald-950 tracking-tight">Konfirmasi</h3>
                 <p id="confirm-sheet-message" class="text-base text-slate-600 leading-relaxed"></p>
             </div>
-            <div class="grid grid-cols-2 gap-3 pt-1">
-                <button type="button" id="confirm-sheet-cancel"
-                        class="mk-tap py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-base font-bold">
-                    Batal
-                </button>
+            <div class="flex flex-col gap-2.5 pt-1">
                 <button type="button" id="confirm-sheet-ok"
-                        class="mk-tap py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-base font-bold shadow-sm">
-                    Ya, Lanjutkan
+                        class="mk-tap w-full py-3.5 px-5 rounded-full bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-base font-bold shadow-sm">
+                    Oke
+                </button>
+                <button type="button" id="confirm-sheet-cancel"
+                        class="mk-tap w-full py-2.5 px-5 rounded-full bg-transparent hover:bg-emerald-50 active:bg-emerald-100 text-emerald-700 text-base font-bold">
+                    Batalkan
                 </button>
             </div>
         </div>

@@ -325,7 +325,7 @@ function initConfirmSheet() {
             requestAnimationFrame(() => {
                 sheet.classList.remove('opacity-0');
                 if (panel) {
-                    panel.classList.remove('translate-y-full', 'sm:translate-y-4', 'sm:scale-95', 'opacity-0');
+                    panel.classList.remove('scale-95', 'opacity-0');
                 }
             });
         });
@@ -337,7 +337,7 @@ function initConfirmSheet() {
         document.body.classList.remove('overflow-hidden');
         sheet.classList.add('opacity-0');
         if (panel) {
-            panel.classList.add('translate-y-full', 'sm:translate-y-4', 'sm:scale-95', 'opacity-0');
+            panel.classList.add('scale-95', 'opacity-0');
         }
 
         if (immediate) {
@@ -711,8 +711,7 @@ function initCustomSelects() {
 
         const chevron = document.createElement('span');
         chevron.setAttribute('aria-hidden', 'true');
-        chevron.innerHTML =
-            '<svg class="mk-trigger-icon mk-trigger-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>';
+        chevron.innerHTML = '<i class="ph-bold ph-caret-down mk-trigger-icon mk-trigger-chevron"></i>';
 
         trigger.appendChild(labelSpan);
         trigger.appendChild(chevron);
@@ -768,8 +767,7 @@ function initCustomSelects() {
                 if (isSelected) {
                     const check = document.createElement('span');
                     check.setAttribute('aria-hidden', 'true');
-                    check.innerHTML =
-                        '<svg class="mk-select-check" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>';
+                    check.innerHTML = '<i class="ph-bold ph-check mk-select-check"></i>';
                     btn.appendChild(check);
                 }
 
@@ -902,8 +900,7 @@ function initCustomDatePickers() {
 
         const calIcon = document.createElement('span');
         calIcon.setAttribute('aria-hidden', 'true');
-        calIcon.innerHTML =
-            '<svg class="mk-trigger-icon mk-trigger-cal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>';
+        calIcon.innerHTML = '<i class="ph-bold ph-calendar-blank mk-trigger-icon mk-trigger-cal"></i>';
 
         trigger.appendChild(labelSpan);
         trigger.appendChild(calIcon);
@@ -981,8 +978,7 @@ function initCustomDatePickers() {
             prevBtn.type = 'button';
             prevBtn.className = 'mk-date-nav-btn';
             prevBtn.setAttribute('aria-label', 'Bulan sebelumnya');
-            prevBtn.innerHTML =
-                '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>';
+            prevBtn.innerHTML = '<i class="ph-bold ph-caret-left text-base leading-none"></i>';
             prevBtn.addEventListener('click', () => {
                 viewMonth -= 1;
                 if (viewMonth < 0) {
@@ -1000,8 +996,7 @@ function initCustomDatePickers() {
             nextBtn.type = 'button';
             nextBtn.className = 'mk-date-nav-btn';
             nextBtn.setAttribute('aria-label', 'Bulan berikutnya');
-            nextBtn.innerHTML =
-                '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>';
+            nextBtn.innerHTML = '<i class="ph-bold ph-caret-right text-base leading-none"></i>';
             nextBtn.addEventListener('click', () => {
                 viewMonth += 1;
                 if (viewMonth > 11) {
