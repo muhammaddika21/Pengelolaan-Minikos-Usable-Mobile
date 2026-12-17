@@ -135,7 +135,7 @@
                     Oke
                 </button>
                 <button type="button" id="confirm-sheet-cancel"
-                        class="mk-tap w-full py-2.5 px-5 rounded-full bg-transparent hover:bg-emerald-50 active:bg-emerald-100 text-emerald-700 text-base font-bold">
+                        class="mk-tap w-full py-3 px-5 rounded-full bg-white border border-emerald-300 hover:bg-emerald-50 active:bg-emerald-100 text-emerald-700 text-base font-bold">
                     Batalkan
                 </button>
             </div>
