@@ -19,10 +19,10 @@
         </a>
 
         {{-- Kartu Informasi Utama Kamar --}}
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
             <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3.5">
-                    <span class="shrink-0 w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center" aria-hidden="true">
+                    <span class="shrink-0 w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center" aria-hidden="true">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16M9 7h2m4 0h2M9 11h2m4 0h2" />
                         </svg>
@@ -35,20 +35,20 @@
                         </div>
                     </div>
                 </div>
-                <span class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold {{ $badgeClasses }}">
+                <span class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-extrabold {{ $badgeClasses }}">
                     {{ $room->statusLabel() }}
                 </span>
             </div>
 
             @if ($room->notes)
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 leading-relaxed">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 leading-relaxed">
                     <span class="font-bold text-slate-900">Catatan:</span> {{ $room->notes }}
                 </div>
             @endif
 
             <div class="pt-1 flex flex-col gap-2.5">
                 <a href="{{ route('rooms.edit', $room) }}"
-                   class="w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-center text-base font-bold shadow-xs transition">
+                   class="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-center text-base font-bold shadow-xs transition">
                     Ubah Harga / Catatan
                 </a>
 
@@ -66,7 +66,7 @@
                         @csrf
                         @method('DELETE')
                         <button type="submit"
-                                class="w-full py-3.5 rounded-2xl bg-white hover:bg-red-50 border border-red-200 text-red-700 text-base font-bold transition">
+                                class="w-full py-3.5 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 text-base font-bold transition">
                             Hapus Kamar
                         </button>
                     </form>
@@ -75,12 +75,12 @@
         </div>
 
         {{-- Bagian Penghuni Aktif --}}
-        <section class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-4">
+        <section class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
             <h2 class="text-lg font-extrabold text-slate-900">Penghuni Saat Ini</h2>
 
             @if ($room->activeRental)
                 <div class="flex items-center gap-3.5">
-                    <div class="shrink-0 w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-extrabold text-lg">
+                    <div class="shrink-0 w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-extrabold text-lg">
                         {{ strtoupper(mb_substr($room->activeRental->tenant->name, 0, 1)) }}
                     </div>
                     <div>
@@ -92,7 +92,7 @@
                     </div>
                 </div>
 
-                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-sm text-slate-700">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-sm text-slate-700">
                     <div class="flex justify-between gap-2">
                         <span class="text-slate-500">Masuk sejak</span>
                         <strong class="text-slate-900">{{ $room->activeRental->start_date->locale('id')->translatedFormat('d F Y') }}</strong>
@@ -109,11 +109,11 @@
 
                 <div class="grid grid-cols-2 gap-3 pt-1">
                     <a href="{{ route('rentals.move.form', $room->activeRental) }}"
-                       class="py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-center text-sm font-bold transition">
+                       class="py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-center text-sm font-bold transition">
                         Pindah Kamar
                     </a>
                     <a href="{{ route('rentals.checkout.form', $room->activeRental) }}"
-                       class="py-3 px-3 rounded-2xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-center text-sm font-bold transition">
+                       class="py-3 px-3 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-center text-sm font-bold transition">
                         Keluar Kos
                     </a>
                 </div>
@@ -122,7 +122,7 @@
                     Kamar ini sedang kosong dan siap ditempati.
                 </p>
                 <a href="{{ route('rentals.create', ['room_id' => $room->id]) }}"
-                   class="block w-full py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-center text-base font-bold shadow-xs transition">
+                   class="block w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-center text-base font-bold shadow-xs transition">
                     + Isi Penghuni ke Kamar Ini
                 </a>
             @else
@@ -134,11 +134,11 @@
 
         {{-- Riwayat Penyewaan Sebelumnya --}}
         @if ($room->rentals->isNotEmpty())
-            <section class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs">
+            <section class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
                 <h2 class="text-lg font-extrabold text-slate-900 mb-3">Riwayat Penghuni</h2>
                 <div class="space-y-2.5">
                     @foreach ($room->rentals as $rental)
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <a href="{{ route('tenants.show', $rental->tenant) }}" class="font-bold text-base text-slate-900 hover:underline">
                                     {{ $rental->tenant->name }}
@@ -163,7 +163,7 @@
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit"
-                                                    class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+                                                    class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
                                                 Tandai Kunci Kembali
                                             </button>
                                         </form>

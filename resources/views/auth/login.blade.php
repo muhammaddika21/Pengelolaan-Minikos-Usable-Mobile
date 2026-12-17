@@ -16,7 +16,7 @@
     <div class="w-full max-w-md">
         {{-- Logo & Judul --}}
         <div class="text-center mb-6">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-emerald-900/15">
+            <div class="w-16 h-16 mx-auto rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-emerald-900/15">
                 M
             </div>
             <h1 class="mt-3.5 text-2xl font-extrabold text-slate-900 tracking-tight">MiniKos</h1>
@@ -24,15 +24,15 @@
         </div>
 
         {{-- Kartu Form Masuk --}}
-        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md shadow-slate-900/5 p-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-md shadow-slate-900/5 p-6">
             @if (session('success'))
-                <div role="alert" class="mb-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-base font-medium">
+                <div role="alert" class="mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-base font-medium">
                     {{ session('success') }}
                 </div>
             @endif
 
             @if ($errors->any())
-                <div role="alert" class="mb-4 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-base font-medium">
+                <div role="alert" class="mb-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-base font-medium">
                     {{ $errors->first() }}
                 </div>
             @endif
@@ -55,7 +55,7 @@
                         autocorrect="off"
                         autocomplete="username"
                         placeholder="contoh: ibu"
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50/50 px-4 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
+                        class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                     >
                 </div>
 
@@ -71,13 +71,13 @@
                             required
                             autocomplete="current-password"
                             placeholder="Masukkan kata sandi"
-                            class="w-full rounded-2xl border border-slate-300 bg-slate-50/50 pl-4 pr-14 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
+                            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 pl-4 pr-14 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                         >
                         <button
                             type="button"
                             id="toggle-password"
                             aria-label="Lihat kata sandi"
-                            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
                             {{-- Ikon Mata Terbuka --}}
                             <svg id="eye-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
@@ -105,7 +105,7 @@
 
                 <button
                     type="submit"
-                    class="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-md shadow-emerald-900/15 transition">
+                    class="w-full py-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-md shadow-emerald-900/15 transition">
                     Masuk
                 </button>
             </form>

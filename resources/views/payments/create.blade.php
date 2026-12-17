@@ -13,10 +13,10 @@
             &larr; Kembali ke Pembayaran
         </a>
 
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-5">
             <div>
                 <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Catat Pembayaran Lunas</h1>
-                <div class="mt-3 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+                <div class="mt-3 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
                     <div class="text-lg font-extrabold text-slate-900">
                         Kamar {{ $rental->room->room_number }} &mdash; {{ $rental->tenant->name }}
                     </div>
@@ -26,7 +26,7 @@
             </div>
 
             @if ($errors->any())
-                <div role="alert" class="p-4 rounded-2xl bg-red-50 border border-red-200 shadow-xs text-red-900 text-sm font-medium">
+                <div role="alert" class="p-4 rounded-xl bg-red-50 border border-red-200 shadow-xs text-red-900 text-sm font-medium">
                     {{ $errors->first() }}
                 </div>
             @endif
@@ -51,9 +51,9 @@
                         data-rupiah-preview="#payment-amount-preview"
                         value="{{ old('amount', $rental->monthly_price) }}"
                         required
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50/50 px-4 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
+                        class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                     >
-                    <div id="payment-amount-preview" class="hidden mt-2 inline-flex items-center px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-extrabold text-emerald-800"></div>
+                    <div id="payment-amount-preview" class="hidden mt-2 inline-flex items-center px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-sm font-extrabold text-emerald-800"></div>
                 </div>
 
                 <div>
@@ -66,22 +66,33 @@
                         type="date"
                         value="{{ old('paid_at', now()->toDateString()) }}"
                         required
-                        class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                     >
                 </div>
 
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2.5">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-2.5">
                     <label for="proof_file" class="block text-sm font-bold text-slate-800">
                         Screenshot Bukti Transfer <span class="font-normal text-slate-500">(Opsional)</span>
                     </label>
-                    <input
-                        id="proof_file"
-                        name="proof_file"
-                        type="file"
-                        accept="image/*,.pdf"
-                        data-file-preview="#proof-file-preview"
-                        class="block w-full text-sm text-slate-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 transition"
-                    >
+                    <div class="flex flex-wrap items-center gap-3">
+                        <input
+                            id="proof_file"
+                            name="proof_file"
+                            type="file"
+                            accept="image/*,.pdf"
+                            data-file-preview="#proof-file-preview"
+                            data-file-label="#proof-file-label"
+                            class="sr-only"
+                        >
+                        <label for="proof_file"
+                               class="mk-tap inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-sm font-bold cursor-pointer shadow-xs">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                            </svg>
+                            <span>Unggah File</span>
+                        </label>
+                        <span id="proof-file-label" class="text-sm text-slate-500 truncate max-w-[200px]">Belum ada file dipilih</span>
+                    </div>
                     <div id="proof-file-preview" class="hidden pt-1"></div>
                 </div>
 
@@ -95,13 +106,13 @@
                         type="text"
                         value="{{ old('notes') }}"
                         placeholder="contoh: TF BCA / BRI"
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50/50 px-4 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
+                        class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                     >
                 </div>
 
                 <button
                     type="submit"
-                    class="w-full py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-md shadow-emerald-900/15 transition">
+                    class="w-full py-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-md shadow-emerald-900/15 transition">
                     Simpan &mdash; Tandai Sudah Bayar
                 </button>
             </form>

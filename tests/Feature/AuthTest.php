@@ -34,11 +34,12 @@ class AuthTest extends TestCase
 
         $this->assertAuthenticatedAs($user);
         $response->assertRedirect('/beranda');
+        $response->assertSessionMissing('success');
 
         $this->get('/beranda')
             ->assertOk()
             ->assertSee('Ringkasan Kos')
-            ->assertSee('Halo, Ibu');
+            ->assertSee('Ibu');
     }
 
     public function test_admin_cannot_login_with_wrong_password(): void

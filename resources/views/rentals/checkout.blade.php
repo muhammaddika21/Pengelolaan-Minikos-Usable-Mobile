@@ -9,8 +9,8 @@
             &larr; Kembali ke Kamar {{ $rental->room->room_number }}
         </a>
 
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-xs space-y-5">
-            <div class="p-4 rounded-2xl bg-red-50/70 border border-red-200 space-y-1">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-5">
+            <div class="p-4 rounded-xl bg-red-50/70 border border-red-200 space-y-1">
                 <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Keluar Kos (Akhiri Sewa)</h1>
                 <p class="text-base text-slate-700">
                     <strong>{{ $rental->tenant->name }}</strong> &bull; Kamar {{ $rental->room->room_number }}
@@ -21,7 +21,7 @@
             </div>
 
             @if ($errors->any())
-                <div role="alert" class="p-4 rounded-2xl bg-red-50 border border-red-200 shadow-xs text-red-900 text-sm font-medium">
+                <div role="alert" class="p-4 rounded-xl bg-red-50 border border-red-200 shadow-xs text-red-900 text-sm font-medium">
                     {{ $errors->first() }}
                 </div>
             @endif
@@ -45,12 +45,12 @@
                         value="{{ old('end_date', now()->toDateString()) }}"
                         min="{{ $rental->start_date->toDateString() }}"
                         required
-                        class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
+                        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                     >
                 </div>
 
                 {{-- Kotak Centang Besar: Status Kunci --}}
-                <label for="key_returned" class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50/80 border border-amber-200 cursor-pointer select-none">
+                <label for="key_returned" class="flex items-start gap-3.5 p-4 rounded-xl bg-amber-50/80 border border-amber-200 cursor-pointer select-none">
                     <input
                         id="key_returned"
                         name="key_returned"
@@ -76,13 +76,13 @@
                         name="notes"
                         rows="2"
                         placeholder="contoh: Keluar karena pindah kerja"
-                        class="w-full rounded-2xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
+                        class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                     >{{ old('notes', $rental->notes) }}</textarea>
                 </div>
 
                 <button
                     type="submit"
-                    class="w-full py-4 rounded-2xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-lg font-bold shadow-md shadow-red-900/15 transition">
+                    class="w-full py-4 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-lg font-bold shadow-md shadow-red-900/15 transition">
                     Simpan &amp; Kosongkan Kamar
                 </button>
             </form>

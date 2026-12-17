@@ -421,8 +421,6 @@ function initDocLightbox() {
     const imgEl = document.getElementById('doc-lightbox-img');
     const fallbackEl = document.getElementById('doc-lightbox-fallback');
     const fallbackLinkEl = document.getElementById('doc-lightbox-fallback-link');
-    const externalLinkEl = document.getElementById('doc-lightbox-external');
-    const closeTopBtn = document.getElementById('doc-lightbox-close');
     const closeBottomBtn = document.getElementById('doc-lightbox-close-bottom');
     let closeTimer = null;
 
@@ -477,7 +475,6 @@ function initDocLightbox() {
         const ext = (link.getAttribute('data-doc-ext') || '').toLowerCase();
 
         if (titleEl) titleEl.textContent = title;
-        if (externalLinkEl) externalLinkEl.href = url;
         if (fallbackLinkEl) fallbackLinkEl.href = url;
 
         lightbox.classList.remove('hidden');
@@ -513,7 +510,6 @@ function initDocLightbox() {
         }
     });
 
-    if (closeTopBtn) closeTopBtn.addEventListener('click', closeLightbox);
     if (closeBottomBtn) closeBottomBtn.addEventListener('click', closeLightbox);
 
     lightbox.addEventListener('click', (event) => {
@@ -549,10 +545,12 @@ function initRupiahPreview() {
             if (!digits || Number.isNaN(numeric) || numeric <= 0) {
                 target.textContent = '';
                 target.classList.add('hidden');
+                target.classList.remove('inline-flex');
                 return;
             }
             target.textContent = `Terbaca: Rp ${formatter.format(numeric)}`;
             target.classList.remove('hidden');
+            target.classList.add('inline-flex');
         }
 
         input.addEventListener('input', updateReadout);
@@ -580,6 +578,8 @@ function initFilePreview() {
     inputs.forEach((input) => {
         const selector = input.getAttribute('data-file-preview');
         const target = selector ? document.querySelector(selector) : null;
+        const labelSelector = input.getAttribute('data-file-label');
+        const labelTarget = labelSelector ? document.querySelector(labelSelector) : null;
         if (!target) return;
 
         input.addEventListener('change', () => {
@@ -593,7 +593,18 @@ function initFilePreview() {
             const file = input.files && input.files[0];
             if (!file) {
                 target.classList.add('hidden');
+                if (labelTarget) {
+                    labelTarget.textContent = 'Belum ada file dipilih';
+                    labelTarget.classList.remove('text-slate-800', 'font-semibold');
+                    labelTarget.classList.add('text-slate-500');
+                }
                 return;
+            }
+
+            if (labelTarget) {
+                labelTarget.textContent = file.name;
+                labelTarget.classList.remove('text-slate-500');
+                labelTarget.classList.add('text-slate-800', 'font-semibold');
             }
 
             const wrapper = document.createElement('div');
@@ -651,6 +662,486 @@ function initSubmitOnceGuard() {
     });
 }
 
+/**
+ * 9. Custom Dropdown (Pengganti <select> Bawaan Browser yang Seragam di Semua Halaman)
+ */
+const openPopovers = new Set();
+
+function closeAllPopovers(except = null) {
+    openPopovers.forEach((entry) => {
+        if (entry !== except) {
+            entry.close();
+        }
+    });
+}
+
+function positionPopover(trigger, popover) {
+    popover.classList.remove('is-above');
+    const rect = trigger.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const popoverHeight = popover.offsetHeight || 280;
+    if (spaceBelow < popoverHeight + 24 && rect.top > popoverHeight + 24) {
+        popover.classList.add('is-above');
+    }
+}
+
+function initCustomSelects() {
+    const selects = document.querySelectorAll('select:not([data-native-select])');
+    if (selects.length === 0) return;
+
+    selects.forEach((select) => {
+        if (select.dataset.mkSelectReady === 'true') return;
+        select.dataset.mkSelectReady = 'true';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'mk-field-wrap';
+        select.parentNode.insertBefore(wrap, select);
+        wrap.appendChild(select);
+        select.classList.add('mk-native-hidden');
+        select.tabIndex = -1;
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'mk-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'mk-trigger-text';
+
+        const chevron = document.createElement('span');
+        chevron.setAttribute('aria-hidden', 'true');
+        chevron.innerHTML =
+            '<svg class="mk-trigger-icon mk-trigger-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>';
+
+        trigger.appendChild(labelSpan);
+        trigger.appendChild(chevron);
+
+        const popover = document.createElement('div');
+        popover.className = 'mk-popover hidden';
+        popover.setAttribute('role', 'listbox');
+
+        const list = document.createElement('div');
+        list.className = 'mk-select-list';
+        popover.appendChild(list);
+
+        wrap.appendChild(trigger);
+        wrap.appendChild(popover);
+
+        let isOpen = false;
+        const entry = {
+            close: () => {
+                if (!isOpen) return;
+                isOpen = false;
+                trigger.setAttribute('aria-expanded', 'false');
+                popover.classList.add('hidden');
+                openPopovers.delete(entry);
+            },
+        };
+
+        function syncTrigger() {
+            const selected = select.options[select.selectedIndex];
+            const text = selected ? selected.textContent.trim() : '';
+            const isEmpty = !selected || selected.value === '';
+            labelSpan.textContent = text || 'Pilih...';
+            labelSpan.classList.toggle('is-placeholder', isEmpty);
+        }
+
+        function renderOptions() {
+            list.innerHTML = '';
+            Array.from(select.options).forEach((opt, idx) => {
+                const isSelected = idx === select.selectedIndex;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'option');
+                btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+                btn.className = 'mk-select-option';
+                if (isSelected) btn.classList.add('is-selected');
+                if (opt.value === '') btn.classList.add('is-placeholder');
+                if (opt.disabled) btn.disabled = true;
+
+                const textEl = document.createElement('span');
+                textEl.className = 'truncate';
+                textEl.textContent = opt.textContent.trim();
+                btn.appendChild(textEl);
+
+                if (isSelected) {
+                    const check = document.createElement('span');
+                    check.setAttribute('aria-hidden', 'true');
+                    check.innerHTML =
+                        '<svg class="mk-select-check" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>';
+                    btn.appendChild(check);
+                }
+
+                btn.addEventListener('click', () => {
+                    if (select.selectedIndex !== idx) {
+                        select.selectedIndex = idx;
+                        select.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                    syncTrigger();
+                    entry.close();
+                    trigger.focus();
+                });
+
+                list.appendChild(btn);
+            });
+        }
+
+        function open() {
+            closeAllPopovers(entry);
+            renderOptions();
+            isOpen = true;
+            trigger.setAttribute('aria-expanded', 'true');
+            popover.classList.remove('hidden');
+            positionPopover(trigger, popover);
+            openPopovers.add(entry);
+
+            const activeBtn = list.querySelector('.is-selected');
+            if (activeBtn) {
+                activeBtn.scrollIntoView({ block: 'nearest' });
+            }
+        }
+
+        trigger.addEventListener('click', (event) => {
+            event.stopPropagation();
+            if (isOpen) {
+                entry.close();
+            } else {
+                open();
+            }
+        });
+
+        trigger.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+                if (!isOpen) {
+                    event.preventDefault();
+                    open();
+                }
+            } else if (event.key === 'Escape') {
+                entry.close();
+            }
+        });
+
+        popover.addEventListener('click', (event) => event.stopPropagation());
+        select.addEventListener('change', syncTrigger);
+
+        if (select.id) {
+            document.querySelectorAll(`label[for="${CSS.escape(select.id)}"]`).forEach((lbl) => {
+                lbl.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    trigger.focus();
+                    open();
+                });
+            });
+        }
+
+        syncTrigger();
+    });
+}
+
+/**
+ * 10. Custom Date Picker Berbahasa Indonesia (Pengganti <input type="date"> Bawaan Browser)
+ */
+const ID_MONTHS = [
+    'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember',
+];
+const ID_WEEKDAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+function parseIsoDate(str) {
+    if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+    const [y, m, d] = str.split('-').map(Number);
+    return new Date(y, m - 1, d);
+}
+
+function toIsoDate(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+function formatIndonesianDate(date) {
+    if (!date) return '';
+    return `${date.getDate()} ${ID_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+function initCustomDatePickers() {
+    const inputs = document.querySelectorAll('input[type="date"]:not([data-native-date])');
+    if (inputs.length === 0) return;
+
+    inputs.forEach((input) => {
+        if (input.dataset.mkDateReady === 'true') return;
+        input.dataset.mkDateReady = 'true';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'mk-field-wrap';
+        input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+        input.classList.add('mk-native-hidden');
+        input.tabIndex = -1;
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'mk-trigger';
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'mk-trigger-text';
+
+        const calIcon = document.createElement('span');
+        calIcon.setAttribute('aria-hidden', 'true');
+        calIcon.innerHTML =
+            '<svg class="mk-trigger-icon mk-trigger-cal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>';
+
+        trigger.appendChild(labelSpan);
+        trigger.appendChild(calIcon);
+
+        const popover = document.createElement('div');
+        popover.className = 'mk-popover mk-date-popover hidden';
+        popover.setAttribute('role', 'dialog');
+        popover.setAttribute('aria-label', 'Pilih Tanggal');
+
+        wrap.appendChild(trigger);
+        wrap.appendChild(popover);
+
+        let isOpen = false;
+        let viewYear = new Date().getFullYear();
+        let viewMonth = new Date().getMonth();
+
+        const entry = {
+            close: () => {
+                if (!isOpen) return;
+                isOpen = false;
+                trigger.setAttribute('aria-expanded', 'false');
+                popover.classList.add('hidden');
+                openPopovers.delete(entry);
+            },
+        };
+
+        function getBounds() {
+            return {
+                min: parseIsoDate(input.min),
+                max: parseIsoDate(input.max),
+            };
+        }
+
+        function isOutOfBounds(date) {
+            const { min, max } = getBounds();
+            if (min && date < min) return true;
+            if (max && date > max) return true;
+            return false;
+        }
+
+        function syncTrigger() {
+            const parsed = parseIsoDate(input.value);
+            if (parsed) {
+                labelSpan.textContent = formatIndonesianDate(parsed);
+                labelSpan.classList.remove('is-placeholder');
+            } else {
+                labelSpan.textContent = 'Pilih tanggal...';
+                labelSpan.classList.add('is-placeholder');
+            }
+        }
+
+        function selectDate(date) {
+            if (isOutOfBounds(date)) return;
+            input.value = toIsoDate(date);
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+            syncTrigger();
+            entry.close();
+            trigger.focus();
+        }
+
+        function renderCalendar() {
+            const selected = parseIsoDate(input.value);
+            const selectedIso = selected ? toIsoDate(selected) : '';
+            const today = new Date();
+            const todayIso = toIsoDate(today);
+
+            popover.innerHTML = '';
+
+            // Header
+            const header = document.createElement('div');
+            header.className = 'mk-date-header';
+
+            const prevBtn = document.createElement('button');
+            prevBtn.type = 'button';
+            prevBtn.className = 'mk-date-nav-btn';
+            prevBtn.setAttribute('aria-label', 'Bulan sebelumnya');
+            prevBtn.innerHTML =
+                '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>';
+            prevBtn.addEventListener('click', () => {
+                viewMonth -= 1;
+                if (viewMonth < 0) {
+                    viewMonth = 11;
+                    viewYear -= 1;
+                }
+                renderCalendar();
+            });
+
+            const title = document.createElement('div');
+            title.className = 'mk-date-title';
+            title.textContent = `${ID_MONTHS[viewMonth]} ${viewYear}`;
+
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'mk-date-nav-btn';
+            nextBtn.setAttribute('aria-label', 'Bulan berikutnya');
+            nextBtn.innerHTML =
+                '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>';
+            nextBtn.addEventListener('click', () => {
+                viewMonth += 1;
+                if (viewMonth > 11) {
+                    viewMonth = 0;
+                    viewYear += 1;
+                }
+                renderCalendar();
+            });
+
+            header.appendChild(prevBtn);
+            header.appendChild(title);
+            header.appendChild(nextBtn);
+            popover.appendChild(header);
+
+            // Weekdays
+            const weekdaysRow = document.createElement('div');
+            weekdaysRow.className = 'mk-date-weekdays';
+            ID_WEEKDAYS.forEach((dayName) => {
+                const cell = document.createElement('div');
+                cell.className = 'mk-date-weekday';
+                cell.textContent = dayName;
+                weekdaysRow.appendChild(cell);
+            });
+            popover.appendChild(weekdaysRow);
+
+            // Days grid
+            const grid = document.createElement('div');
+            grid.className = 'mk-date-grid';
+
+            const firstOfMonth = new Date(viewYear, viewMonth, 1);
+            const startWeekday = firstOfMonth.getDay();
+            const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+            const daysInPrevMonth = new Date(viewYear, viewMonth, 0).getDate();
+
+            const totalCells = Math.ceil((startWeekday + daysInMonth) / 7) * 7;
+
+            for (let i = 0; i < totalCells; i += 1) {
+                let cellDate;
+                let isOutside = false;
+
+                if (i < startWeekday) {
+                    const d = daysInPrevMonth - startWeekday + i + 1;
+                    cellDate = new Date(viewYear, viewMonth - 1, d);
+                    isOutside = true;
+                } else if (i >= startWeekday + daysInMonth) {
+                    const d = i - (startWeekday + daysInMonth) + 1;
+                    cellDate = new Date(viewYear, viewMonth + 1, d);
+                    isOutside = true;
+                } else {
+                    const d = i - startWeekday + 1;
+                    cellDate = new Date(viewYear, viewMonth, d);
+                }
+
+                const iso = toIsoDate(cellDate);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'mk-date-day';
+                btn.textContent = String(cellDate.getDate());
+                if (isOutside) btn.classList.add('is-outside');
+                if (iso === todayIso) btn.classList.add('is-today');
+                if (iso === selectedIso) btn.classList.add('is-selected');
+                if (isOutOfBounds(cellDate)) btn.disabled = true;
+
+                btn.addEventListener('click', () => selectDate(cellDate));
+                grid.appendChild(btn);
+            }
+            popover.appendChild(grid);
+
+            // Footer
+            const footer = document.createElement('div');
+            footer.className = 'mk-date-footer';
+
+            const todayBtn = document.createElement('button');
+            todayBtn.type = 'button';
+            todayBtn.className = 'mk-date-today-btn';
+            todayBtn.textContent = 'Hari Ini';
+            const todayClean = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            if (isOutOfBounds(todayClean)) {
+                todayBtn.disabled = true;
+                todayBtn.style.opacity = '0.45';
+            }
+            todayBtn.addEventListener('click', () => selectDate(todayClean));
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'mk-date-close-btn';
+            closeBtn.textContent = 'Tutup';
+            closeBtn.addEventListener('click', () => entry.close());
+
+            footer.appendChild(todayBtn);
+            footer.appendChild(closeBtn);
+            popover.appendChild(footer);
+        }
+
+        function open() {
+            closeAllPopovers(entry);
+            const current = parseIsoDate(input.value) || new Date();
+            viewYear = current.getFullYear();
+            viewMonth = current.getMonth();
+            renderCalendar();
+            isOpen = true;
+            trigger.setAttribute('aria-expanded', 'true');
+            popover.classList.remove('hidden');
+            positionPopover(trigger, popover);
+            openPopovers.add(entry);
+        }
+
+        trigger.addEventListener('click', (event) => {
+            event.stopPropagation();
+            if (isOpen) {
+                entry.close();
+            } else {
+                open();
+            }
+        });
+
+        popover.addEventListener('click', (event) => event.stopPropagation());
+        input.addEventListener('change', syncTrigger);
+
+        if (input.id) {
+            document.querySelectorAll(`label[for="${CSS.escape(input.id)}"]`).forEach((lbl) => {
+                lbl.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    trigger.focus();
+                    open();
+                });
+            });
+        }
+
+        syncTrigger();
+    });
+}
+
+document.addEventListener('click', () => closeAllPopovers());
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeAllPopovers();
+    }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     initAjaxSearch();
     initAjaxRegions();
@@ -660,4 +1151,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initRupiahPreview();
     initFilePreview();
     initSubmitOnceGuard();
+    initCustomSelects();
+    initCustomDatePickers();
 });
