@@ -76,7 +76,7 @@
 
                 <a href="{{ route('tenants.edit', $tenant) }}"
                    class="w-full py-3.5 rounded-xl bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-center text-base font-bold transition">
-                    Ubah Data / Unggah Dokumen
+                    Ubah Data
                 </a>
 
                 @if ($tenant->rentals->isEmpty())
