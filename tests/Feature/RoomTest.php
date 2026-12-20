@@ -208,7 +208,8 @@ class RoomTest extends TestCase
         $this->actingAs($admin)
             ->get('/kamar')
             ->assertOk()
-            ->assertSee('Semua (0)');
+            ->assertSee('Terisi (0)')
+            ->assertSee('Kosong (0)');
 
         // Riwayat pembayaran bulan lalu & riwayat penghuni tetap utuh tanpa error
         $this->actingAs($admin)

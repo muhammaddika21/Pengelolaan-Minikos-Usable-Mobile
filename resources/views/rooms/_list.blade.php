@@ -1,27 +1,28 @@
-{{-- Filter Status (Tombol Pill Mudah Diketuk) --}}
-<div class="grid grid-cols-3 gap-2">
-    <a href="{{ route('rooms.index') }}"
+{{-- Filter Status Segmented: Terisi / Kosong (Ketuk ulang untuk tampilkan semua) --}}
+@php
+    $isOccupiedActive = $statusFilter === \App\Models\Room::STATUS_OCCUPIED;
+    $isAvailableActive = $statusFilter === \App\Models\Room::STATUS_AVAILABLE;
+    $isMaintenanceActive = $statusFilter === \App\Models\Room::STATUS_MAINTENANCE;
+@endphp
+
+<div class="bg-white p-1.5 rounded-xl border border-slate-200/80 shadow-xs grid grid-cols-2 gap-1.5">
+    <a href="{{ $isOccupiedActive ? route('rooms.index') : route('rooms.index', ['status' => \App\Models\Room::STATUS_OCCUPIED]) }}"
        data-ajax-nav
-       class="mk-tap py-2.5 px-3 rounded-lg text-center text-sm font-bold border {{ $statusFilter === null ? 'bg-emerald-700 border-emerald-700 text-white shadow-sm' : 'bg-white border-slate-200/80 text-slate-700 hover:border-emerald-400 shadow-xs' }}">
-        Semua ({{ $counts['all'] }})
-    </a>
-    <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_OCCUPIED]) }}"
-       data-ajax-nav
-       class="mk-tap py-2.5 px-3 rounded-lg text-center text-sm font-bold border {{ $statusFilter === \App\Models\Room::STATUS_OCCUPIED ? 'bg-emerald-700 border-emerald-700 text-white shadow-sm' : 'bg-white border-slate-200/80 text-slate-700 hover:border-emerald-400 shadow-xs' }}">
+       class="mk-tap py-2.5 px-3 rounded-lg text-center text-sm font-bold {{ $isOccupiedActive ? 'bg-emerald-700 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50' }}">
         Terisi ({{ $counts[\App\Models\Room::STATUS_OCCUPIED] }})
     </a>
-    <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_AVAILABLE]) }}"
+    <a href="{{ $isAvailableActive ? route('rooms.index') : route('rooms.index', ['status' => \App\Models\Room::STATUS_AVAILABLE]) }}"
        data-ajax-nav
-       class="mk-tap py-2.5 px-3 rounded-lg text-center text-sm font-bold border {{ $statusFilter === \App\Models\Room::STATUS_AVAILABLE ? 'bg-emerald-700 border-emerald-700 text-white shadow-sm' : 'bg-white border-slate-200/80 text-slate-700 hover:border-emerald-400 shadow-xs' }}">
+       class="mk-tap py-2.5 px-3 rounded-lg text-center text-sm font-bold {{ $isAvailableActive ? 'bg-emerald-700 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50' }}">
         Kosong ({{ $counts[\App\Models\Room::STATUS_AVAILABLE] }})
     </a>
 </div>
 
-@if ($counts[\App\Models\Room::STATUS_MAINTENANCE] > 0 || $statusFilter === \App\Models\Room::STATUS_MAINTENANCE)
+@if ($counts[\App\Models\Room::STATUS_MAINTENANCE] > 0 || $isMaintenanceActive)
     <div>
-        <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_MAINTENANCE]) }}"
+        <a href="{{ $isMaintenanceActive ? route('rooms.index') : route('rooms.index', ['status' => \App\Models\Room::STATUS_MAINTENANCE]) }}"
            data-ajax-nav
-           class="mk-tap inline-block py-2 px-4 rounded-lg text-sm font-bold border {{ $statusFilter === \App\Models\Room::STATUS_MAINTENANCE ? 'bg-slate-800 border-slate-800 text-white shadow-sm' : 'bg-white border-slate-200/80 text-slate-700 shadow-xs' }}">
+           class="mk-tap inline-block py-2 px-4 rounded-lg text-sm font-bold border {{ $isMaintenanceActive ? 'bg-slate-800 border-slate-800 text-white shadow-sm' : 'bg-white border-slate-200/80 text-slate-700 shadow-xs' }}">
             Perbaikan ({{ $counts[\App\Models\Room::STATUS_MAINTENANCE] }})
         </a>
     </div>

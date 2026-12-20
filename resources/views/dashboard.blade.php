@@ -7,58 +7,41 @@
         $monthLabel = $today->locale('id')->translatedFormat('F Y');
         $alertCount = $overdueItems->count() + $dueSoonItems->count() + $unreturnedKeys->count();
         $hasAlerts = $alertCount > 0;
-        $paymentPercent = $totalActiveRentals > 0 ? (int) round(($paidActiveCount / $totalActiveRentals) * 100) : 0;
-        $circumference = 2 * pi() * 30;
-        $strokeOffset = $circumference * (1 - ($paymentPercent / 100));
     @endphp
 
     <div class="space-y-5">
-        {{-- Tanggal Hari Ini --}}
+        {{-- Judul Halaman --}}
         <div>
             <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Ringkasan Kos</h1>
-            <p class="text-sm font-medium text-slate-500 mt-0.5">
-                {{ $today->locale('id')->translatedFormat('l, d F Y') }}
-            </p>
         </div>
 
-        {{-- Hero Card Pemasukan Bulan Berjalan + Progress Ring (Adaptasi Figma dalam Emerald) --}}
+        {{-- Hero Card Pemasukan & Ringkasan Hunian (2 Tingkat, Sesuai Mockup Figma) --}}
         <div class="rounded-2xl bg-gradient-to-br from-emerald-700 via-emerald-700 to-emerald-800 p-5 text-white shadow-lg shadow-emerald-900/15">
-            <div class="flex items-center justify-between gap-4">
-                <div class="min-w-0">
-                    <div class="text-sm font-semibold text-emerald-100">Pemasukan {{ $monthLabel }}</div>
-                    <div class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
-                        Rp {{ number_format($monthlyIncome, 0, ',', '.') }}
-                    </div>
-                    <div class="text-sm text-emerald-100/95 mt-1.5">
-                        <strong>{{ $paidActiveCount }}</strong> dari <strong>{{ $totalActiveRentals }}</strong> penghuni aktif sudah bayar
-                    </div>
-                    <a href="{{ route('payments.index') }}"
-                       class="mk-tap mt-4 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white text-emerald-800 hover:bg-emerald-50 active:bg-emerald-100 text-sm font-bold shadow-xs">
-                        <span>Lihat Tagihan</span>
-                        <span aria-hidden="true">&rarr;</span>
-                    </a>
+            <div class="text-center">
+                <div class="text-sm font-bold text-emerald-100">Total Pemasukan Bulan Ini</div>
+                <div class="text-3xl font-extrabold tracking-tight mt-1">
+                    Rp {{ number_format($monthlyIncome, 0, ',', '.') }}
                 </div>
+                <div class="text-xs text-emerald-100/90 mt-1.5">
+                    <strong>{{ $paidActiveCount }}</strong> dari <strong>{{ $totalActiveRentals }}</strong> penghuni aktif sudah bayar
+                </div>
+            </div>
 
-                {{-- Lingkaran Persentase Pembayaran --}}
-                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center" aria-label="Persentase pembayaran lunas {{ $paymentPercent }}%">
-                    <svg class="w-20 h-20 -rotate-90" viewBox="0 0 72 72" aria-hidden="true">
-                        <circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="6.5" class="text-white/25" />
-                        <circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="6.5"
-                                stroke-linecap="round"
-                                stroke-dasharray="{{ number_format($circumference, 2, '.', '') }}"
-                                stroke-dashoffset="{{ number_format($strokeOffset, 2, '.', '') }}"
-                                style="--ring-circumference: {{ number_format($circumference, 2, '.', '') }}; --ring-offset: {{ number_format($strokeOffset, 2, '.', '') }};"
-                                class="text-white mk-ring-fill" />
-                    </svg>
-                    <div class="absolute inset-0 flex flex-col items-center justify-center leading-none">
-                        <span class="text-lg font-extrabold">{{ $paymentPercent }}%</span>
-                        <span class="text-[10px] font-semibold text-emerald-100 mt-0.5">Lunas</span>
-                    </div>
-                </div>
+            <div class="border-t border-white/20 my-4"></div>
+
+            <div class="grid grid-cols-2 divide-x divide-white/20">
+                <a href="{{ route('tenants.index') }}" class="mk-tap block text-center px-2">
+                    <div class="text-[13px] font-bold text-emerald-100">Total Penghuni</div>
+                    <div class="text-xl font-extrabold text-white mt-0.5 leading-tight">{{ $totalActiveRentals }}</div>
+                </a>
+                <a href="{{ route('rooms.index') }}" class="mk-tap block text-center px-2">
+                    <div class="text-[13px] font-bold text-emerald-100">Kamar Terisi</div>
+                    <div class="text-xl font-extrabold text-white mt-0.5 leading-tight">{{ $occupiedRooms }}/{{ $totalRooms }}</div>
+                </a>
             </div>
         </div>
 
-        {{-- Aksi Cepat (Pintasan 1-Ketuk ala Aplikasi Mobile) --}}
+        {{-- Aksi Cepat (1 Kontainer Putih, Ikon Seragam Soft Emerald) --}}
         <section aria-label="Aksi Cepat" class="space-y-2.5">
             <h2 class="text-base font-extrabold text-slate-900">Aksi Cepat</h2>
             @php
@@ -66,71 +49,37 @@
                     [
                         'route' => route('rentals.create'),
                         'label' => 'Isi Kamar',
-                        'boxClass' => 'bg-emerald-100 text-emerald-700',
-                        'icon' => 'ph-door-open',
+                        'icon' => 'ph-plus',
                     ],
                     [
                         'route' => route('payments.index'),
                         'label' => 'Catat Bayar',
-                        'boxClass' => 'bg-amber-100 text-amber-700',
                         'icon' => 'ph-wallet',
                     ],
                     [
                         'route' => route('tenants.create'),
-                        'label' => '+ Penghuni',
-                        'boxClass' => 'bg-sky-100 text-sky-700',
+                        'label' => 'Tambah Penghuni',
                         'icon' => 'ph-user-plus',
                     ],
                     [
                         'route' => route('rooms.create'),
-                        'label' => '+ Kamar',
-                        'boxClass' => 'bg-slate-100 text-slate-700',
-                        'icon' => 'ph-bed',
+                        'label' => 'Tambah Kamar',
+                        'icon' => 'ph-door-open',
                     ],
                 ];
             @endphp
-            <div class="grid grid-cols-4 gap-2.5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs px-2.5 py-3.5 grid grid-cols-4 gap-1">
                 @foreach ($quickActions as $action)
                     <a href="{{ $action['route'] }}"
-                       class="mk-tap bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-400 py-3 px-1.5 flex flex-col items-center justify-center text-center gap-2">
-                        <span class="w-10 h-10 rounded-lg {{ $action['boxClass'] }} flex items-center justify-center" aria-hidden="true">
+                       class="mk-tap py-1 px-0.5 rounded-xl hover:bg-emerald-50/50 flex flex-col items-center justify-start text-center gap-1.5">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0" aria-hidden="true">
                             <i class="ph-bold {{ $action['icon'] }} text-xl leading-none"></i>
                         </span>
-                        <span class="text-xs font-bold text-slate-800 leading-tight">{{ $action['label'] }}</span>
+                        <span class="text-[11px] sm:text-xs font-bold text-slate-800 leading-tight">{{ $action['label'] }}</span>
                     </a>
                 @endforeach
             </div>
         </section>
-
-        {{-- 3 Kartu Ringkasan Kamar (Bisa Diketuk Langsung) --}}
-        <div class="grid grid-cols-3 gap-3">
-            <a href="{{ route('rooms.index') }}"
-               class="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-400 active:scale-[0.98] p-3.5 flex flex-col items-center text-center transition">
-                <span class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center mb-2" aria-hidden="true">
-                    <i class="ph-bold ph-buildings text-lg leading-none"></i>
-                </span>
-                <div class="text-2xl font-extrabold text-slate-900 leading-none">{{ $totalRooms }}</div>
-                <div class="text-xs font-bold text-slate-600 mt-1.5">Total Kamar</div>
-            </a>
-
-            <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_OCCUPIED]) }}"
-               class="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-emerald-400 active:scale-[0.98] p-3.5 flex flex-col items-center text-center transition">
-                <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2" aria-hidden="true">
-                    <i class="ph-bold ph-users text-lg leading-none"></i>
-                </span>
-                <div class="text-2xl font-extrabold text-emerald-800 leading-none">{{ $occupiedRooms }}</div>
-                <div class="text-xs font-bold text-emerald-800 mt-1.5">Terisi</div>
-            </a>
-
-            <a href="{{ route('rooms.index', ['status' => \App\Models\Room::STATUS_AVAILABLE]) }}"
-               class="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:border-amber-400 active:scale-[0.98] p-3.5 flex flex-col items-center text-center transition">
-                <span class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center mb-2" aria-hidden="true">
-                    <i class="ph-bold ph-key text-lg leading-none"></i>
-                </span>
-                <div class="text-2xl font-extrabold text-amber-800 leading-none">{{ $availableRooms }}</div>
-                <div class="text-xs font-bold text-amber-800 mt-1.5">Kosong</div>
-            </a>
-        </div>
 
         {{-- Bagian Perlu Perhatian Hari Ini --}}
         <section id="dashboard-alerts-section" class="space-y-3">
@@ -154,13 +103,14 @@
                 </div>
             </div>
 
-            {{-- 1. Telat Bayar (Aksen Merah Kiri) --}}
+            {{-- 1. Telat Bayar --}}
             @foreach ($overdueItems as $item)
                 @php
                     $rental = $item['rental'];
+                    $waUrl = $rental->tenant->whatsappUrl();
                     $waMessage = rawurlencode("Halo {$rental->tenant->name}, izin mengingatkan pembayaran kos Kamar {$rental->room->room_number} bulan {$monthLabel} sebesar Rp " . number_format($rental->monthly_price, 0, ',', '.') . " (jatuh tempo tanggal {$rental->due_day}). Terima kasih.");
                 @endphp
-                <div data-alert-card class="bg-white rounded-xl border border-slate-200/80 border-l-4 border-l-red-500 p-4 shadow-xs space-y-3">
+                <div data-alert-card class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-xs space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="inline-block px-2.5 py-1 rounded-lg bg-red-100 text-red-800 text-xs font-extrabold mb-1.5">
@@ -176,16 +126,16 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-2.5">
+                    <div class="grid {{ $waUrl ? 'grid-cols-2' : 'grid-cols-1' }} gap-2.5">
                         <a href="{{ route('payments.create', ['rental' => $rental, 'tahun' => $year, 'bulan' => $month]) }}"
-                           class="mk-tap flex-1 py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-center text-base font-bold">
+                           class="mk-tap inline-flex items-center justify-center py-3 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-center text-sm sm:text-base font-bold">
                             Catat Bayar
                         </a>
-                        @if ($rental->tenant->whatsappUrl())
-                            <a href="{{ $rental->tenant->whatsappUrl() }}?text={{ $waMessage }}"
+                        @if ($waUrl)
+                            <a href="{{ $waUrl }}?text={{ $waMessage }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="mk-tap shrink-0 inline-flex items-center gap-1.5 py-3 px-4 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold">
+                               class="mk-tap inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-sm sm:text-base font-bold">
                                 <i class="ph-bold ph-whatsapp-logo text-lg leading-none" aria-hidden="true"></i>
                                 <span>Chat WA</span>
                             </a>
@@ -194,10 +144,11 @@
                 </div>
             @endforeach
 
-            {{-- 2. Mendekati Jatuh Tempo H-3 s/d Hari H (Aksen Kuning/Amber Kiri) --}}
+            {{-- 2. Mendekati Jatuh Tempo H-3 s/d Hari H --}}
             @foreach ($dueSoonItems as $item)
                 @php
                     $rental = $item['rental'];
+                    $waUrl = $rental->tenant->whatsappUrl();
                     $dueNote = match ($item['days_left']) {
                         0 => 'Jatuh Tempo Hari Ini',
                         1 => 'Jatuh Tempo Besok',
@@ -205,7 +156,7 @@
                     };
                     $waMessage = rawurlencode("Halo {$rental->tenant->name}, izin mengingatkan pembayaran kos Kamar {$rental->room->room_number} bulan {$monthLabel} sebesar Rp " . number_format($rental->monthly_price, 0, ',', '.') . " jatuh tempo tanggal {$rental->due_day}. Terima kasih.");
                 @endphp
-                <div data-alert-card class="bg-white rounded-xl border border-slate-200/80 border-l-4 border-l-amber-500 p-4 shadow-xs space-y-3">
+                <div data-alert-card class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-xs space-y-3">
                     <div>
                         <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold mb-1.5">
                             {{ $dueNote }}
@@ -219,16 +170,16 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-2.5">
+                    <div class="grid {{ $waUrl ? 'grid-cols-2' : 'grid-cols-1' }} gap-2.5">
                         <a href="{{ route('payments.create', ['rental' => $rental, 'tahun' => $year, 'bulan' => $month]) }}"
-                           class="mk-tap flex-1 py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-center text-base font-bold">
+                           class="mk-tap inline-flex items-center justify-center py-3 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-center text-sm sm:text-base font-bold">
                             Catat Bayar
                         </a>
-                        @if ($rental->tenant->whatsappUrl())
-                            <a href="{{ $rental->tenant->whatsappUrl() }}?text={{ $waMessage }}"
+                        @if ($waUrl)
+                            <a href="{{ $waUrl }}?text={{ $waMessage }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="mk-tap shrink-0 inline-flex items-center gap-1.5 py-3 px-4 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold">
+                               class="mk-tap inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-sm sm:text-base font-bold">
                                 <i class="ph-bold ph-whatsapp-logo text-lg leading-none" aria-hidden="true"></i>
                                 <span>Chat WA</span>
                             </a>
@@ -237,9 +188,12 @@
                 </div>
             @endforeach
 
-            {{-- 3. Pengingat Kunci Belum Kembali (Aksen Merah Kiri) --}}
+            {{-- 3. Pengingat Kunci Belum Kembali --}}
             @foreach ($unreturnedKeys as $rental)
-                <div data-alert-card class="bg-white rounded-xl border border-slate-200/80 border-l-4 border-l-red-500 p-4 shadow-xs space-y-3">
+                @php
+                    $waUrl = $rental->tenant->whatsappUrl();
+                @endphp
+                <div data-alert-card class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-xs space-y-3">
                     <div>
                         <span class="inline-block px-2.5 py-1 rounded-lg bg-red-100 text-red-800 text-xs font-extrabold mb-1.5">
                             Kunci Belum Kembali
@@ -252,20 +206,20 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-2.5">
-                        <form method="POST" action="{{ route('rentals.key-returned', $rental) }}" data-ajax-key-form="dashboard" class="flex-1">
+                    <div class="grid {{ $waUrl ? 'grid-cols-2' : 'grid-cols-1' }} gap-2.5">
+                        <form method="POST" action="{{ route('rentals.key-returned', $rental) }}" data-ajax-key-form="dashboard">
                             @csrf
                             @method('PATCH')
                             <button type="submit"
-                                    class="mk-tap w-full py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-base font-bold">
-                                Kunci Sudah Kembali
+                                    class="mk-tap w-full h-full inline-flex items-center justify-center py-3 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-sm sm:text-base font-bold">
+                                Kunci Kembali
                             </button>
                         </form>
-                        @if ($rental->tenant->whatsappUrl())
-                            <a href="{{ $rental->tenant->whatsappUrl() }}"
+                        @if ($waUrl)
+                            <a href="{{ $waUrl }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="mk-tap shrink-0 inline-flex items-center gap-1.5 py-3 px-4 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold">
+                               class="mk-tap inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-sm sm:text-base font-bold">
                                 <i class="ph-bold ph-whatsapp-logo text-lg leading-none" aria-hidden="true"></i>
                                 <span>Chat WA</span>
                             </a>
