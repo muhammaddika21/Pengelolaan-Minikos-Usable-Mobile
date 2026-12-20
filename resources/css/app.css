@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@phosphor-icons/web/bold';
+@import '@phosphor-icons/web/fill';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -14,6 +15,17 @@
     background-image:
         radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
         radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.06) 0px, transparent 45%);
+}
+
+.minikos-login-bg {
+    background-color: #f6f8f7;
+    background-image: linear-gradient(
+        180deg,
+        rgba(110, 231, 183, 0.42) 0%,
+        rgba(167, 243, 208, 0.2) 18%,
+        rgba(246, 248, 247, 0) 42%,
+        rgba(246, 248, 247, 0) 100%
+    );
 }
 
 .pb-safe {

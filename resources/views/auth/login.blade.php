@@ -12,99 +12,119 @@
     <title>Masuk - MiniKos</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="minikos-bg text-slate-900 antialiased min-h-screen flex items-center justify-center px-4 py-8">
-    <div class="w-full max-w-md">
-        {{-- Logo & Judul --}}
-        <div class="text-center mb-6">
-            <div class="w-16 h-16 mx-auto rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-emerald-900/15">
-                M
+<body class="minikos-login-bg text-slate-900 antialiased min-h-screen flex flex-col justify-start sm:justify-center px-6 pt-12 pb-10">
+    <div class="w-full max-w-[390px] mx-auto space-y-6">
+        {{-- Logo Aplikasi (Phosphor Fill door-open) --}}
+        <div class="flex justify-center pt-1 pb-1.5">
+            <div class="w-[68px] h-[68px] rounded-[18px] bg-gradient-to-br from-[#059669] to-[#047857] text-white flex items-center justify-center shadow-[0_6px_14px_rgba(4,120,87,0.24)]">
+                <i class="ph-fill ph-door-open text-[34px] leading-none" aria-hidden="true"></i>
             </div>
-            <h1 class="mt-3.5 text-2xl font-extrabold text-slate-900 tracking-tight">MiniKos</h1>
-            <p class="mt-1 text-base text-slate-600">Catatan Kos Praktis untuk Pemilik</p>
         </div>
 
-        {{-- Kartu Form Masuk --}}
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-md shadow-slate-900/5 p-6">
-            @if (session('success'))
-                <div role="alert" class="mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-base font-medium">
-                    {{ session('success') }}
-                </div>
-            @endif
+        {{-- Judul & Subjudul --}}
+        <div class="space-y-2">
+            <h1 class="text-[28px] font-extrabold leading-[1.22] tracking-[-0.5px] text-slate-900">
+                Masuk akun Anda
+            </h1>
+            <p class="text-sm leading-relaxed text-slate-500">
+                Masukkan nama pengguna dan kata sandi untuk masuk
+            </p>
+        </div>
 
-            @if ($errors->any())
-                <div role="alert" class="mb-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-base font-medium">
-                    {{ $errors->first() }}
-                </div>
-            @endif
+        {{-- Alert Sukses / Validasi Error --}}
+        @if (session('success'))
+            <div role="alert" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium">
+                {{ session('success') }}
+            </div>
+        @endif
 
-            <form method="POST" action="{{ route('login.store') }}" class="space-y-5">
-                @csrf
+        @if ($errors->any())
+            <div role="alert" class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-sm font-medium">
+                {{ $errors->first() }}
+            </div>
+        @endif
 
-                <div>
-                    <label for="username" class="block text-base font-bold text-slate-800 mb-2">
-                        Username
-                    </label>
+        {{-- Form Login --}}
+        <form method="POST" action="{{ route('login.store') }}" class="space-y-4">
+            @csrf
+
+            <div>
+                <label for="username" class="block text-[15px] font-bold text-slate-800 mb-1.5">
+                    Username
+                </label>
+                <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    value="{{ old('username') }}"
+                    required
+                    autofocus
+                    autocapitalize="none"
+                    autocorrect="off"
+                    autocomplete="username"
+                    placeholder="Contoh: ibu"
+                    class="w-full h-[52px] rounded-xl border border-slate-200 bg-white px-4 text-[15px] font-medium text-slate-900 placeholder:text-slate-400 placeholder:font-normal shadow-[0_1px_3px_rgba(15,23,42,0.04)] focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
+                >
+            </div>
+
+            <div>
+                <label for="password" class="block text-[15px] font-bold text-slate-800 mb-1.5">
+                    Password
+                </label>
+                <div class="relative">
                     <input
-                        id="username"
-                        name="username"
-                        type="text"
-                        value="{{ old('username') }}"
+                        id="password"
+                        name="password"
+                        type="password"
                         required
-                        autofocus
-                        autocapitalize="none"
-                        autocorrect="off"
-                        autocomplete="username"
-                        placeholder="contoh: ibu"
-                        class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
+                        autocomplete="current-password"
+                        placeholder="Masukkan password"
+                        class="w-full h-[52px] rounded-xl border border-slate-200 bg-white pl-4 pr-12 text-[15px] font-medium text-slate-900 placeholder:text-slate-400 placeholder:font-normal shadow-[0_1px_3px_rgba(15,23,42,0.04)] focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
                     >
+                    <button
+                        type="button"
+                        id="toggle-password"
+                        aria-label="Lihat password"
+                        class="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition">
+                        <i id="eye-closed" class="ph-bold ph-eye-slash text-xl leading-none" aria-hidden="true"></i>
+                        <i id="eye-open" class="ph-bold ph-eye text-xl leading-none hidden" aria-hidden="true"></i>
+                    </button>
                 </div>
+            </div>
 
-                <div>
-                    <label for="password" class="block text-base font-bold text-slate-800 mb-2">
-                        Kata Sandi
-                    </label>
-                    <div class="relative">
-                        <input
-                            id="password"
-                            name="password"
-                            type="password"
-                            required
-                            autocomplete="current-password"
-                            placeholder="Masukkan kata sandi"
-                            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 pl-4 pr-14 py-3.5 text-base text-slate-900 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
-                        >
-                        <button
-                            type="button"
-                            id="toggle-password"
-                            aria-label="Lihat kata sandi"
-                            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
-                            {{-- Ikon Mata Terbuka --}}
-                            <i id="eye-open" class="ph-bold ph-eye text-xl leading-none" aria-hidden="true"></i>
-                            {{-- Ikon Mata Dicoret --}}
-                            <i id="eye-closed" class="ph-bold ph-eye-slash text-xl leading-none hidden" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <label for="remember" class="flex items-center gap-3 cursor-pointer select-none py-1">
+            <div class="flex items-center justify-between pt-1">
+                <label for="remember" class="inline-flex items-center gap-2 cursor-pointer select-none">
                     <input
                         id="remember"
                         name="remember"
                         type="checkbox"
                         value="1"
                         checked
-                        class="w-5 h-5 rounded border-slate-400 text-emerald-700 focus:ring-emerald-600"
+                        class="w-[18px] h-[18px] rounded-[5px] border-slate-300 accent-emerald-700 text-emerald-700 focus:ring-emerald-600"
                     >
-                    <span class="text-base text-slate-700">Ingat saya</span>
+                    <span class="text-[13px] font-medium text-slate-600">Ingat saya</span>
                 </label>
 
                 <button
-                    type="submit"
-                    class="w-full py-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-lg font-bold shadow-md shadow-emerald-900/15 transition">
-                    Masuk
+                    type="button"
+                    id="toggle-login-help"
+                    aria-expanded="false"
+                    aria-controls="login-help-box"
+                    class="text-[13px] font-semibold text-emerald-700 hover:text-emerald-800 active:opacity-80 transition">
+                    Butuh bantuan?
                 </button>
-            </form>
-        </div>
+            </div>
+
+            <div id="login-help-box" class="hidden p-3.5 rounded-xl bg-white border border-slate-200 text-[13px] leading-relaxed text-slate-600 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                Lupa username atau password? Silakan hubungi pengelola utama MiniKos untuk mengatur ulang akses akun Anda.
+            </div>
+
+            <button
+                type="submit"
+                class="mk-tap mt-2 w-full h-[52px] rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065f46] text-white text-base font-bold shadow-[0_6px_14px_rgba(4,120,87,0.25)] transition">
+                Masuk
+            </button>
+        </form>
     </div>
 
     <script>
@@ -117,9 +137,20 @@
             toggleBtn.addEventListener('click', function () {
                 const isHidden = passwordInput.type === 'password';
                 passwordInput.type = isHidden ? 'text' : 'password';
-                eyeOpen.classList.toggle('hidden', isHidden);
-                eyeClosed.classList.toggle('hidden', !isHidden);
-                toggleBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Lihat kata sandi');
+                eyeClosed.classList.toggle('hidden', isHidden);
+                eyeOpen.classList.toggle('hidden', !isHidden);
+                toggleBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Lihat password');
+            });
+        }
+
+        const helpBtn = document.getElementById('toggle-login-help');
+        const helpBox = document.getElementById('login-help-box');
+
+        if (helpBtn && helpBox) {
+            helpBtn.addEventListener('click', function () {
+                const isExpanded = !helpBox.classList.contains('hidden');
+                helpBox.classList.toggle('hidden', isExpanded);
+                helpBtn.setAttribute('aria-expanded', String(!isExpanded));
             });
         }
     </script>
