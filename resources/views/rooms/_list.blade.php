@@ -34,16 +34,23 @@
         <span class="mx-auto w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center" aria-hidden="true">
             <i class="ph-bold ph-door-open text-2xl leading-none"></i>
         </span>
-        <div class="text-lg font-extrabold text-slate-900">Belum ada kamar</div>
-        <p class="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
-            Belum ada kamar pada kategori ini. Tambahkan kamar baru untuk mulai mengelola.
-        </p>
-        <div class="pt-1.5">
-            <a href="{{ route('rooms.create') }}"
-               class="mk-tap inline-block px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">
-                Tambah Kamar Baru
-            </a>
-        </div>
+        @if ($isOccupiedActive)
+            <div class="text-lg font-extrabold text-slate-900">Belum ada kamar terisi</div>
+            <p class="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+                Belum ada terisi untuk saat ini.
+            </p>
+        @else
+            <div class="text-lg font-extrabold text-slate-900">Belum ada kamar</div>
+            <p class="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+                Belum ada kamar pada kategori ini. Tambahkan kamar baru untuk mulai mengelola.
+            </p>
+            <div class="pt-1.5">
+                <a href="{{ route('rooms.create') }}"
+                   class="mk-tap inline-block px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">
+                    Tambah Kamar Baru
+                </a>
+            </div>
+        @endif
     </div>
 @else
     <div class="grid grid-cols-2 gap-3">

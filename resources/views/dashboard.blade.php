@@ -47,6 +47,11 @@
             @php
                 $quickActions = [
                     [
+                        'route' => route('rooms.create'),
+                        'label' => 'Tambah Kamar',
+                        'icon' => 'ph-door-open',
+                    ],
+                    [
                         'route' => route('rentals.create'),
                         'label' => 'Isi Kamar',
                         'icon' => 'ph-plus',
@@ -60,11 +65,6 @@
                         'route' => route('tenants.create'),
                         'label' => 'Tambah Penghuni',
                         'icon' => 'ph-user-plus',
-                    ],
-                    [
-                        'route' => route('rooms.create'),
-                        'label' => 'Tambah Kamar',
-                        'icon' => 'ph-door-open',
                     ],
                 ];
             @endphp
