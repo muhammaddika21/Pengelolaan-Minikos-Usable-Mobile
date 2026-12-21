@@ -60,7 +60,8 @@
                           action="{{ route('rooms.destroy', $room) }}"
                           data-confirm-title="Hapus Kamar {{ $room->room_number }}?"
                           data-confirm-message="{{ $deleteConfirm }}"
-                          data-confirm-label="Ya, Hapus">
+                          data-confirm-label="Ya, Hapus"
+                          data-confirm-variant="danger">
                         @csrf
                         @method('DELETE')
                         <button type="submit"

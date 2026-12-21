@@ -371,7 +371,14 @@ function initConfirmSheet() {
             messageEl.textContent = message;
         }
         if (okBtn) {
+            const isDanger = form.getAttribute('data-confirm-variant') === 'danger';
             okBtn.textContent = form.getAttribute('data-confirm-label') || 'Ya, Lanjutkan';
+            okBtn.classList.toggle('bg-red-600', isDanger);
+            okBtn.classList.toggle('hover:bg-red-700', isDanger);
+            okBtn.classList.toggle('active:bg-red-800', isDanger);
+            okBtn.classList.toggle('bg-emerald-700', !isDanger);
+            okBtn.classList.toggle('hover:bg-emerald-800', !isDanger);
+            okBtn.classList.toggle('active:bg-emerald-900', !isDanger);
         }
 
         openSheet();

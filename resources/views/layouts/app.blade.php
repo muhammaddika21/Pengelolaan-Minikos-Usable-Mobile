@@ -75,7 +75,7 @@
             <a href="{{ route('dashboard') }}"
                class="mk-tap flex flex-col items-center justify-center gap-1 text-xs font-bold {{ $isDashboard ? 'text-emerald-700' : 'text-slate-500 hover:text-emerald-700' }}">
                 <span class="px-4 py-1 rounded-full transition inline-flex items-center justify-center {{ $isDashboard ? 'bg-emerald-100 text-emerald-700' : '' }}">
-                    <i class="ph-bold ph-house text-[22px] leading-none" aria-hidden="true"></i>
+                    <i class="{{ $isDashboard ? 'ph-fill' : 'ph-bold' }} ph-house text-[22px] leading-none" aria-hidden="true"></i>
                 </span>
                 <span>Beranda</span>
             </a>
@@ -84,7 +84,7 @@
                class="mk-tap flex flex-col items-center justify-center gap-1 text-xs font-bold {{ $isRooms ? 'text-emerald-700' : (Route::has('rooms.index') ? 'text-slate-500 hover:text-emerald-700' : 'text-slate-400 cursor-not-allowed') }}"
                @unless(Route::has('rooms.index')) aria-disabled="true" onclick="return false;" @endunless>
                 <span class="px-4 py-1 rounded-full transition inline-flex items-center justify-center {{ $isRooms ? 'bg-emerald-100 text-emerald-700' : '' }}">
-                    <i class="ph-bold ph-door-open text-[22px] leading-none" aria-hidden="true"></i>
+                    <i class="{{ $isRooms ? 'ph-fill' : 'ph-bold' }} ph-door-open text-[22px] leading-none" aria-hidden="true"></i>
                 </span>
                 <span>Kamar</span>
             </a>
@@ -93,7 +93,7 @@
                class="mk-tap flex flex-col items-center justify-center gap-1 text-xs font-bold {{ $isTenants ? 'text-emerald-700' : (Route::has('tenants.index') ? 'text-slate-500 hover:text-emerald-700' : 'text-slate-400 cursor-not-allowed') }}"
                @unless(Route::has('tenants.index')) aria-disabled="true" onclick="return false;" @endunless>
                 <span class="px-4 py-1 rounded-full transition inline-flex items-center justify-center {{ $isTenants ? 'bg-emerald-100 text-emerald-700' : '' }}">
-                    <i class="ph-bold ph-users text-[22px] leading-none" aria-hidden="true"></i>
+                    <i class="{{ $isTenants ? 'ph-fill' : 'ph-bold' }} ph-users text-[22px] leading-none" aria-hidden="true"></i>
                 </span>
                 <span>Penghuni</span>
             </a>
@@ -102,7 +102,7 @@
                class="mk-tap flex flex-col items-center justify-center gap-1 text-xs font-bold {{ $isPayments ? 'text-emerald-700' : (Route::has('payments.index') ? 'text-slate-500 hover:text-emerald-700' : 'text-slate-400 cursor-not-allowed') }}"
                @unless(Route::has('payments.index')) aria-disabled="true" onclick="return false;" @endunless>
                 <span class="px-4 py-1 rounded-full transition inline-flex items-center justify-center {{ $isPayments ? 'bg-emerald-100 text-emerald-700' : '' }}">
-                    <i class="ph-bold ph-wallet text-[22px] leading-none" aria-hidden="true"></i>
+                    <i class="{{ $isPayments ? 'ph-fill' : 'ph-bold' }} ph-wallet text-[22px] leading-none" aria-hidden="true"></i>
                 </span>
                 <span>Bayar</span>
             </a>

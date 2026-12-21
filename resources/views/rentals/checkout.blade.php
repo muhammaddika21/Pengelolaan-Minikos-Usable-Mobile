@@ -31,6 +31,7 @@
                   data-confirm-title="Akhiri Sewa Kamar {{ $rental->room->room_number }}?"
                   data-confirm-message="Yakin akhiri sewa {{ $rental->tenant->name }} di Kamar {{ $rental->room->room_number }}? Status kamar akan kembali Kosong."
                   data-confirm-label="Ya, Kosongkan"
+                  data-confirm-variant="danger"
                   class="space-y-5">
                 @csrf
 

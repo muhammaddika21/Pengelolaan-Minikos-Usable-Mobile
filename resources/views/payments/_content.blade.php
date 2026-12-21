@@ -80,12 +80,8 @@
                     $rental = $item['rental'];
                     $status = $item['billing_status'];
                     $dueDate = $item['due_date'];
+                    $waUrl = $rental->tenant->whatsappUrl();
 
-                    $cardAccent = match ($status) {
-                        'overdue' => 'border-l-red-500',
-                        'due_soon' => 'border-l-amber-500',
-                        default => 'border-l-slate-300',
-                    };
                     $badgeStyle = match ($status) {
                         'overdue' => 'bg-red-100 text-red-800',
                         'due_soon' => 'bg-amber-100 text-amber-900',
@@ -100,7 +96,7 @@
                     $waMessage = rawurlencode("Halo {$rental->tenant->name}, izin mengingatkan pembayaran kos Kamar {$rental->room->room_number} untuk bulan {$periodLabel} sebesar Rp " . number_format($rental->monthly_price, 0, ',', '.') . ". Terima kasih.");
                 @endphp
 
-                <div class="bg-white rounded-xl border border-slate-200/80 border-l-4 {{ $cardAccent }} p-4 shadow-xs space-y-3">
+                <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-xs space-y-3">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <div class="text-lg font-extrabold text-slate-900">
@@ -118,17 +114,17 @@
                         </span>
                     </div>
 
-                    <div class="flex gap-2.5">
+                    <div class="grid {{ $waUrl ? 'grid-cols-2' : 'grid-cols-1' }} gap-2.5">
                         <a href="{{ route('payments.create', ['rental' => $rental, 'tahun' => $year, 'bulan' => $month]) }}"
-                           class="mk-tap flex-1 py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-center text-base font-bold">
-                            Catat Sudah Bayar
+                           class="mk-tap inline-flex items-center justify-center py-3 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-center text-sm sm:text-base font-bold">
+                            Catat Bayar
                         </a>
 
-                        @if ($rental->tenant->whatsappUrl())
-                            <a href="{{ $rental->tenant->whatsappUrl() }}?text={{ $waMessage }}"
+                        @if ($waUrl)
+                            <a href="{{ $waUrl }}?text={{ $waMessage }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="mk-tap shrink-0 inline-flex items-center gap-1.5 py-3 px-4 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-base font-bold">
+                               class="mk-tap inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-lg bg-white hover:bg-emerald-50 border-2 border-emerald-600 text-emerald-800 text-sm sm:text-base font-bold">
                                 <i class="ph-bold ph-whatsapp-logo text-lg leading-none" aria-hidden="true"></i>
                                 <span>Chat WA</span>
                             </a>
@@ -155,7 +151,7 @@
                         : '';
                 @endphp
 
-                <div class="bg-white rounded-xl border border-slate-200/80 border-l-4 border-l-emerald-600 p-4 shadow-xs space-y-3">
+                <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-xs space-y-3">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <div class="text-lg font-extrabold text-slate-900">
@@ -195,7 +191,8 @@
                               action="{{ route('payments.destroy', $payment) }}"
                               data-confirm-title="Batalkan Status Lunas?"
                               data-confirm-message="Batalkan status lunas Kamar {{ $rental->room->room_number }} untuk {{ $periodLabel }}?"
-                              data-confirm-label="Ya, Batalkan">
+                              data-confirm-label="Ya, Batalkan"
+                              data-confirm-variant="danger">
                             @csrf
                             @method('DELETE')
                             <button type="submit"

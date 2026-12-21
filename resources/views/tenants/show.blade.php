@@ -84,7 +84,8 @@
                           action="{{ route('tenants.destroy', $tenant) }}"
                           data-confirm-title="Hapus Data Penghuni?"
                           data-confirm-message="Yakin mau menghapus data {{ $tenant->name }}? Semua foto dokumennya juga akan dihapus."
-                          data-confirm-label="Ya, Hapus">
+                          data-confirm-label="Ya, Hapus"
+                          data-confirm-variant="danger">
                         @csrf
                         @method('DELETE')
                         <button type="submit"

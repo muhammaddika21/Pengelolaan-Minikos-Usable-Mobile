@@ -63,8 +63,8 @@ Untuk pembanding pola interaksi mobile yang bersih dan modern:
 
 ## 5. Checklist Implementasi Besok
 
-- [ ] **P1:** Tambah `@phosphor-icons/web/fill` dan aktifkan ikon *Fill* untuk tab aktif di bottom nav.
-- [ ] **P1:** Tambah `data-confirm-variant="danger"` (tombol merah) khusus untuk modal konfirmasi hapus/batal lunas.
-- [ ] **P1:** Ringkas 3 kartu kamar di Beranda menjadi 1 strip horizontal agar *"Perlu Perhatian Hari Ini"* naik ke atas lipatan layar.
-- [ ] **P2:** Singkat `Catat Sudah Bayar` → `Catat Bayar` dan rapikan `gap-2 text-[11px]` pada Aksi Cepat untuk layar 320px–360px.
+- [x] **P1:** Tambah `@phosphor-icons/web/fill` dan aktifkan ikon *Fill* untuk tab aktif di bottom nav.
+- [x] **P1:** Tambah `data-confirm-variant="danger"` (tombol merah) khusus untuk modal konfirmasi hapus/batal lunas.
+- [x] **P1:** Ringkas 3 kartu kamar di Beranda menjadi 1 strip horizontal *(digabung ke Hero Card 2 tingkat)* agar *"Perlu Perhatian Hari Ini"* naik ke atas lipatan layar.
+- [x] **P2:** Singkat `Catat Sudah Bayar` → `Catat Bayar` dan rapikan `gap-2 text-[11px]` pada Aksi Cepat untuk layar 320px–360px.
 - [ ] **P3 (Opsional):** Gabungkan 3 query count kamar di `DashboardController` menjadi 1 query & rapikan loading feedback AJAX.
