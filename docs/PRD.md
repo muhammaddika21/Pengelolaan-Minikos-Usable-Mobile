@@ -39,7 +39,7 @@ Aplikasi web *mobile-first* (dapat dipasang ke layar utama HP via PWA) untuk mem
 - Total pemasukan bulan berjalan.
 
 ### 3.3 Manajemen Kamar
-- Daftar kamar beserta harga sewa bulanan dan status (`Kosong`, `Terisi`, `Perbaikan`).
+- Daftar kamar beserta harga sewa bulanan dan status (`Kosong`, `Terisi`).
 - Tambah, edit harga/catatan, dan hapus kamar (tidak boleh menghapus kamar yang sedang disewa).
 
 ### 3.4 Manajemen Penghuni & Dokumen

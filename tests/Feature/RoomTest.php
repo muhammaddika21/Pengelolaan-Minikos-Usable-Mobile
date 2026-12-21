@@ -116,7 +116,6 @@ class RoomTest extends TestCase
         $response = $this->actingAs($admin)->put("/kamar/{$room->id}", [
             'room_number' => '3',
             'monthly_price' => 800000,
-            'status' => Room::STATUS_MAINTENANCE,
             'notes' => 'Cat ulang tembok',
         ]);
 
@@ -124,8 +123,61 @@ class RoomTest extends TestCase
         $this->assertDatabaseHas('rooms', [
             'id' => $room->id,
             'monthly_price' => 800000,
-            'status' => Room::STATUS_MAINTENANCE,
+            'status' => Room::STATUS_AVAILABLE,
             'notes' => 'Cat ulang tembok',
+        ]);
+    }
+
+    public function test_maintenance_status_is_no_longer_supported_in_filter_or_update(): void
+    {
+        $admin = User::factory()->create();
+        $vacantRoom = Room::create(['room_number' => '3', 'monthly_price' => 700000, 'status' => Room::STATUS_AVAILABLE]);
+        $occupiedRoom = Room::create(['room_number' => '4', 'monthly_price' => 800000, 'status' => Room::STATUS_OCCUPIED]);
+        $tenant = Tenant::create([
+            'name' => 'Siti',
+            'marital_status' => Tenant::MARITAL_SINGLE,
+            'ktp_path' => 'tenant-documents/ktp-siti.jpg',
+        ]);
+        Rental::create([
+            'room_id' => $occupiedRoom->id,
+            'tenant_id' => $tenant->id,
+            'start_date' => '2026-11-01',
+            'due_day' => 1,
+            'monthly_price' => 800000,
+            'status' => Rental::STATUS_ACTIVE,
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/kamar?status=maintenance')
+            ->assertOk()
+            ->assertSee('Kamar 3')
+            ->assertSee('Kamar 4')
+            ->assertDontSee('Perbaikan');
+
+        $this->actingAs($admin)
+            ->put("/kamar/{$vacantRoom->id}", [
+                'room_number' => '3',
+                'monthly_price' => 750000,
+                'status' => 'maintenance',
+            ])
+            ->assertRedirect("/kamar/{$vacantRoom->id}");
+
+        $this->assertDatabaseHas('rooms', [
+            'id' => $vacantRoom->id,
+            'status' => Room::STATUS_AVAILABLE,
+        ]);
+
+        $this->actingAs($admin)
+            ->put("/kamar/{$occupiedRoom->id}", [
+                'room_number' => '4',
+                'monthly_price' => 850000,
+                'status' => 'maintenance',
+            ])
+            ->assertRedirect("/kamar/{$occupiedRoom->id}");
+
+        $this->assertDatabaseHas('rooms', [
+            'id' => $occupiedRoom->id,
+            'status' => Room::STATUS_OCCUPIED,
         ]);
     }
 

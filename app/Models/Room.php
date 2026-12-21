@@ -15,7 +15,6 @@ class Room extends Model
 
     public const STATUS_AVAILABLE = 'available';
     public const STATUS_OCCUPIED = 'occupied';
-    public const STATUS_MAINTENANCE = 'maintenance';
 
     protected $fillable = [
         'room_number',
@@ -57,7 +56,6 @@ class Room extends Model
         return match ($this->status) {
             self::STATUS_AVAILABLE => 'Kosong',
             self::STATUS_OCCUPIED => 'Terisi',
-            self::STATUS_MAINTENANCE => 'Perbaikan',
             default => ucfirst($this->status),
         };
     }

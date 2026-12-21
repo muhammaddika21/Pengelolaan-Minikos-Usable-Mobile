@@ -11,7 +11,7 @@
 
         <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
             <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-1">Ubah Kamar {{ $room->room_number }}</h1>
-            <p class="text-sm text-slate-500 mb-5">Perbarui harga sewa, status, atau catatan kamar.</p>
+            <p class="text-sm text-slate-500 mb-5">Perbarui nomor, harga sewa, atau catatan kamar.</p>
 
             <form method="POST" action="{{ route('rooms.update', $room) }}" novalidate>
                 @csrf

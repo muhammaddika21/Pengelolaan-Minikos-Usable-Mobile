@@ -43,50 +43,30 @@
         <p class="mt-1.5 text-xs text-slate-500">Tulis angka saja tanpa titik, minimal Rp 300.000 (contoh: 800000).</p>
     </div>
 
-    @if (isset($room))
-        @if ($room->activeRental)
-            <label for="apply_to_active_rental"
-                   class="flex items-start gap-3.5 p-4 rounded-xl bg-amber-50/80 border border-amber-200 cursor-pointer select-none">
-                <input
-                    id="apply_to_active_rental"
-                    name="apply_to_active_rental"
-                    type="checkbox"
-                    value="1"
-                    @checked(old('apply_to_active_rental'))
-                    class="mt-0.5 w-6 h-6 rounded border-amber-500 text-emerald-700 focus:ring-emerald-600"
-                >
-                <div>
-                    <div class="text-sm font-bold text-slate-900">
-                        Terapkan harga baru ini juga untuk penghuni saat ini ({{ $room->activeRental->tenant->name }})
-                    </div>
-                    <div class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                        Biarkan kosong jika tarif {{ $room->activeRental->tenant->name }} tetap Rp {{ number_format($room->activeRental->monthly_price, 0, ',', '.') }}/bulan. Riwayat pembayaran bulan lalu tidak berubah.
-                    </div>
-                </div>
-            </label>
-
-            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
-                Status kamar ini sedang <strong>Terisi</strong>. Untuk mengosongkannya, gunakan menu <strong>Keluar Kos</strong> pada data penyewaan.
-            </div>
-        @else
+    @if (isset($room) && $room->activeRental)
+        <label for="apply_to_active_rental"
+               class="flex items-start gap-3.5 p-4 rounded-xl bg-amber-50/80 border border-amber-200 cursor-pointer select-none">
+            <input
+                id="apply_to_active_rental"
+                name="apply_to_active_rental"
+                type="checkbox"
+                value="1"
+                @checked(old('apply_to_active_rental'))
+                class="mt-0.5 w-6 h-6 rounded border-amber-500 text-emerald-700 focus:ring-emerald-600"
+            >
             <div>
-                <label for="status" class="block text-sm font-bold text-slate-800 mb-1.5">
-                    Status Kamar
-                </label>
-                <select
-                    id="status"
-                    name="status"
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-100 focus:outline-none transition"
-                >
-                    <option value="{{ \App\Models\Room::STATUS_AVAILABLE }}" @selected(old('status', $room->status) === \App\Models\Room::STATUS_AVAILABLE)>
-                        Kosong (Siap Ditempati)
-                    </option>
-                    <option value="{{ \App\Models\Room::STATUS_MAINTENANCE }}" @selected(old('status', $room->status) === \App\Models\Room::STATUS_MAINTENANCE)>
-                        Perbaikan (Belum Bisa Ditempati)
-                    </option>
-                </select>
+                <div class="text-sm font-bold text-slate-900">
+                    Terapkan harga baru ini juga untuk penghuni saat ini ({{ $room->activeRental->tenant->name }})
+                </div>
+                <div class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                    Biarkan kosong jika tarif {{ $room->activeRental->tenant->name }} tetap Rp {{ number_format($room->activeRental->monthly_price, 0, ',', '.') }}/bulan. Riwayat pembayaran bulan lalu tidak berubah.
+                </div>
             </div>
-        @endif
+        </label>
+
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
+            Status kamar ini sedang <strong>Terisi</strong>. Untuk mengosongkannya, gunakan menu <strong>Keluar Kos</strong> pada data penyewaan.
+        </div>
     @endif
 
     <div>

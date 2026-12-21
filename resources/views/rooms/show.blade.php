@@ -7,7 +7,6 @@
         $badgeClasses = match ($room->status) {
             \App\Models\Room::STATUS_OCCUPIED => 'bg-emerald-100 text-emerald-900',
             \App\Models\Room::STATUS_AVAILABLE => 'bg-amber-100 text-amber-900',
-            \App\Models\Room::STATUS_MAINTENANCE => 'bg-slate-200 text-slate-800',
             default => 'bg-slate-100 text-slate-700',
         };
     @endphp
@@ -116,7 +115,7 @@
                         Keluar Kos
                     </a>
                 </div>
-            @elseif ($room->isAvailable())
+            @else
                 <p class="text-base text-slate-600">
                     Kamar ini sedang kosong dan siap ditempati.
                 </p>
@@ -124,10 +123,6 @@
                    class="block w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-center text-base font-bold shadow-xs transition">
                     + Isi Penghuni ke Kamar Ini
                 </a>
-            @else
-                <p class="text-base text-slate-600">
-                    Kamar ini sedang dalam status <strong>Perbaikan</strong>. Ubah status menjadi <strong>Kosong</strong> terlebih dahulu untuk memasukkan penghuni.
-                </p>
             @endif
         </section>
 

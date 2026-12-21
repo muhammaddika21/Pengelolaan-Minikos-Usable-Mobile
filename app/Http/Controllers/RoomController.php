@@ -17,7 +17,6 @@ class RoomController extends Controller
         $allowedStatuses = [
             Room::STATUS_AVAILABLE,
             Room::STATUS_OCCUPIED,
-            Room::STATUS_MAINTENANCE,
         ];
 
         $query = Room::with('activeRental.tenant')->orderByNumber();
@@ -34,7 +33,6 @@ class RoomController extends Controller
             'all' => Room::count(),
             Room::STATUS_OCCUPIED => Room::where('status', Room::STATUS_OCCUPIED)->count(),
             Room::STATUS_AVAILABLE => Room::where('status', Room::STATUS_AVAILABLE)->count(),
-            Room::STATUS_MAINTENANCE => Room::where('status', Room::STATUS_MAINTENANCE)->count(),
         ];
 
         $viewName = $request->ajax() ? 'rooms._list' : 'rooms.index';
@@ -54,7 +52,7 @@ class RoomController extends Controller
         $room = Room::create([
             'room_number' => trim($data['room_number']),
             'monthly_price' => $data['monthly_price'],
-            'status' => $data['status'] ?? Room::STATUS_AVAILABLE,
+            'status' => Room::STATUS_AVAILABLE,
             'notes' => $data['notes'] ?? null,
         ]);
 
@@ -88,7 +86,7 @@ class RoomController extends Controller
         // Jika sedang ada penghuni aktif, status kamar tetap 'occupied'
         $newStatus = $activeRental !== null
             ? Room::STATUS_OCCUPIED
-            : ($data['status'] ?? $room->status);
+            : Room::STATUS_AVAILABLE;
 
         DB::transaction(function () use ($room, $data, $newStatus, $activeRental, $applyToActiveRental) {
             $room->update([

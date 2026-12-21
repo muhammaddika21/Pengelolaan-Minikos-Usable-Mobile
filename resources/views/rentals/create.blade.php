@@ -20,7 +20,7 @@
 
             @if ($availableRooms->isEmpty())
                 <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm">
-                    Semua kamar saat ini sedang terisi atau dalam perbaikan. Tidak ada kamar kosong yang bisa dipilih.
+                    Semua kamar saat ini sedang terisi. Tidak ada kamar kosong yang bisa dipilih.
                 </div>
             @elseif ($availableTenants->isEmpty())
                 <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm space-y-3">

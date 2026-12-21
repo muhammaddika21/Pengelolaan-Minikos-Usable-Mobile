@@ -2,7 +2,6 @@
 @php
     $isOccupiedActive = $statusFilter === \App\Models\Room::STATUS_OCCUPIED;
     $isAvailableActive = $statusFilter === \App\Models\Room::STATUS_AVAILABLE;
-    $isMaintenanceActive = $statusFilter === \App\Models\Room::STATUS_MAINTENANCE;
 @endphp
 
 <div class="bg-white p-1.5 rounded-xl border border-slate-200/80 shadow-xs grid grid-cols-2 gap-1.5">
@@ -17,16 +16,6 @@
         Kosong ({{ $counts[\App\Models\Room::STATUS_AVAILABLE] }})
     </a>
 </div>
-
-@if ($counts[\App\Models\Room::STATUS_MAINTENANCE] > 0 || $isMaintenanceActive)
-    <div>
-        <a href="{{ $isMaintenanceActive ? route('rooms.index') : route('rooms.index', ['status' => \App\Models\Room::STATUS_MAINTENANCE]) }}"
-           data-ajax-nav
-           class="mk-tap inline-block py-2 px-4 rounded-lg text-sm font-bold border {{ $isMaintenanceActive ? 'bg-slate-800 border-slate-800 text-white shadow-sm' : 'bg-white border-slate-200/80 text-slate-700 shadow-xs' }}">
-            Perbaikan ({{ $counts[\App\Models\Room::STATUS_MAINTENANCE] }})
-        </a>
-    </div>
-@endif
 
 {{-- Daftar Kartu Kamar (Grid 2 Kolom agar 14 Kamar Cepat Terlihat di HP) --}}
 @if ($rooms->isEmpty())
@@ -59,7 +48,6 @@
                 $badgeClasses = match ($room->status) {
                     \App\Models\Room::STATUS_OCCUPIED => 'bg-emerald-100 text-emerald-900',
                     \App\Models\Room::STATUS_AVAILABLE => 'bg-amber-100 text-amber-900',
-                    \App\Models\Room::STATUS_MAINTENANCE => 'bg-slate-200 text-slate-800',
                     default => 'bg-slate-100 text-slate-700',
                 };
             @endphp

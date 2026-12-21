@@ -38,7 +38,7 @@ rooms (1) ──────< (N) rentals (N) >────── (1) tenants
 | `id` | `bigint unsigned` (PK) | ID kamar |
 | `room_number` | `string` (unique) | Nomor kamar murni angka `1`–`99` (tanpa 0 di depan, tanpa minus) |
 | `monthly_price` | `unsignedInteger` | Harga sewa bulanan (minimal Rp 300.000) |
-| `status` | `string` (default `'available'`) | `'available'`, `'occupied'`, `'maintenance'` |
+| `status` | `string` (default `'available'`) | `'available'` atau `'occupied'` (`CHECK (status IN ('available', 'occupied'))` di MySQL) |
 | `notes` | `text` (nullable) | Catatan opsional kondisi kamar |
 | `deleted_at` | `timestamp` (nullable) | Soft delete (arsip kamar agar histori keuangan tetap utuh) |
 | `created_at`, `updated_at` | `timestamp` | Bawaan Laravel |

@@ -31,14 +31,6 @@ class RoomRequest extends FormRequest
                     ->ignore($room?->id),
             ],
             'monthly_price' => ['required', 'integer', 'min:300000', 'max:100000000'],
-            'status' => [
-                'nullable',
-                Rule::in([
-                    Room::STATUS_AVAILABLE,
-                    Room::STATUS_OCCUPIED,
-                    Room::STATUS_MAINTENANCE,
-                ]),
-            ],
             'notes' => ['nullable', 'string', 'max:1000'],
             'apply_to_active_rental' => ['nullable', 'boolean'],
         ];
