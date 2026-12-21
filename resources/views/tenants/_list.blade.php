@@ -16,7 +16,7 @@
         @if ($search === '')
             <a href="{{ route('tenants.create') }}"
                class="mt-4 inline-block px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-base font-bold transition">
-                + Tambah Penghuni Baru
+                Tambah Penghuni Baru
             </a>
         @endif
     </div>

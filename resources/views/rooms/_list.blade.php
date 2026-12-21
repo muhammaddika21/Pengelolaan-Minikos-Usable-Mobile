@@ -34,7 +34,7 @@
         <p class="text-base text-slate-600">Belum ada kamar pada kategori ini.</p>
         <a href="{{ route('rooms.create') }}"
            class="mt-4 inline-block px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-base font-bold transition">
-            + Tambah Kamar Baru
+            Tambah Kamar Baru
         </a>
     </div>
 @else
