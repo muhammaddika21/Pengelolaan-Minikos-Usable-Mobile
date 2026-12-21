@@ -91,16 +91,14 @@
                 </span>
             </div>
 
-            <div id="dashboard-all-clear" class="bg-white rounded-2xl border border-emerald-200 p-5 shadow-xs {{ $hasAlerts ? 'hidden' : '' }}">
-                <div class="flex items-start gap-3.5">
-                    <span class="shrink-0 w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-extrabold" aria-hidden="true">&#10003;</span>
-                    <div>
-                        <div class="text-lg font-bold text-emerald-950">Semua Aman ✓</div>
-                        <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-                            Tidak ada penghuni yang terlambat bayar, mendekati jatuh tempo, atau belum mengembalikan kunci hari ini.
-                        </p>
-                    </div>
-                </div>
+            <div id="dashboard-all-clear" class="bg-white rounded-2xl border border-slate-200/80 p-7 shadow-xs text-center space-y-2.5 {{ $hasAlerts ? 'hidden' : '' }}">
+                <span class="mx-auto w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center" aria-hidden="true">
+                    <i class="ph-bold ph-shield-check text-2xl leading-none"></i>
+                </span>
+                <div class="text-lg font-extrabold text-emerald-950">Semua Aman</div>
+                <p class="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+                    Tidak ada tagihan telat, jatuh tempo dekat, atau kunci belum kembali hari ini.
+                </p>
             </div>
 
             {{-- 1. Telat Bayar --}}

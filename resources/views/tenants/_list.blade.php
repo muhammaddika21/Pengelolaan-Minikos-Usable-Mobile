@@ -9,15 +9,23 @@
 
 {{-- Daftar Kartu Penghuni --}}
 @if ($tenants->isEmpty())
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-8 text-center">
-        <p class="text-base text-slate-600">
-            {{ $search !== '' ? 'Penghuni tidak ditemukan.' : 'Belum ada data penghuni.' }}
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-7 text-center space-y-2.5">
+        <span class="mx-auto w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center" aria-hidden="true">
+            <i class="ph-bold ph-users text-2xl leading-none"></i>
+        </span>
+        <div class="text-lg font-extrabold text-slate-900">
+            {{ $search !== '' ? 'Penghuni tidak ditemukan' : 'Belum ada penghuni' }}
+        </div>
+        <p class="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+            {{ $search !== '' ? 'Coba kata kunci nama lain atau tampilkan semua penghuni.' : 'Data penghuni yang Anda tambahkan akan muncul di daftar ini.' }}
         </p>
         @if ($search === '')
-            <a href="{{ route('tenants.create') }}"
-               class="mt-4 inline-block px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-base font-bold transition">
-                Tambah Penghuni Baru
-            </a>
+            <div class="pt-1.5">
+                <a href="{{ route('tenants.create') }}"
+                   class="mk-tap inline-block px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">
+                    Tambah Penghuni Baru
+                </a>
+            </div>
         @endif
     </div>
 @else

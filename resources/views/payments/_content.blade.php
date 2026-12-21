@@ -66,11 +66,13 @@
 {{-- Konten Tab: Belum Bayar --}}
 @if ($tab === 'unpaid')
     @if ($unpaidItems->isEmpty())
-        <div class="bg-white rounded-2xl border border-emerald-200 p-6 shadow-xs text-center space-y-2">
-            <span class="mx-auto w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-extrabold" aria-hidden="true">&#10003;</span>
-            <div class="text-lg font-extrabold text-emerald-950">Semua sudah lunas!</div>
-            <p class="text-sm text-slate-600">
-                Tidak ada tagihan yang belum dibayar untuk {{ $periodLabel }}.
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-7 shadow-xs text-center space-y-2.5">
+            <span class="mx-auto w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center" aria-hidden="true">
+                <i class="ph-bold ph-wallet text-2xl leading-none"></i>
+            </span>
+            <div class="text-lg font-extrabold text-emerald-950">Tidak ada tagihan</div>
+            <p class="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+                {{ $paidItems->isNotEmpty() ? "Semua tagihan untuk {$periodLabel} sudah lunas." : "Belum ada tagihan pada bulan {$periodLabel}." }}
             </p>
         </div>
     @else
@@ -137,8 +139,14 @@
 @else
     {{-- Konten Tab: Sudah Lunas --}}
     @if ($paidItems->isEmpty())
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-8 text-center">
-            <p class="text-base text-slate-600">Belum ada pembayaran yang tercatat untuk {{ $periodLabel }}.</p>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-7 text-center space-y-2.5">
+            <span class="mx-auto w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center" aria-hidden="true">
+                <i class="ph-bold ph-wallet text-2xl leading-none"></i>
+            </span>
+            <div class="text-lg font-extrabold text-slate-900">Belum ada pembayaran</div>
+            <p class="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+                Belum ada pembayaran yang tercatat untuk {{ $periodLabel }}.
+            </p>
         </div>
     @else
         <div class="space-y-3">

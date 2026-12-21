@@ -14,33 +14,35 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="minikos-bg text-slate-900 antialiased min-h-screen">
-    {{-- Header Atas (Sapaan Bersih ala Aplikasi Mobile Modern) --}}
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shadow-emerald-700/20">
-                    {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+    {{-- Header Atas (Hanya tampil di Beranda agar halaman Kamar/Penghuni/Bayar lebih lega) --}}
+    @if (request()->routeIs('dashboard'))
+        <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+            <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shadow-emerald-700/20">
+                        {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+                    <div class="text-base font-extrabold text-slate-900 leading-tight">{{ auth()->user()->name }}</div>
                 </div>
-                <div class="text-base font-extrabold text-slate-900 leading-tight">{{ auth()->user()->name }}</div>
-            </div>
 
-            <form method="POST"
-                  action="{{ route('logout') }}"
-                  data-confirm-title="Keluar?"
-                  data-confirm-message="Apakah Anda yakin ingin keluar?"
-                  data-confirm-label="Oke">
-                @csrf
-                <button type="submit"
-                        class="mk-tap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-700 active:bg-red-100 text-sm font-bold text-slate-700">
-                    <i class="ph-bold ph-sign-out text-base leading-none" aria-hidden="true"></i>
-                    <span>Keluar</span>
-                </button>
-            </form>
-        </div>
-    </header>
+                <form method="POST"
+                      action="{{ route('logout') }}"
+                      data-confirm-title="Keluar?"
+                      data-confirm-message="Apakah Anda yakin ingin keluar?"
+                      data-confirm-label="Oke">
+                    @csrf
+                    <button type="submit"
+                            class="mk-tap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-red-50 hover:text-red-700 active:bg-red-100 text-sm font-bold text-slate-700">
+                        <i class="ph-bold ph-sign-out text-base leading-none" aria-hidden="true"></i>
+                        <span>Keluar</span>
+                    </button>
+                </form>
+            </div>
+        </header>
+    @endif
 
     {{-- Konten Utama (diberi jarak bawah agar tidak tertutup menu bawah) --}}
-    <main class="max-w-lg mx-auto px-4 pt-5 pb-28">
+    <main class="max-w-lg mx-auto px-4 {{ request()->routeIs('dashboard') ? 'pt-5' : 'pt-6' }} pb-28">
         {{-- Pesan Sukses --}}
         @if (session('success'))
             <div role="alert" class="mk-alert-enter mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 shadow-xs flex items-start gap-3 text-emerald-950 text-base font-semibold">

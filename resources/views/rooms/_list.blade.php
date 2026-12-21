@@ -30,12 +30,20 @@
 
 {{-- Daftar Kartu Kamar (Grid 2 Kolom agar 14 Kamar Cepat Terlihat di HP) --}}
 @if ($rooms->isEmpty())
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-8 text-center">
-        <p class="text-base text-slate-600">Belum ada kamar pada kategori ini.</p>
-        <a href="{{ route('rooms.create') }}"
-           class="mt-4 inline-block px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-base font-bold transition">
-            Tambah Kamar Baru
-        </a>
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-7 text-center space-y-2.5">
+        <span class="mx-auto w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center" aria-hidden="true">
+            <i class="ph-bold ph-door-open text-2xl leading-none"></i>
+        </span>
+        <div class="text-lg font-extrabold text-slate-900">Belum ada kamar</div>
+        <p class="text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+            Belum ada kamar pada kategori ini. Tambahkan kamar baru untuk mulai mengelola.
+        </p>
+        <div class="pt-1.5">
+            <a href="{{ route('rooms.create') }}"
+               class="mk-tap inline-block px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">
+                Tambah Kamar Baru
+            </a>
+        </div>
     </div>
 @else
     <div class="grid grid-cols-2 gap-3">
